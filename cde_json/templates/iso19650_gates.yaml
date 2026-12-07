@@ -1,0 +1,19 @@
+template_id: iso19650_gates
+framework: ISO_19650
+description: International DIN EN ISO 19650-1/4 core information delivery gates.
+gates:
+  - gate_id: ISO_SHARED_COORD
+    phase: Design
+    label: "ISO 19650 Shared Coordination Gate (S1-S3)"
+    required_status: Shared
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: ISO_PUBLISHED_AUTH
+    phase: Construction
+    label: "ISO 19650 Published Authorization Gate (A1-A3)"
+    required_status: Published
+    required_disciplines: ["ARC", "STR"]
+  - gate_id: ISO_AIM_HANDOVER
+    phase: Operation
+    label: "ISO 19650 PIM -> AIM Handover Gate"
+    required_status: Published
+    required_disciplines: ["ARC"]

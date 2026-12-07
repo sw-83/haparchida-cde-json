@@ -1,0 +1,30 @@
+profile_id: aconex
+vendor: Oracle Aconex Document Register
+language: en
+columns:
+  container_id: ["Document No", "Document Number"]
+  title: ["Title"]
+  filename: ["File Name", "Filename"]
+  revision_id: ["Revision", "Rev"]
+  status: ["Status"]
+  suitability: ["Suitability", "Status Code"]
+  discipline: ["Discipline"]
+  document_type: ["Type", "Document Type"]
+  phase: ["Phase", "Project Stage"]
+  level: ["Level", "Zone"]
+  sha256: ["SHA256", "Checksum"]
+  uploaded_at: ["Date Modified", "Milestone Date", "Revision Date"]
+  reviewed_at: ["Review Date"]
+  approved_at: ["Approval Date"]
+  uploaded_by: ["Author", "Organization", "Created By"]
+  reviewed_by: ["Reviewer"]
+  approved_by: ["Approver"]
+  review_outcome: ["Review Outcome", "Workflow Status"]
+  review_comments: ["Comments"]
+status_map:
+  "For Information": Shared
+  "For Review": Shared
+  "For Approval": Shared
+  "Approved": Published
+  "For Construction": Published
+  "Superseded": Archived

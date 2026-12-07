@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1036" width="1600" height="1036" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">haparchida-cde-json at a glance</title>
+<desc id="dsc">CDE registers, ISO 19650 folders, openCDE snapshots, BCF-XML and ICDD containers are read by one adapter each. Containers are reconciled across CDE handovers, optionally matched with sibling outputs (experimental) and pseudonymized. The pipeline then records the lifecycle history, builds a plain-file graph and monitoring reports, and writes the project JSON, manifest, overview, summary and RAG chunks. Dashed shapes are optional, the orange shape is experimental, dotted shapes are planned.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#495057"/></marker>
+<style>
+text{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;fill:#1f2937}
+.title{font-size:28px;font-weight:700}
+.sub{font-size:15px;fill:#4b5563}
+.h{font-size:13px;font-weight:700;fill:#6b7280;letter-spacing:.08em}
+.t{font-size:14.5px;font-weight:700}
+.tb{font-size:16px;font-weight:700}
+.s{font-size:13px;fill:#4b5563}
+.s2{font-size:12px;fill:#4b5563}
+.x{font-size:12px;fill:#6b7280}
+.flag{font-size:11.5px;fill:#6b7280}
+.badge{font-size:13px;font-weight:700;fill:#fff}
+.file{fill:#fff;stroke:#868e96;stroke-width:1.8}
+.req{fill:#edf2ff;stroke:#3b5bdb;stroke-width:1.8}
+.opt{fill:#fff;stroke:#3b5bdb;stroke-width:1.8;stroke-dasharray:7 5}
+.exp{fill:#fff4e6;stroke:#e8590c;stroke-width:2}
+.plan{fill:#f8f9fa;stroke:#868e96;stroke-width:1.8;stroke-dasharray:2 4}
+.rule{fill:#f8f9fa;stroke:#868e96;stroke-width:1.8}
+.out{fill:#ebfbee;stroke:#2b8a3e;stroke-width:1.8}
+.outopt{fill:#ebfbee;stroke:#2b8a3e;stroke-width:1.8;stroke-dasharray:7 5}
+.ar{stroke:#495057;stroke-width:2;fill:none}
+</style></defs>
+<rect width="1600" height="1036" fill="#ffffff"/>
+<text x="40" y="46" class="title">haparchida-cde-json at a glance</text>
+<text x="40" y="74" class="sub">Reads CDE exports, reconciles containers across systems and writes one AI-readable project JSON with history, graph and monitoring.</text>
+<rect x="1455.8" y="30" width="24" height="15" rx="3" class="plan"/>
+<text x="1487.8" y="43" class="x">planned</text>
+<rect x="1318.6" y="30" width="24" height="15" rx="3" class="exp"/>
+<text x="1350.6" y="43" class="x">experimental</text>
+<rect x="1161.6" y="30" width="24" height="15" rx="3" class="opt"/>
+<text x="1193.6" y="43" class="x">optional (flag)</text>
+<rect x="1031.0" y="30" width="24" height="15" rx="3" class="req"/>
+<text x="1063.0" y="43" class="x">always runs</text>
+<text x="40" y="118" class="h">INPUT</text>
+<text x="330" y="118" class="h">PIPELINE</text>
+<text x="330" y="134" class="x">runs in this order</text>
+<text x="930" y="118" class="h">OUTPUT</text>
+<text x="930" y="134" class="x">written to --out &lt;folder&gt;</text>
+<rect x="40" y="156" width="250" height="152" rx="10" class="file"/>
+<text x="54" y="183" class="t">Your CDE data</text>
+<text x="54" y="204" class="s">CSV, TSV, XLSX or JSON register</text>
+<text x="54" y="224" class="s">ISO 19650 folder tree</text>
+<text x="54" y="244" class="s">openCDE snapshot (JSON)</text>
+<text x="54" y="264" class="s">BCF-XML (.bcf, .bcfzip)</text>
+<text x="54" y="284" class="s">ICDD container (.icdd)</text>
+<rect x="330" y="156" width="520" height="62" rx="10" class="req"/>
+<circle cx="354" cy="187" r="13" fill="#3b5bdb"/>
+<text x="354" y="192" class="badge" text-anchor="middle">1</text>
+<text x="378" y="182" class="t">Read the sources</text>
+<text x="378" y="203" class="s2">adapter per source; DE/EN statuses become ISO 19650 states, raw value kept</text>
+<text x="836" y="182" class="flag" text-anchor="end">--register --folder --opencde --bcf --icdd</text>
+<path d="M590,218 V239" class="ar" marker-end="url(#ah)"/>
+<rect x="330" y="240" width="520" height="62" rx="10" class="req"/>
+<circle cx="354" cy="271" r="13" fill="#3b5bdb"/>
+<text x="354" y="276" class="badge" text-anchor="middle">2</text>
+<text x="378" y="266" class="t">Reconcile across CDEs</text>
+<text x="378" y="287" class="s2">known file hash wins, then the mapping file, then the ID as written</text>
+<text x="836" y="266" class="flag" text-anchor="end">--id-map</text>
+<path d="M590,302 V323" class="ar" marker-end="url(#ah)"/>
+<rect x="330" y="324" width="520" height="62" rx="10" class="exp"/>
+<circle cx="354" cy="355" r="13" fill="#e8590c"/>
+<text x="354" y="360" class="badge" text-anchor="middle">3</text>
+<text x="378" y="350" class="t">Match sibling outputs</text>
+<text x="378" y="371" class="s2">adds missing values from other haparchida outputs and flags conflicts</text>
+<text x="836" y="350" class="flag" text-anchor="end">--link-workspace</text>
+<path d="M590,386 V407" class="ar" marker-end="url(#ah)"/>
+<rect x="330" y="408" width="520" height="62" rx="10" class="opt"/>
+<circle cx="354" cy="439" r="13" fill="#748ffc"/>
+<text x="354" y="444" class="badge" text-anchor="middle">4</text>
+<text x="378" y="434" class="t">Pseudonymize</text>
+<text x="378" y="455" class="s2">replaces person names, e-mails and organizations the same way every run</text>
+<text x="836" y="434" class="flag" text-anchor="end">--anonymize --anon-salt</text>
+<path d="M590,470 V491" class="ar" marker-end="url(#ah)"/>
+<rect x="330" y="492" width="520" height="62" rx="10" class="req"/>
+<circle cx="354" cy="523" r="13" fill="#3b5bdb"/>
+<text x="354" y="528" class="badge" text-anchor="middle">5</text>
+<text x="378" y="518" class="t">Record the history</text>
+<text x="378" y="539" class="s2">appends new lifecycle events once (by event ID), rebuilds the SQLite index</text>
+<path d="M590,554 V575" class="ar" marker-end="url(#ah)"/>
+<rect x="930" y="492" width="630" height="58" rx="10" class="out"/>
+<text x="944" y="516" class="t">_history/</text>
+<text x="944" y="536" class="s2">events.jsonl (append-only) and cde_history.db (SQLite index)</text>
+<path d="M850,523 H928" class="ar" marker-end="url(#ah)"/>
+<rect x="330" y="576" width="520" height="62" rx="10" class="req"/>
+<circle cx="354" cy="607" r="13" fill="#3b5bdb"/>
+<text x="354" y="612" class="badge" text-anchor="middle">6</text>
+<text x="378" y="602" class="t">Graph and controlling</text>
+<text x="378" y="623" class="s2">plain-file graph, stakeholder matrix, phase-gate checks and KPIs</text>
+<text x="836" y="602" class="flag" text-anchor="end">--phase-template</text>
+<path d="M590,638 V659" class="ar" marker-end="url(#ah)"/>
+<rect x="930" y="576" width="630" height="76" rx="10" class="out"/>
+<text x="944" y="600" class="t">_library/ and monitoring/</text>
+<text x="944" y="620" class="s2">_library/: catalog.jsonl, nodes.csv, edges.csv</text>
+<text x="944" y="638" class="s2">monitoring/: delivery_controlling.md, bottlenecks_and_kpis.csv, stakeholder_matrix.csv</text>
+<path d="M850,607 H928" class="ar" marker-end="url(#ah)"/>
+<rect x="330" y="660" width="520" height="62" rx="10" class="req"/>
+<circle cx="354" cy="691" r="13" fill="#3b5bdb"/>
+<text x="354" y="696" class="badge" text-anchor="middle">7</text>
+<text x="378" y="686" class="t">Write the project files</text>
+<text x="378" y="707" class="s2">canonical JSON, manifest, overview, summary and RAG chunks</text>
+<text x="836" y="686" class="flag" text-anchor="end">--profile jsonld-icdd</text>
+<rect x="930" y="660" width="630" height="94" rx="10" class="out"/>
+<text x="944" y="684" class="t">Project files</text>
+<text x="944" y="704" class="s2">&lt;slug&gt;.cde.json (cde.project/1) and 00_project_manifest.json</text>
+<text x="944" y="722" class="s2">00_Project_Overview.md, &lt;slug&gt;.dna.json and &lt;slug&gt;.chunks.jsonl</text>
+<text x="944" y="740" class="s2">&lt;slug&gt;.icdd.jsonld (only with --profile jsonld-icdd)</text>
+<path d="M850,691 H928" class="ar" marker-end="url(#ah)"/>
+<path d="M290,187 H328" class="ar" marker-end="url(#ah)"/>
+<rect x="40" y="800" width="490" height="176" rx="12" class="req"/>
+<text x="58" y="830" class="tb">Nothing the source said is lost</text>
+<text x="58" y="862" class="s">• raw_status and original values stay next to the normalized ones</text>
+<text x="58" y="886" class="s">• unmapped register columns are kept in unmapped_vendor_fields</text>
+<text x="58" y="910" class="s">• every field records the source it came from</text>
+<text x="58" y="934" class="s">• the ledger only appends; a re-run adds no duplicate events</text>
+<rect x="555" y="800" width="490" height="176" rx="12" class="rule"/>
+<text x="573" y="830" class="tb">Privacy and network</text>
+<text x="573" y="862" class="s">• runs on your machine, no telemetry</text>
+<text x="573" y="886" class="s">• openCDE client: GET only, token from OPENCDE_BEARER_TOKEN</text>
+<text x="573" y="910" class="s">• --anonymize hides names, e-mails and organizations</text>
+<text x="587" y="934" class="s">(file names and container titles are not changed)</text>
+<text x="573" y="958" class="s">• optional read-only MCP server for one output folder (mcp)</text>
+<rect x="1070" y="800" width="490" height="176" rx="12" class="plan"/>
+<text x="1088" y="830" class="tb">In the haparchida series</text>
+<text x="1544" y="830" class="x" text-anchor="end">planned</text>
+<text x="1088" y="862" class="s">• works on its own today</text>
+<text x="1088" y="886" class="s">• planned: write a card file per run and read a project</text>
+<text x="1102" y="910" class="s">registry back (--context), both through the</text>
+<text x="1102" y="934" class="s">haparchida-aec-orchestrator hub, which is not released yet</text>
+<text x="1088" y="958" class="s">• --link-workspace is experimental until then</text>
+<text x="40" y="1010" class="x">Other commands: history (read the ledger), profiles (list vendor profiles), mcp (read-only server). PyYAML is the only core dependency; openpyxl and mcp are optional extras.</text>
+</svg>

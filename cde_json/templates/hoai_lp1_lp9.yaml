@@ -1,0 +1,29 @@
+template_id: hoai_lp1_lp9
+framework: ISO_19650+HOAI
+description: German HOAI LP1-LP9 phase-gate requirements anchored to ISO 19650 container states (Klusmann et al., 2020; Akbas et al., 2025).
+gates:
+  - gate_id: LP3_ENTWURF
+    phase: LP3
+    label: "LP 3 — Entwurfsplanung (Preliminary/Design Freeze)"
+    required_status: Shared
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: LP4_GENEHMIGUNG
+    phase: LP4
+    label: "LP 4 — Genehmigungsplanung (Building Permit Submission / DBP)"
+    required_status: Published
+    required_disciplines: ["ARC", "FIR"]
+  - gate_id: LP5_AUSFUEHRUNG
+    phase: LP5
+    label: "LP 5 — Ausführungsplanung (Execution Design Release)"
+    required_status: Published
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: LP6_LP8_BAU
+    phase: LP6
+    label: "LP 6–8 — Vergabe & Objektüberwachung (Construction CDE Handover)"
+    required_status: Published
+    required_disciplines: ["ARC", "STR"]
+  - gate_id: LP9_DBL_HANDOVER
+    phase: LP9
+    label: "LP 9 — Objektbetreuung & Digital Building Logbook (DBL) Handover"
+    required_status: Published
+    required_disciplines: ["ARC"]

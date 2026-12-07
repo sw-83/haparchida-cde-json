@@ -1,0 +1,29 @@
+profile_id: dalux_en
+vendor: Dalux Box / Field Register Export
+language: en
+columns:
+  container_id: ["File ID", "Container ID", "Document Number", "Drawing Number"]
+  title: ["Title", "Subject", "Description"]
+  filename: ["File name", "Filename", "Name"]
+  revision_id: ["Version", "Revision", "Rev"]
+  status: ["File area", "Status", "Workflow Status", "Approval status"]
+  suitability: ["Suitability", "Status code"]
+  discipline: ["Discipline", "Trade", "Work package"]
+  document_type: ["Content type", "File type", "Document type"]
+  phase: ["Phase", "Project phase", "Stage"]
+  level: ["Building level", "Level", "Floor"]
+  sha256: ["SHA256", "Checksum", "File hash"]
+  uploaded_at: ["Uploaded", "Upload date", "Modified", "Created"]
+  reviewed_at: ["Reviewed", "Review date"]
+  approved_at: ["Approved", "Published date"]
+  uploaded_by: ["Uploaded by", "Company", "Author"]
+  reviewed_by: ["Reviewed by", "Reviewer"]
+  approved_by: ["Approved by", "Approver"]
+  review_outcome: ["Review outcome", "Decision"]
+  review_comments: ["Comment", "Review notes"]
+status_map:
+  "Files": WIP
+  "Shared files": Shared
+  "Published files": Published
+  "Published": Published
+  "Archived": Archived

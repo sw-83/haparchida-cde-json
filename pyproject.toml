@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "haparchida-cde-json"
+version = "0.1.0"
+description = "Universal Common Data Environment (CDE) metadata-to-JSON converter and semantic building lifecycle spine for the haparchida-* ecosystem"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+xlsx = ["openpyxl>=3.1"]
+mcp = ["mcp>=1.2,<2"]
+all = ["openpyxl>=3.1", "mcp>=1.2,<2"]
+
+[project.scripts]
+cde-json = "cde_json.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cde_json*"]
+
+[tool.setuptools.package-data]
+cde_json = ["profiles/*.yaml", "templates/*.yaml", "schemas/*.json"]

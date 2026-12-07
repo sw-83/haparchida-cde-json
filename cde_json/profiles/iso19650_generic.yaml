@@ -1,0 +1,28 @@
+profile_id: iso19650_generic
+vendor: Generic ISO 19650 Register
+language: en
+columns:
+  container_id: ["container_id", "Document ID", "DocID", "ContainerID", "ID"]
+  title: ["title", "Title", "Document Title", "Description", "Name"]
+  filename: ["filename", "File Name", "Filename", "File"]
+  revision_id: ["revision", "Revision", "Rev", "Version"]
+  status: ["status", "Status", "CDE Status", "State"]
+  suitability: ["suitability", "Suitability", "Suitability Code"]
+  discipline: ["discipline", "Discipline", "Originator Role", "Role"]
+  document_type: ["document_type", "Type", "DocType", "Container Type"]
+  phase: ["phase", "Phase", "Stage", "Lifecycle Phase"]
+  level: ["level", "Level", "Storey", "Floor"]
+  sha256: ["sha256", "SHA256", "Hash", "Checksum"]
+  uploaded_at: ["uploaded_at", "Upload Date", "Created", "Issue Date", "Date"]
+  reviewed_at: ["reviewed_at", "Review Date"]
+  approved_at: ["approved_at", "Approval Date", "Approved Date"]
+  uploaded_by: ["uploaded_by", "Author", "Originator", "Uploaded By", "Company"]
+  reviewed_by: ["reviewed_by", "Reviewer", "Checked By"]
+  approved_by: ["approved_by", "Approver", "Approved By"]
+  review_outcome: ["review_outcome", "Review Outcome", "Approval Status"]
+  review_comments: ["review_comments", "Comments", "Review Comment"]
+status_map:
+  WIP: WIP
+  Shared: Shared
+  Published: Published
+  Archived: Archived

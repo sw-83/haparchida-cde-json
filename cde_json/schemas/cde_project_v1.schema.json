@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sw-83/haparchida-cde-json/schemas/cde_project_v1.schema.json",
+  "title": "haparchida-cde-json Canonical Project Spine (cde.project/1)",
+  "type": "object",
+  "required": ["schema", "project_id", "project_name", "lifecycle_framework", "cde_sources", "containers"],
+  "properties": {
+    "schema": { "const": "cde.project/1" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "project_name": { "type": "string" },
+    "lifecycle_framework": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "anonymized": { "type": "boolean" },
+    "cde_sources": { "type": "array", "items": { "type": "object" } },
+    "stakeholders": { "type": "array", "items": { "type": "object" } },
+    "containers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["container_id", "current_status", "revisions"],
+        "properties": {
+          "container_id": { "type": "string" },
+          "current_status": { "enum": ["WIP", "Shared", "Published", "Archived", "Unknown"] },
+          "revisions": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    "bcf_issues": { "type": "array", "items": { "type": "object" } },
+    "semantic_links": { "type": "array", "items": { "type": "object" } },
+    "discrepancies": { "type": "array", "items": { "type": "object" } },
+    "events": { "type": "array", "items": { "type": "object" } }
+  }
+}

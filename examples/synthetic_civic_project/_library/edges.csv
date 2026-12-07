@@ -1,0 +1,66 @@
+source,target,relation,provenance,reason
+11111111-1111-1111-1111-111111111111,2O2Fr$t4X7Zf8NOew3FLOH,AFFECTS_IFC_ELEMENT,bcf_fixture_c_issues,BCF viewpoint component selection
+33333333-3333-3333-3333-333333333333,3xyzStairGuid00000001,AFFECTS_IFC_ELEMENT,cde_opencde_fixture_d_opencde_snapshot,BCF viewpoint component selection
+PRJ01-ARC-B1-01-DR-A-0101@C01,ORG_7211a689f8bf,APPROVED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101@C01,ORG_ba3be7049e05,APPROVED_BY,cde_fixture_b_dalux_site,
+PRJ01-ARC-B1-XX-M3-A-0001@C01,ORG_7211a689f8bf,APPROVED_BY,cde_opencde_fixture_d_opencde_snapshot,
+PRJ01-FIR-B1-XX-RP-F-0001@C01,ORG_2ac293e29ecb,APPROVED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-STR-B1-XX-M3-S-0001@C01,ORG_2714cbe20dc6,APPROVED_BY,cde_fixture_b_dalux_site,
+PRJ01-ARC-B1-01-DR-A-0101@C01,ORG_01aa5362b111,AUTHORED_BY,cde_fixture_b_dalux_site,
+PRJ01-ARC-B1-01-DR-A-0101@C01,ORG_3c4f64baa145,AUTHORED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101@P01,ORG_3c4f64baa145,AUTHORED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101@P02,ORG_3c4f64baa145,AUTHORED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-XX-M3-A-0001@C01,ORG_3c4f64baa145,AUTHORED_BY,cde_opencde_fixture_d_opencde_snapshot,
+PRJ01-FIR-B1-XX-RP-F-0001@C01,ORG_f6a6560ab6d5,AUTHORED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-MEP-B1-01-DR-M-0201@P01,ORG_df746bebead2,AUTHORED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-STR-B1-XX-M3-S-0001@C01,ORG_6c97bd5e642c,AUTHORED_BY,cde_fixture_b_dalux_site,
+PRJ01-ARC-B1-01-DR-A-0101,vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json,CONTRADICTS_METADATA,haparchida-vectorpdf-json,CDE=Published vs Plankopf=WIP
+PRJ01,PRJ01-ARC-B1-01-DR-A-0101,HAS_CONTAINER,"cde_fixture_a_thinkproject_de,cde_fixture_b_dalux_site",
+PRJ01,PRJ01-ARC-B1-02-DR-A-0102,HAS_CONTAINER,cde_folder_iso19650_folder,
+PRJ01,PRJ01-ARC-B1-XX-M3-A-0001,HAS_CONTAINER,cde_opencde_fixture_d_opencde_snapshot,
+PRJ01,PRJ01-FIR-B1-XX-RP-F-0001,HAS_CONTAINER,"icdd_fixture_d_permit_package,cde_fixture_a_thinkproject_de",
+PRJ01,PRJ01-MEP-B1-01-DR-M-0201,HAS_CONTAINER,cde_fixture_a_thinkproject_de,
+PRJ01,PRJ01-STR-B1-XX-M3-S-0001,HAS_CONTAINER,cde_fixture_b_dalux_site,
+PRJ01-ARC-B1-01-DR-A-0101,PRJ01-ARC-B1-01-DR-A-0101@C01,HAS_REVISION,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101,PRJ01-ARC-B1-01-DR-A-0101@P01,HAS_REVISION,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101,PRJ01-ARC-B1-01-DR-A-0101@P02,HAS_REVISION,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-02-DR-A-0102,PRJ01-ARC-B1-02-DR-A-0102@C01,HAS_REVISION,cde_folder_iso19650_folder,
+PRJ01-ARC-B1-XX-M3-A-0001,PRJ01-ARC-B1-XX-M3-A-0001@C01,HAS_REVISION,cde_opencde_fixture_d_opencde_snapshot,
+PRJ01-FIR-B1-XX-RP-F-0001,PRJ01-FIR-B1-XX-RP-F-0001@C01,HAS_REVISION,icdd_fixture_d_permit_package,
+PRJ01-MEP-B1-01-DR-M-0201,PRJ01-MEP-B1-01-DR-M-0201@P01,HAS_REVISION,cde_fixture_a_thinkproject_de,
+PRJ01-STR-B1-XX-M3-S-0001,PRJ01-STR-B1-XX-M3-S-0001@C01,HAS_REVISION,cde_fixture_b_dalux_site,
+PRJ01-FIR-B1-XX-RP-F-0001,PRJ01-ARC-B1-01-DR-A-0101,ICDD_BINARYLINK,icdd_fixture_d_permit_package:permit_links.rdf,ISO 21597 ICDD linkset triple
+PRJ01,ORG_01aa5362b111,INVOLVES_STAKEHOLDER,reconcile,data_provider
+PRJ01,ORG_2714cbe20dc6,INVOLVES_STAKEHOLDER,reconcile,data_user
+PRJ01,ORG_2ac293e29ecb,INVOLVES_STAKEHOLDER,reconcile,data_user
+PRJ01,ORG_3c4f64baa145,INVOLVES_STAKEHOLDER,reconcile,data_provider
+PRJ01,ORG_6c97bd5e642c,INVOLVES_STAKEHOLDER,reconcile,data_provider
+PRJ01,ORG_7211a689f8bf,INVOLVES_STAKEHOLDER,reconcile,data_user
+PRJ01,ORG_ba3be7049e05,INVOLVES_STAKEHOLDER,reconcile,data_user
+PRJ01,ORG_df746bebead2,INVOLVES_STAKEHOLDER,reconcile,data_provider
+PRJ01,ORG_f6a6560ab6d5,INVOLVES_STAKEHOLDER,reconcile,data_provider
+PRJ01-ARC-B1-01-DR-A-0101,PHASE:LP6,IN_PHASE,iso19650,
+PRJ01-ARC-B1-XX-M3-A-0001,PHASE:LP5,IN_PHASE,iso19650,
+PRJ01-FIR-B1-XX-RP-F-0001,PHASE:LP4,IN_PHASE,iso19650,
+PRJ01-MEP-B1-01-DR-M-0201,PHASE:LP5,IN_PHASE,iso19650,
+PRJ01-STR-B1-XX-M3-S-0001,PHASE:LP5,IN_PHASE,iso19650,
+PRJ01-ARC-B1-01-DR-A-0101,outlook/20260422_140000_Release_Approval_PRJ01.md,LINKS_ARTIFACT,haparchida-outlook-markdown,Email attachment/subject match ([[Release Approval LP5]])
+PRJ01-ARC-B1-01-DR-A-0101,vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json,LINKS_ARTIFACT,haparchida-vectorpdf-json,Matched via sha256
+PRJ01-FIR-B1-XX-RP-F-0001,pdf_md/catalog.jsonl#doc_bsk_01,LINKS_ARTIFACT,haparchida-pdf-markdown,Matched report/permit/spec via catalog.jsonl
+PRJ01-STR-B1-XX-M3-S-0001,ifc/00_manifest.json,LINKS_ARTIFACT,haparchida-ifc-json,Matched IFC manifest (IFC4)
+PRJ01-ARC-B1-01-DR-A-0101,SITE-ARC-0101,MIGRATED_FROM,cde_fixture_b_dalux_site,Reconciled across CDE handover via sha256=5e35fcc4647d
+PRJ01-ARC-B1-01-DR-A-0101@C01,ORG_2714cbe20dc6,REVIEWED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101@P02,ORG_2714cbe20dc6,REVIEWED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-FIR-B1-XX-RP-F-0001@C01,ORG_2714cbe20dc6,REVIEWED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-MEP-B1-01-DR-M-0201@P01,ORG_2714cbe20dc6,REVIEWED_BY,cde_fixture_a_thinkproject_de,
+PRJ01-ARC-B1-01-DR-A-0101@C01,PRJ01-ARC-B1-01-DR-A-0101@P02,SUPERSEDES,cde_fixture_a_thinkproject_de,Chronological revision chain
+PRJ01-ARC-B1-01-DR-A-0101@P02,PRJ01-ARC-B1-01-DR-A-0101@P01,SUPERSEDES,cde_fixture_a_thinkproject_de,Chronological revision chain
+11111111-1111-1111-1111-111111111111,PRJ01-MEP-B1-01-DR-M-0201,TRACKS_ISSUE,bcf_fixture_c_issues,BCF document reference
+22222222-2222-2222-2222-222222222222,PRJ01-ARC-B1-01-DR-A-0101,TRACKS_ISSUE,bcf_fixture_c_issues,BCF document reference
+33333333-3333-3333-3333-333333333333,PRJ01-ARC-B1-XX-M3-A-0001,TRACKS_ISSUE,cde_opencde_fixture_d_opencde_snapshot,BCF document reference
+PRJ01,bcf_fixture_c_issues,USES_CDE,bcf_xml,Ingested CDE source
+PRJ01,cde_fixture_a_thinkproject_de,USES_CDE,tabular,Ingested CDE source
+PRJ01,cde_fixture_b_dalux_site,USES_CDE,tabular,Ingested CDE source
+PRJ01,cde_folder_iso19650_folder,USES_CDE,folder_iso19650,Ingested CDE source
+PRJ01,cde_opencde_fixture_d_opencde_snapshot,USES_CDE,opencde_api,Ingested CDE source
+PRJ01,icdd_fixture_d_permit_package,USES_CDE,icdd,Ingested CDE source

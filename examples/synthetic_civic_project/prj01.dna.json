@@ -1,0 +1,62 @@
+{
+  "cde_lineage": [
+    {
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "phases": [
+        "LP4",
+        "LP5"
+      ],
+      "profile": "thinkproject_de"
+    },
+    {
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "phases": [
+        "LP5",
+        "LP6"
+      ],
+      "profile": "dalux_en"
+    },
+    {
+      "cde_source_id": "cde_folder_iso19650_folder",
+      "phases": [],
+      "profile": "iso19650_folder_tree"
+    },
+    {
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "phases": [
+        "LP5"
+      ],
+      "profile": "buildingSMART_openCDE_v1"
+    },
+    {
+      "cde_source_id": "bcf_fixture_c_issues",
+      "phases": [],
+      "profile": "buildingSMART_BCF_XML"
+    },
+    {
+      "cde_source_id": "icdd_fixture_d_permit_package",
+      "phases": [],
+      "profile": "ISO_21597_ICDD"
+    }
+  ],
+  "container_count": 6,
+  "handover_readiness_flags": {
+    "discrepancies_open": 1,
+    "metadata_corrections_applied": 1,
+    "multi_cde_migrations": 1
+  },
+  "lifecycle_framework": "ISO_19650+HOAI",
+  "open_bcf_issues": 2,
+  "project_id": "PRJ01",
+  "project_name": "Synthetic Civic Building",
+  "published_pct": 83.3,
+  "revision_count": 10,
+  "schema": "cde.project_dna/1",
+  "sibling_haparchida_links": {
+    "haparchida-ifc-json": 1,
+    "haparchida-outlook-markdown": 1,
+    "haparchida-pdf-markdown": 1,
+    "haparchida-vectorpdf-json": 1
+  },
+  "stakeholder_count": 9
+}

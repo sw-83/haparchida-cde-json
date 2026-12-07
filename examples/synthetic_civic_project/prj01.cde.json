@@ -1,0 +1,1651 @@
+{
+  "anonymized": false,
+  "bcf_issues": [
+    {
+      "affected_ifc_guids": [
+        "3xyzStairGuid00000001"
+      ],
+      "assigned_to": "Studio Alpha",
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "comments": [],
+      "creation_author": "BrandSafe Epsilon",
+      "creation_date": "2026-04-20T08:00:00Z",
+      "description": "",
+      "due_date": "",
+      "labels": [],
+      "linked_container_ids": [
+        "PRJ01-ARC-B1-XX-M3-A-0001"
+      ],
+      "modified_date": "",
+      "priority": "Medium",
+      "source_adapter": "opencde_api",
+      "stage": "LP5",
+      "status": "Open",
+      "title": "Verify exit stair width in ARC IFC model",
+      "topic_guid": "33333333-3333-3333-3333-333333333333",
+      "topic_type": ""
+    },
+    {
+      "affected_ifc_guids": [
+        "2O2Fr$t4X7Zf8NOew3FLOH"
+      ],
+      "assigned_to": "mep.delta@example.org",
+      "cde_source_id": "bcf_fixture_c_issues",
+      "comments": [
+        {
+          "author": "mep.delta@example.org",
+          "comment": "Re-routing duct by 150 mm, awaiting structural check.",
+          "date": "2026-04-16T11:30:00Z"
+        }
+      ],
+      "creation_author": "pm.beta@example.org",
+      "creation_date": "2026-04-15T10:00:00Z",
+      "description": "HVAC duct crosses beam near Grid C/4.",
+      "due_date": "",
+      "labels": [
+        "FireSafety",
+        "MEP"
+      ],
+      "linked_container_ids": [
+        "PRJ01-MEP-B1-01-DR-M-0201"
+      ],
+      "modified_date": "",
+      "priority": "High",
+      "source_adapter": "bcf_xml",
+      "stage": "LP5",
+      "status": "Open",
+      "title": "Duct clashes with structural beam in Level 01",
+      "topic_guid": "11111111-1111-1111-1111-111111111111",
+      "topic_type": "Clash"
+    },
+    {
+      "affected_ifc_guids": [],
+      "assigned_to": "arc.alpha@example.org",
+      "cde_source_id": "bcf_fixture_c_issues",
+      "comments": [],
+      "creation_author": "fire.epsilon@example.org",
+      "creation_date": "2026-04-13T09:00:00Z",
+      "description": "Corridor door 1.04 updated to T30-RS per BSK-2026-04.",
+      "due_date": "",
+      "labels": [],
+      "linked_container_ids": [
+        "PRJ01-ARC-B1-01-DR-A-0101"
+      ],
+      "modified_date": "2026-04-20T14:00:00Z",
+      "priority": "Normal",
+      "source_adapter": "bcf_xml",
+      "stage": "LP5",
+      "status": "Closed",
+      "title": "Upgrade corridor door to T30-RS",
+      "topic_guid": "22222222-2222-2222-2222-222222222222",
+      "topic_type": "Compliance"
+    }
+  ],
+  "cde_sources": [
+    {
+      "active_phases": [
+        "LP4",
+        "LP5"
+      ],
+      "adapter": "tabular",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "ingested_at": "2026-12-06T12:00:00Z",
+      "mapped_columns": [
+        "Bemerkung",
+        "Dateiname",
+        "Eignungscode",
+        "Eingangsdatum",
+        "Fachbereich",
+        "Freigabedatum",
+        "Freigeber",
+        "Geschoss",
+        "Index",
+        "Leistungsphase",
+        "Planart",
+        "Planbezeichnung",
+        "Plannummer",
+        "Prüfdatum",
+        "Prüfer",
+        "Prüfergebnis",
+        "SHA256",
+        "Status",
+        "Verfasser"
+      ],
+      "record_count": 5,
+      "source_uri": "fixture_a_thinkproject_de.csv",
+      "unmapped_columns": [
+        "TP_Custom_Bauteil"
+      ],
+      "vendor_profile": "thinkproject_de"
+    },
+    {
+      "active_phases": [
+        "LP5",
+        "LP6"
+      ],
+      "adapter": "tabular",
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "ingested_at": "2026-12-06T12:00:00Z",
+      "mapped_columns": [
+        "Approved",
+        "Approved by",
+        "Building level",
+        "Content type",
+        "Discipline",
+        "File ID",
+        "File area",
+        "File name",
+        "Phase",
+        "SHA256",
+        "Suitability",
+        "Title",
+        "Uploaded",
+        "Uploaded by",
+        "Version"
+      ],
+      "record_count": 2,
+      "source_uri": "fixture_b_dalux_site.xlsx",
+      "unmapped_columns": [
+        "Dalux_Zone"
+      ],
+      "vendor_profile": "dalux_en"
+    },
+    {
+      "active_phases": [],
+      "adapter": "folder_iso19650",
+      "cde_source_id": "cde_folder_iso19650_folder",
+      "ingested_at": "2026-12-06T12:00:00Z",
+      "mapped_columns": [],
+      "record_count": 1,
+      "source_uri": "iso19650_folder",
+      "unmapped_columns": [],
+      "vendor_profile": "iso19650_folder_tree"
+    },
+    {
+      "active_phases": [
+        "LP5"
+      ],
+      "adapter": "opencde_api",
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "ingested_at": "2026-12-06T12:00:00Z",
+      "mapped_columns": [
+        "approval_date",
+        "approver",
+        "discipline",
+        "document_type",
+        "phase",
+        "status",
+        "suitability"
+      ],
+      "record_count": 2,
+      "source_uri": "fixture_d_opencde_snapshot.json",
+      "unmapped_columns": [
+        "opencde_origin"
+      ],
+      "vendor_profile": "buildingSMART_openCDE_v1"
+    },
+    {
+      "active_phases": [],
+      "adapter": "bcf_xml",
+      "cde_source_id": "bcf_fixture_c_issues",
+      "ingested_at": "2026-12-06T12:00:00Z",
+      "mapped_columns": [],
+      "record_count": 2,
+      "source_uri": "fixture_c_issues.bcfzip",
+      "unmapped_columns": [],
+      "vendor_profile": "buildingSMART_BCF_XML"
+    },
+    {
+      "active_phases": [],
+      "adapter": "icdd",
+      "cde_source_id": "icdd_fixture_d_permit_package",
+      "ingested_at": "2026-12-06T12:00:00Z",
+      "mapped_columns": [],
+      "record_count": 1,
+      "source_uri": "fixture_d_permit_package.icdd",
+      "unmapped_columns": [],
+      "vendor_profile": "ISO_21597_ICDD"
+    }
+  ],
+  "containers": [
+    {
+      "cde_sources": [
+        "cde_fixture_a_thinkproject_de",
+        "cde_fixture_b_dalux_site"
+      ],
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "corrections": [],
+      "current_phase": "LP6",
+      "current_revision": "C01",
+      "current_sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+      "current_status": "Published",
+      "current_suitability": "A1",
+      "discipline": "ARC",
+      "discrepancies": [
+        {
+          "cde_value": "Published",
+          "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+          "discrepancy_id": "disc_1df5d43c67a9",
+          "field_name": "current_status",
+          "note": "CDE register status disagrees with on-sheet Plankopf status; inspect before release.",
+          "other_source": "haparchida-vectorpdf-json:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json",
+          "other_value": "WIP (Vorabzug (WIP))",
+          "resolution_status": "open",
+          "severity": "warning",
+          "type": "status_mismatch_register_vs_plankopf"
+        }
+      ],
+      "document_type": "Grundriss",
+      "level": "01.OG",
+      "linked_haparchida_artifacts": {
+        "haparchida-outlook-markdown": [
+          "outlook/20260422_140000_Release_Approval_PRJ01.md"
+        ],
+        "haparchida-vectorpdf-json": [
+          "vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json"
+        ]
+      },
+      "migrated_from_ids": [
+        "SITE-ARC-0101"
+      ],
+      "revisions": [
+        {
+          "approved_at": "",
+          "approved_by": "",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_a_thinkproject_de",
+          "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+          "corrections": [],
+          "discipline": "ARC",
+          "document_type": "Grundriss",
+          "filename": "PRJ01-ARC-B1-01-DR-A-0101_P01.pdf",
+          "level": "01.OG",
+          "linked_bcf_ids": [
+            "22222222-2222-2222-2222-222222222222"
+          ],
+          "linked_haparchida_artifacts": {},
+          "phase": "LP5",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "PRJ01-ARC-B1-01-DR-A-0101",
+              "source_adapter": "tabular",
+              "value": "PRJ01-ARC-B1-01-DR-A-0101"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Architektur",
+              "source_adapter": "tabular",
+              "value": "ARC"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Vorabzug",
+              "source_adapter": "tabular",
+              "value": "WIP"
+            }
+          },
+          "raw_status": "Vorabzug",
+          "review_comments": "Erstausgabe",
+          "review_outcome": "Draft",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "P01",
+          "sha256": "5f03b6f92d9eabc9d3c32ab5317b5c64ac0a21f6bc20b60a0b7b8ccd35f2f112",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "WIP",
+          "suitability": "S0",
+          "unmapped_vendor_fields": {
+            "TP_Custom_Bauteil": "Bauteil_A",
+            "_title_observed": "Grundriss 1. OG"
+          },
+          "uploaded_at": "2026-04-05T00:00:00Z",
+          "uploaded_by": "Studio Alpha"
+        },
+        {
+          "approved_at": "",
+          "approved_by": "",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_a_thinkproject_de",
+          "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+          "corrections": [],
+          "discipline": "ARC",
+          "document_type": "Grundriss",
+          "filename": "PRJ01-ARC-B1-01-DR-A-0101_P02.pdf",
+          "level": "01.OG",
+          "linked_bcf_ids": [
+            "22222222-2222-2222-2222-222222222222"
+          ],
+          "linked_haparchida_artifacts": {},
+          "phase": "LP5",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "PRJ01-ARC-B1-01-DR-A-0101",
+              "source_adapter": "tabular",
+              "value": "PRJ01-ARC-B1-01-DR-A-0101"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Architektur",
+              "source_adapter": "tabular",
+              "value": "ARC"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Zur Prüfung",
+              "source_adapter": "tabular",
+              "value": "Shared"
+            }
+          },
+          "raw_status": "Zur Prüfung",
+          "review_comments": "Brandschutztür T30-RS fehlt",
+          "review_outcome": "Rejected",
+          "reviewed_at": "2026-04-16T00:00:00Z",
+          "reviewed_by": "PM Beta",
+          "revision_id": "P02",
+          "sha256": "433856224397a368c31df7c65c73aa8b4e4cf58838ed37baa29cfc9f0d769f4e",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "Shared",
+          "suitability": "S3",
+          "unmapped_vendor_fields": {
+            "TP_Custom_Bauteil": "Bauteil_A",
+            "_title_observed": "Grundriss 1. OG"
+          },
+          "uploaded_at": "2026-04-12T00:00:00Z",
+          "uploaded_by": "Studio Alpha"
+        },
+        {
+          "approved_at": "2026-04-23T00:00:00Z",
+          "approved_by": "Client Gamma",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_a_thinkproject_de",
+          "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+          "corrections": [],
+          "discipline": "ARC",
+          "document_type": "Grundriss",
+          "filename": "PRJ01-ARC-B1-01-DR-A-0101_C01.pdf",
+          "level": "01.OG",
+          "linked_bcf_ids": [
+            "22222222-2222-2222-2222-222222222222"
+          ],
+          "linked_haparchida_artifacts": {
+            "haparchida-outlook-markdown": "outlook/20260422_140000_Release_Approval_PRJ01.md",
+            "haparchida-vectorpdf-json": "vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json"
+          },
+          "phase": "LP5",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "PRJ01-ARC-B1-01-DR-A-0101",
+              "source_adapter": "tabular",
+              "value": "PRJ01-ARC-B1-01-DR-A-0101"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Architektur",
+              "source_adapter": "tabular",
+              "value": "ARC"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Freigegeben",
+              "source_adapter": "tabular",
+              "value": "Published"
+            }
+          },
+          "raw_status": "Freigegeben",
+          "review_comments": "Ausführungsreif",
+          "review_outcome": "Approved",
+          "reviewed_at": "2026-04-22T00:00:00Z",
+          "reviewed_by": "PM Beta",
+          "revision_id": "C01",
+          "sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "Published",
+          "suitability": "A1",
+          "unmapped_vendor_fields": {
+            "TP_Custom_Bauteil": "Bauteil_A",
+            "_title_observed": "Grundriss 1. OG"
+          },
+          "uploaded_at": "2026-04-20T00:00:00Z",
+          "uploaded_by": "Studio Alpha"
+        },
+        {
+          "approved_at": "2026-05-03T12:00:00Z",
+          "approved_by": "Site Manager Psi",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_b_dalux_site",
+          "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+          "corrections": [],
+          "discipline": "ARC",
+          "document_type": "Drawing",
+          "filename": "SITE-ARC-0101_C01.pdf",
+          "level": "01.OG",
+          "linked_bcf_ids": [
+            "22222222-2222-2222-2222-222222222222"
+          ],
+          "linked_haparchida_artifacts": {
+            "haparchida-vectorpdf-json": "vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json"
+          },
+          "phase": "LP6",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_b_dalux_site",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "SITE-ARC-0101",
+              "source_adapter": "tabular",
+              "value": "SITE-ARC-0101"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_b_dalux_site",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Architecture",
+              "source_adapter": "tabular",
+              "value": "ARC"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_b_dalux_site",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Published files",
+              "source_adapter": "tabular",
+              "value": "Published"
+            }
+          },
+          "raw_status": "Published files",
+          "review_comments": "",
+          "review_outcome": "",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "C01",
+          "sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "Published",
+          "suitability": "A1",
+          "unmapped_vendor_fields": {
+            "Dalux_Zone": "Zone_North",
+            "_title_observed": "Floor Plan Level 01 (Site Copy)"
+          },
+          "uploaded_at": "2026-05-02T10:00:00Z",
+          "uploaded_by": "GC Omega"
+        }
+      ],
+      "title": "Grundriss 1. OG",
+      "unmapped_vendor_fields": {
+        "Dalux_Zone": "Zone_North",
+        "TP_Custom_Bauteil": "Bauteil_A"
+      }
+    },
+    {
+      "cde_sources": [
+        "cde_folder_iso19650_folder"
+      ],
+      "container_id": "PRJ01-ARC-B1-02-DR-A-0102",
+      "corrections": [],
+      "current_phase": "",
+      "current_revision": "C01",
+      "current_sha256": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e",
+      "current_status": "Published",
+      "current_suitability": "",
+      "discipline": "ARC",
+      "discrepancies": [],
+      "document_type": "DR",
+      "level": "02",
+      "linked_haparchida_artifacts": {},
+      "migrated_from_ids": [],
+      "revisions": [
+        {
+          "approved_at": "",
+          "approved_by": "",
+          "byte_size": 32,
+          "cde_source_id": "cde_folder_iso19650_folder",
+          "container_id": "PRJ01-ARC-B1-02-DR-A-0102",
+          "corrections": [],
+          "discipline": "ARC",
+          "document_type": "DR",
+          "filename": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+          "level": "02",
+          "linked_bcf_ids": [],
+          "linked_haparchida_artifacts": {},
+          "phase": "",
+          "provenance": {
+            "relative_path": {
+              "cde_source_id": "cde_folder_iso19650_folder",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "03_Published/PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+              "source_adapter": "folder_iso19650",
+              "value": "03_Published/PRJ01-ARC-B1-02-DR-A-0102_C01.pdf"
+            }
+          },
+          "raw_status": "03_Published",
+          "review_comments": "",
+          "review_outcome": "",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "C01",
+          "sha256": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e",
+          "source_adapter": "folder_iso19650",
+          "source_document_id": "",
+          "status": "Published",
+          "suitability": "",
+          "unmapped_vendor_fields": {},
+          "uploaded_at": "2026-12-06T12:00:00Z",
+          "uploaded_by": ""
+        }
+      ],
+      "title": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+      "unmapped_vendor_fields": {}
+    },
+    {
+      "cde_sources": [
+        "cde_opencde_fixture_d_opencde_snapshot"
+      ],
+      "container_id": "PRJ01-ARC-B1-XX-M3-A-0001",
+      "corrections": [],
+      "current_phase": "LP5",
+      "current_revision": "C01",
+      "current_sha256": "2ea41ecee4b23b6ba4e974f14ca37886e66a1f16955de376756e6764fc438997",
+      "current_status": "Published",
+      "current_suitability": "A1",
+      "discipline": "ARC",
+      "discrepancies": [],
+      "document_type": "BIM_IFC",
+      "level": "",
+      "linked_haparchida_artifacts": {},
+      "migrated_from_ids": [],
+      "revisions": [
+        {
+          "approved_at": "2026-04-21T15:00:00Z",
+          "approved_by": "Client Gamma",
+          "byte_size": 18432000,
+          "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+          "container_id": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "corrections": [],
+          "discipline": "ARC",
+          "document_type": "BIM_IFC",
+          "filename": "PRJ01-ARC-B1-XX-M3-A-0001_C01.ifc",
+          "level": "",
+          "linked_bcf_ids": [
+            "33333333-3333-3333-3333-333333333333"
+          ],
+          "linked_haparchida_artifacts": {},
+          "phase": "LP5",
+          "provenance": {
+            "opencde_standard": {
+              "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "source_adapter": "opencde_api",
+              "value": "1.0"
+            },
+            "status": {
+              "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Published",
+              "source_adapter": "opencde_api",
+              "value": "Published"
+            }
+          },
+          "raw_status": "Published",
+          "review_comments": "",
+          "review_outcome": "",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "C01",
+          "sha256": "2ea41ecee4b23b6ba4e974f14ca37886e66a1f16955de376756e6764fc438997",
+          "source_adapter": "opencde_api",
+          "source_document_id": "v-arc-001",
+          "status": "Published",
+          "suitability": "A1",
+          "unmapped_vendor_fields": {
+            "_title_observed": "Architectural BIM Model",
+            "opencde_origin": "native_api_benchmark"
+          },
+          "uploaded_at": "2026-04-19T09:00:00Z",
+          "uploaded_by": "Studio Alpha"
+        }
+      ],
+      "title": "Architectural BIM Model",
+      "unmapped_vendor_fields": {
+        "opencde_origin": "native_api_benchmark"
+      }
+    },
+    {
+      "cde_sources": [
+        "icdd_fixture_d_permit_package",
+        "cde_fixture_a_thinkproject_de"
+      ],
+      "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "corrections": [],
+      "current_phase": "LP4",
+      "current_revision": "C01",
+      "current_sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+      "current_status": "Published",
+      "current_suitability": "A1",
+      "discipline": "FIR",
+      "discrepancies": [],
+      "document_type": "Gutachten",
+      "level": "XX",
+      "linked_haparchida_artifacts": {
+        "haparchida-pdf-markdown": [
+          "pdf_md/catalog.jsonl#doc_bsk_01"
+        ]
+      },
+      "migrated_from_ids": [],
+      "revisions": [
+        {
+          "approved_at": "",
+          "approved_by": "",
+          "byte_size": 33,
+          "cde_source_id": "icdd_fixture_d_permit_package",
+          "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "corrections": [],
+          "discipline": "FIR",
+          "document_type": "",
+          "filename": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
+          "level": "",
+          "linked_bcf_ids": [],
+          "linked_haparchida_artifacts": {
+            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#doc_bsk_01"
+          },
+          "phase": "",
+          "provenance": {
+            "icdd_document": {
+              "cde_source_id": "icdd_fixture_d_permit_package",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "source_adapter": "icdd",
+              "value": "#PRJ01-FIR-B1-XX-RP-F-0001"
+            }
+          },
+          "raw_status": "Published",
+          "review_comments": "",
+          "review_outcome": "",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "C01",
+          "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+          "source_adapter": "icdd",
+          "source_document_id": "#PRJ01-FIR-B1-XX-RP-F-0001",
+          "status": "Published",
+          "suitability": "",
+          "unmapped_vendor_fields": {
+            "_title_observed": "Fire Safety Concept Permit"
+          },
+          "uploaded_at": "",
+          "uploaded_by": ""
+        },
+        {
+          "approved_at": "2026-03-05T00:00:00Z",
+          "approved_by": "Authority Zeta",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_a_thinkproject_de",
+          "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "corrections": [],
+          "discipline": "FIR",
+          "document_type": "Gutachten",
+          "filename": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
+          "level": "XX",
+          "linked_bcf_ids": [],
+          "linked_haparchida_artifacts": {
+            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#doc_bsk_01"
+          },
+          "phase": "LP4",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "PRJ01-FIR-B1-XX-RP-F-0001",
+              "source_adapter": "tabular",
+              "value": "PRJ01-FIR-B1-XX-RP-F-0001"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "",
+              "source_adapter": "inferred_from_iso19650_id",
+              "value": "FIR"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Freigegeben",
+              "source_adapter": "tabular",
+              "value": "Published"
+            }
+          },
+          "raw_status": "Freigegeben",
+          "review_comments": "Baugenehmigung erteilt",
+          "review_outcome": "Approved",
+          "reviewed_at": "2026-03-04T00:00:00Z",
+          "reviewed_by": "PM Beta",
+          "revision_id": "C01",
+          "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "Published",
+          "suitability": "A1",
+          "unmapped_vendor_fields": {
+            "TP_Custom_Bauteil": "Bauteil_A",
+            "_title_observed": "Brandschutzkonzept"
+          },
+          "uploaded_at": "2026-03-01T00:00:00Z",
+          "uploaded_by": "BrandSafe Epsilon"
+        }
+      ],
+      "title": "Fire Safety Concept Permit",
+      "unmapped_vendor_fields": {
+        "TP_Custom_Bauteil": "Bauteil_A"
+      }
+    },
+    {
+      "cde_sources": [
+        "cde_fixture_a_thinkproject_de"
+      ],
+      "container_id": "PRJ01-MEP-B1-01-DR-M-0201",
+      "corrections": [],
+      "current_phase": "LP5",
+      "current_revision": "P01",
+      "current_sha256": "2f35c6d84c7add02c8ff7d92032661b1a859df434e38e4fbd4b9a64fe0a80e05",
+      "current_status": "Shared",
+      "current_suitability": "S3",
+      "discipline": "MEP",
+      "discrepancies": [],
+      "document_type": "Grundriss",
+      "level": "01.OG",
+      "linked_haparchida_artifacts": {},
+      "migrated_from_ids": [],
+      "revisions": [
+        {
+          "approved_at": "",
+          "approved_by": "",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_a_thinkproject_de",
+          "container_id": "PRJ01-MEP-B1-01-DR-M-0201",
+          "corrections": [],
+          "discipline": "MEP",
+          "document_type": "Grundriss",
+          "filename": "PRJ01-MEP-B1-01-DR-M-0201_P01.pdf",
+          "level": "01.OG",
+          "linked_bcf_ids": [
+            "11111111-1111-1111-1111-111111111111"
+          ],
+          "linked_haparchida_artifacts": {},
+          "phase": "LP5",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "PRJ01-MEP-B1-01-DR-M-0201",
+              "source_adapter": "tabular",
+              "value": "PRJ01-MEP-B1-01-DR-M-0201"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "TGA",
+              "source_adapter": "tabular",
+              "value": "MEP"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_a_thinkproject_de",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Zur Prüfung",
+              "source_adapter": "tabular",
+              "value": "Shared"
+            }
+          },
+          "raw_status": "Zur Prüfung",
+          "review_comments": "Kollision mit Unterzug",
+          "review_outcome": "Rejected",
+          "reviewed_at": "2026-04-25T00:00:00Z",
+          "reviewed_by": "PM Beta",
+          "revision_id": "P01",
+          "sha256": "2f35c6d84c7add02c8ff7d92032661b1a859df434e38e4fbd4b9a64fe0a80e05",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "Shared",
+          "suitability": "S3",
+          "unmapped_vendor_fields": {
+            "TP_Custom_Bauteil": "Bauteil_A",
+            "_title_observed": "Lüftung 1. OG"
+          },
+          "uploaded_at": "2026-04-14T00:00:00Z",
+          "uploaded_by": "Ingenieure Delta"
+        }
+      ],
+      "title": "Lüftung 1. OG",
+      "unmapped_vendor_fields": {
+        "TP_Custom_Bauteil": "Bauteil_A"
+      }
+    },
+    {
+      "cde_sources": [
+        "cde_fixture_b_dalux_site"
+      ],
+      "container_id": "PRJ01-STR-B1-XX-M3-S-0001",
+      "corrections": [
+        {
+          "confidence": "high",
+          "corrected_value": "BIM_IFC",
+          "field_name": "document_type",
+          "previous_value": "",
+          "reason": "Confirmed IFC BIM model type from haparchida-ifc-json manifest",
+          "source_artifact": "ifc/00_manifest.json",
+          "source_converter": "haparchida-ifc-json"
+        }
+      ],
+      "current_phase": "LP5",
+      "current_revision": "C01",
+      "current_sha256": "1eddf092705e90cbc7e97a9594910f0ebd6301d356fde629b8d9026a9aae6ee1",
+      "current_status": "Published",
+      "current_suitability": "A1",
+      "discipline": "STR",
+      "discrepancies": [],
+      "document_type": "BIM_IFC",
+      "level": "XX",
+      "linked_haparchida_artifacts": {
+        "haparchida-ifc-json": [
+          "ifc/00_manifest.json"
+        ]
+      },
+      "migrated_from_ids": [],
+      "revisions": [
+        {
+          "approved_at": "2026-04-21T16:00:00Z",
+          "approved_by": "PM Beta",
+          "byte_size": null,
+          "cde_source_id": "cde_fixture_b_dalux_site",
+          "container_id": "PRJ01-STR-B1-XX-M3-S-0001",
+          "corrections": [],
+          "discipline": "STR",
+          "document_type": "",
+          "filename": "PRJ01-STR-B1-XX-M3-S-0001_C01.ifc",
+          "level": "XX",
+          "linked_bcf_ids": [],
+          "linked_haparchida_artifacts": {
+            "haparchida-ifc-json": "ifc/00_manifest.json"
+          },
+          "phase": "LP5",
+          "provenance": {
+            "container_id": {
+              "cde_source_id": "cde_fixture_b_dalux_site",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "PRJ01-STR-B1-XX-M3-S-0001",
+              "source_adapter": "tabular",
+              "value": "PRJ01-STR-B1-XX-M3-S-0001"
+            },
+            "discipline": {
+              "cde_source_id": "cde_fixture_b_dalux_site",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "",
+              "source_adapter": "inferred_from_iso19650_id",
+              "value": "STR"
+            },
+            "status": {
+              "cde_source_id": "cde_fixture_b_dalux_site",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "raw_value": "Published files",
+              "source_adapter": "tabular",
+              "value": "Published"
+            }
+          },
+          "raw_status": "Published files",
+          "review_comments": "",
+          "review_outcome": "",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "C01",
+          "sha256": "1eddf092705e90cbc7e97a9594910f0ebd6301d356fde629b8d9026a9aae6ee1",
+          "source_adapter": "tabular",
+          "source_document_id": "",
+          "status": "Published",
+          "suitability": "A1",
+          "unmapped_vendor_fields": {
+            "Dalux_Zone": "Zone_All",
+            "_title_observed": "Structural BIM Model"
+          },
+          "uploaded_at": "2026-04-18T08:00:00Z",
+          "uploaded_by": "StructWorks Kappa"
+        }
+      ],
+      "title": "Structural BIM Model",
+      "unmapped_vendor_fields": {
+        "Dalux_Zone": "Zone_All"
+      }
+    }
+  ],
+  "discrepancies": [
+    {
+      "cde_value": "Published",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "discrepancy_id": "disc_1df5d43c67a9",
+      "field_name": "current_status",
+      "note": "CDE register status disagrees with on-sheet Plankopf status; inspect before release.",
+      "other_source": "haparchida-vectorpdf-json:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json",
+      "other_value": "WIP (Vorabzug (WIP))",
+      "resolution_status": "open",
+      "severity": "warning",
+      "type": "status_mismatch_register_vs_plankopf"
+    }
+  ],
+  "events": [
+    {
+      "actor": "BrandSafe Epsilon",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "details": {
+        "raw_status": "Freigegeben",
+        "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+        "suitability": "A1"
+      },
+      "event_id": "ev_e369f4f5a82c",
+      "event_type": "revision_uploaded",
+      "from_state": "Published",
+      "phase": "LP4",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-03-01T00:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "Authority Zeta",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "details": {},
+      "event_id": "ev_5a3323126b89",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "LP4",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-03-05T00:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "Studio Alpha",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "raw_status": "Vorabzug",
+        "sha256": "5f03b6f92d9eabc9d3c32ab5317b5c64ac0a21f6bc20b60a0b7b8ccd35f2f112",
+        "suitability": "S0"
+      },
+      "event_id": "ev_6c457ce10f4b",
+      "event_type": "container_created",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "P01",
+      "timestamp": "2026-04-05T00:00:00Z",
+      "to_state": "WIP"
+    },
+    {
+      "actor": "Studio Alpha",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "raw_status": "Zur Prüfung",
+        "sha256": "433856224397a368c31df7c65c73aa8b4e4cf58838ed37baa29cfc9f0d769f4e",
+        "suitability": "S3"
+      },
+      "event_id": "ev_3fccb7309368",
+      "event_type": "revision_uploaded",
+      "from_state": "WIP",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "P02",
+      "timestamp": "2026-04-12T00:00:00Z",
+      "to_state": "Shared"
+    },
+    {
+      "actor": "fire.epsilon@example.org",
+      "cde_source_id": "bcf_fixture_c_issues",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "title": "Upgrade corridor door to T30-RS",
+        "topic_guid": "22222222-2222-2222-2222-222222222222"
+      },
+      "event_id": "ev_d06300a67972",
+      "event_type": "bcf_opened",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "",
+      "timestamp": "2026-04-13T09:00:00Z",
+      "to_state": "Closed"
+    },
+    {
+      "actor": "Ingenieure Delta",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-MEP-B1-01-DR-M-0201",
+      "details": {
+        "raw_status": "Zur Prüfung",
+        "sha256": "2f35c6d84c7add02c8ff7d92032661b1a859df434e38e4fbd4b9a64fe0a80e05",
+        "suitability": "S3"
+      },
+      "event_id": "ev_793456a1a01d",
+      "event_type": "container_created",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "P01",
+      "timestamp": "2026-04-14T00:00:00Z",
+      "to_state": "Shared"
+    },
+    {
+      "actor": "pm.beta@example.org",
+      "cde_source_id": "bcf_fixture_c_issues",
+      "container_id": "PRJ01-MEP-B1-01-DR-M-0201",
+      "details": {
+        "title": "Duct clashes with structural beam in Level 01",
+        "topic_guid": "11111111-1111-1111-1111-111111111111"
+      },
+      "event_id": "ev_92f6370831a6",
+      "event_type": "bcf_opened",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "",
+      "timestamp": "2026-04-15T10:00:00Z",
+      "to_state": "Open"
+    },
+    {
+      "actor": "PM Beta",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {},
+      "event_id": "ev_3e35c0ef22cd",
+      "event_type": "status_changed",
+      "from_state": "WIP",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "P02",
+      "timestamp": "2026-04-16T00:00:00Z",
+      "to_state": "Shared"
+    },
+    {
+      "actor": "PM Beta",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "comments": "Brandschutztür T30-RS fehlt",
+        "outcome": "Rejected"
+      },
+      "event_id": "ev_f0ef6858831b",
+      "event_type": "rejected",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "P02",
+      "timestamp": "2026-04-16T00:00:00Z",
+      "to_state": ""
+    },
+    {
+      "actor": "StructWorks Kappa",
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "container_id": "PRJ01-STR-B1-XX-M3-S-0001",
+      "details": {
+        "raw_status": "Published files",
+        "sha256": "1eddf092705e90cbc7e97a9594910f0ebd6301d356fde629b8d9026a9aae6ee1",
+        "suitability": "A1"
+      },
+      "event_id": "ev_b4b9dc836dcd",
+      "event_type": "container_created",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-18T08:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "Studio Alpha",
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "container_id": "PRJ01-ARC-B1-XX-M3-A-0001",
+      "details": {
+        "raw_status": "Published",
+        "sha256": "2ea41ecee4b23b6ba4e974f14ca37886e66a1f16955de376756e6764fc438997",
+        "suitability": "A1"
+      },
+      "event_id": "ev_7f5e173f5657",
+      "event_type": "container_created",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-19T09:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "Studio Alpha",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "raw_status": "Freigegeben",
+        "sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+        "suitability": "A1"
+      },
+      "event_id": "ev_863c299f639a",
+      "event_type": "revision_uploaded",
+      "from_state": "Shared",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-20T00:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "BrandSafe Epsilon",
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "container_id": "PRJ01-ARC-B1-XX-M3-A-0001",
+      "details": {
+        "title": "Verify exit stair width in ARC IFC model",
+        "topic_guid": "33333333-3333-3333-3333-333333333333"
+      },
+      "event_id": "ev_08be60c2b834",
+      "event_type": "bcf_opened",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "",
+      "timestamp": "2026-04-20T08:00:00Z",
+      "to_state": "Open"
+    },
+    {
+      "actor": "arc.alpha@example.org",
+      "cde_source_id": "bcf_fixture_c_issues",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "topic_guid": "22222222-2222-2222-2222-222222222222"
+      },
+      "event_id": "ev_f367d73dab5f",
+      "event_type": "bcf_resolved",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "",
+      "timestamp": "2026-04-20T14:00:00Z",
+      "to_state": "Closed"
+    },
+    {
+      "actor": "Client Gamma",
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "container_id": "PRJ01-ARC-B1-XX-M3-A-0001",
+      "details": {},
+      "event_id": "ev_d6552ed7b51b",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-21T15:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "PM Beta",
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "container_id": "PRJ01-STR-B1-XX-M3-S-0001",
+      "details": {},
+      "event_id": "ev_1eec6d40159c",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-21T16:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "Client Gamma",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {},
+      "event_id": "ev_aa3d71424a78",
+      "event_type": "status_changed",
+      "from_state": "Shared",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-23T00:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "Client Gamma",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {},
+      "event_id": "ev_c68edd14c353",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-04-23T00:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "PM Beta",
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "container_id": "PRJ01-MEP-B1-01-DR-M-0201",
+      "details": {
+        "comments": "Kollision mit Unterzug",
+        "outcome": "Rejected"
+      },
+      "event_id": "ev_149dbe0d22f1",
+      "event_type": "rejected",
+      "from_state": "",
+      "phase": "LP5",
+      "project_id": "PRJ01",
+      "revision_id": "P01",
+      "timestamp": "2026-04-25T00:00:00Z",
+      "to_state": ""
+    },
+    {
+      "actor": "GC Omega",
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "raw_status": "Published files",
+        "sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+        "suitability": "A1"
+      },
+      "event_id": "ev_4d5dfb3830e5",
+      "event_type": "revision_uploaded",
+      "from_state": "Published",
+      "phase": "LP6",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-05-02T10:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "GC Omega",
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {
+        "sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481"
+      },
+      "event_id": "ev_e94cc02371d0",
+      "event_type": "cde_migrated",
+      "from_state": "SITE-ARC-0101",
+      "phase": "LP6",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-05-02T10:00:00Z",
+      "to_state": "PRJ01-ARC-B1-01-DR-A-0101"
+    },
+    {
+      "actor": "Site Manager Psi",
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "details": {},
+      "event_id": "ev_a2b67f947b56",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "LP6",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-05-03T12:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "",
+      "cde_source_id": "haparchida-ifc-json",
+      "container_id": "PRJ01-STR-B1-XX-M3-S-0001",
+      "details": {
+        "field_name": "document_type",
+        "reason": "Confirmed IFC BIM model type from haparchida-ifc-json manifest",
+        "source_artifact": "ifc/00_manifest.json"
+      },
+      "event_id": "ev_5a719697fece",
+      "event_type": "metadata_corrected",
+      "from_state": "",
+      "phase": "",
+      "project_id": "PRJ01",
+      "revision_id": "",
+      "timestamp": "2026-12-06T12:00:00Z",
+      "to_state": "BIM_IFC"
+    },
+    {
+      "actor": "",
+      "cde_source_id": "icdd_fixture_d_permit_package",
+      "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "details": {},
+      "event_id": "ev_5cde95b6b5bf",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-12-06T12:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "",
+      "cde_source_id": "icdd_fixture_d_permit_package",
+      "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "details": {
+        "raw_status": "Published",
+        "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+        "suitability": ""
+      },
+      "event_id": "ev_c36799b9562b",
+      "event_type": "container_created",
+      "from_state": "",
+      "phase": "",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-12-06T12:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "",
+      "cde_source_id": "cde_folder_iso19650_folder",
+      "container_id": "PRJ01-ARC-B1-02-DR-A-0102",
+      "details": {},
+      "event_id": "ev_c46fa6ba8981",
+      "event_type": "approved",
+      "from_state": "",
+      "phase": "",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-12-06T12:00:00Z",
+      "to_state": "Published"
+    },
+    {
+      "actor": "",
+      "cde_source_id": "cde_folder_iso19650_folder",
+      "container_id": "PRJ01-ARC-B1-02-DR-A-0102",
+      "details": {
+        "raw_status": "03_Published",
+        "sha256": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e",
+        "suitability": ""
+      },
+      "event_id": "ev_d2ea696891ec",
+      "event_type": "container_created",
+      "from_state": "",
+      "phase": "",
+      "project_id": "PRJ01",
+      "revision_id": "C01",
+      "timestamp": "2026-12-06T12:00:00Z",
+      "to_state": "Published"
+    }
+  ],
+  "generated_at": "2026-12-06T12:00:00Z",
+  "lifecycle_framework": "ISO_19650+HOAI",
+  "project_id": "PRJ01",
+  "project_name": "Synthetic Civic Building",
+  "schema": "cde.project/1",
+  "semantic_links": [
+    {
+      "provenance": "icdd_fixture_d_permit_package:permit_links.rdf",
+      "reason": "ISO 21597 ICDD linkset triple",
+      "relation": "ICDD_BINARYLINK",
+      "source_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "source_type": "Container",
+      "target_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "target_type": "Container"
+    },
+    {
+      "provenance": "cde_fixture_b_dalux_site",
+      "reason": "Reconciled across CDE handover via sha256=5e35fcc4647d",
+      "relation": "MIGRATED_FROM",
+      "source_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "source_type": "Container",
+      "target_id": "SITE-ARC-0101",
+      "target_type": "Container"
+    },
+    {
+      "provenance": "cde_fixture_a_thinkproject_de",
+      "reason": "Chronological revision chain",
+      "relation": "SUPERSEDES",
+      "source_id": "PRJ01-ARC-B1-01-DR-A-0101@P02",
+      "source_type": "Revision",
+      "target_id": "PRJ01-ARC-B1-01-DR-A-0101@P01",
+      "target_type": "Revision"
+    },
+    {
+      "provenance": "cde_fixture_a_thinkproject_de",
+      "reason": "Chronological revision chain",
+      "relation": "SUPERSEDES",
+      "source_id": "PRJ01-ARC-B1-01-DR-A-0101@C01",
+      "source_type": "Revision",
+      "target_id": "PRJ01-ARC-B1-01-DR-A-0101@P02",
+      "target_type": "Revision"
+    },
+    {
+      "provenance": "cde_opencde_fixture_d_opencde_snapshot",
+      "reason": "BCF document reference",
+      "relation": "TRACKS_ISSUE",
+      "source_id": "33333333-3333-3333-3333-333333333333",
+      "source_type": "BcfIssue",
+      "target_id": "PRJ01-ARC-B1-XX-M3-A-0001",
+      "target_type": "Container"
+    },
+    {
+      "provenance": "cde_opencde_fixture_d_opencde_snapshot",
+      "reason": "BCF viewpoint component selection",
+      "relation": "AFFECTS_IFC_ELEMENT",
+      "source_id": "33333333-3333-3333-3333-333333333333",
+      "source_type": "BcfIssue",
+      "target_id": "3xyzStairGuid00000001",
+      "target_type": "IfcElement"
+    },
+    {
+      "provenance": "bcf_fixture_c_issues",
+      "reason": "BCF document reference",
+      "relation": "TRACKS_ISSUE",
+      "source_id": "11111111-1111-1111-1111-111111111111",
+      "source_type": "BcfIssue",
+      "target_id": "PRJ01-MEP-B1-01-DR-M-0201",
+      "target_type": "Container"
+    },
+    {
+      "provenance": "bcf_fixture_c_issues",
+      "reason": "BCF viewpoint component selection",
+      "relation": "AFFECTS_IFC_ELEMENT",
+      "source_id": "11111111-1111-1111-1111-111111111111",
+      "source_type": "BcfIssue",
+      "target_id": "2O2Fr$t4X7Zf8NOew3FLOH",
+      "target_type": "IfcElement"
+    },
+    {
+      "provenance": "bcf_fixture_c_issues",
+      "reason": "BCF document reference",
+      "relation": "TRACKS_ISSUE",
+      "source_id": "22222222-2222-2222-2222-222222222222",
+      "source_type": "BcfIssue",
+      "target_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "target_type": "Container"
+    },
+    {
+      "provenance": "haparchida-ifc-json",
+      "reason": "Matched IFC manifest (IFC4)",
+      "relation": "LINKS_ARTIFACT",
+      "source_id": "PRJ01-STR-B1-XX-M3-S-0001",
+      "source_type": "Container",
+      "target_id": "ifc/00_manifest.json",
+      "target_type": "IfcModelArtifact"
+    },
+    {
+      "provenance": "haparchida-vectorpdf-json",
+      "reason": "Matched via sha256",
+      "relation": "LINKS_ARTIFACT",
+      "source_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "source_type": "Container",
+      "target_id": "vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json",
+      "target_type": "VectorPdfArtifact"
+    },
+    {
+      "provenance": "haparchida-vectorpdf-json",
+      "reason": "CDE=Published vs Plankopf=WIP",
+      "relation": "CONTRADICTS_METADATA",
+      "source_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "source_type": "Container",
+      "target_id": "vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json",
+      "target_type": "VectorPdfArtifact"
+    },
+    {
+      "provenance": "haparchida-pdf-markdown",
+      "reason": "Matched report/permit/spec via catalog.jsonl",
+      "relation": "LINKS_ARTIFACT",
+      "source_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+      "source_type": "Container",
+      "target_id": "pdf_md/catalog.jsonl#doc_bsk_01",
+      "target_type": "PdfMarkdownArtifact"
+    },
+    {
+      "provenance": "haparchida-outlook-markdown",
+      "reason": "Email attachment/subject match ([[Release Approval LP5]])",
+      "relation": "LINKS_ARTIFACT",
+      "source_id": "PRJ01-ARC-B1-01-DR-A-0101",
+      "source_type": "Container",
+      "target_id": "outlook/20260422_140000_Release_Approval_PRJ01.md",
+      "target_type": "OutlookEmailThread"
+    }
+  ],
+  "stakeholders": [
+    {
+      "contacts": [],
+      "discipline": "",
+      "lifecycle_roles": {
+        "LP4": [
+          "data_user"
+        ]
+      },
+      "name": "Authority Zeta",
+      "org_id": "ORG_2ac293e29ecb",
+      "roles": [
+        "data_user"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "FIR",
+      "lifecycle_roles": {
+        "LP4": [
+          "data_provider"
+        ]
+      },
+      "name": "BrandSafe Epsilon",
+      "org_id": "ORG_f6a6560ab6d5",
+      "roles": [
+        "data_provider"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "",
+      "lifecycle_roles": {
+        "LP5": [
+          "data_user"
+        ]
+      },
+      "name": "Client Gamma",
+      "org_id": "ORG_7211a689f8bf",
+      "roles": [
+        "data_user"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "ARC",
+      "lifecycle_roles": {
+        "LP6": [
+          "data_provider"
+        ]
+      },
+      "name": "GC Omega",
+      "org_id": "ORG_01aa5362b111",
+      "roles": [
+        "data_provider"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "MEP",
+      "lifecycle_roles": {
+        "LP5": [
+          "data_provider"
+        ]
+      },
+      "name": "Ingenieure Delta",
+      "org_id": "ORG_df746bebead2",
+      "roles": [
+        "data_provider"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "",
+      "lifecycle_roles": {
+        "LP4": [
+          "data_user"
+        ],
+        "LP5": [
+          "data_user"
+        ]
+      },
+      "name": "PM Beta",
+      "org_id": "ORG_2714cbe20dc6",
+      "roles": [
+        "data_user"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "",
+      "lifecycle_roles": {
+        "LP6": [
+          "data_user"
+        ]
+      },
+      "name": "Site Manager Psi",
+      "org_id": "ORG_ba3be7049e05",
+      "roles": [
+        "data_user"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "STR",
+      "lifecycle_roles": {
+        "LP5": [
+          "data_provider"
+        ]
+      },
+      "name": "StructWorks Kappa",
+      "org_id": "ORG_6c97bd5e642c",
+      "roles": [
+        "data_provider"
+      ]
+    },
+    {
+      "contacts": [],
+      "discipline": "ARC",
+      "lifecycle_roles": {
+        "LP5": [
+          "data_provider"
+        ]
+      },
+      "name": "Studio Alpha",
+      "org_id": "ORG_3c4f64baa145",
+      "roles": [
+        "data_provider"
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,150 @@
+{
+  "anonymized": false,
+  "column_conservation_audit": [
+    {
+      "cde_source_id": "cde_fixture_a_thinkproject_de",
+      "mapped_columns": [
+        "Bemerkung",
+        "Dateiname",
+        "Eignungscode",
+        "Eingangsdatum",
+        "Fachbereich",
+        "Freigabedatum",
+        "Freigeber",
+        "Geschoss",
+        "Index",
+        "Leistungsphase",
+        "Planart",
+        "Planbezeichnung",
+        "Plannummer",
+        "Prüfdatum",
+        "Prüfer",
+        "Prüfergebnis",
+        "SHA256",
+        "Status",
+        "Verfasser"
+      ],
+      "unmapped_columns": [
+        "TP_Custom_Bauteil"
+      ],
+      "vendor_profile": "thinkproject_de"
+    },
+    {
+      "cde_source_id": "cde_fixture_b_dalux_site",
+      "mapped_columns": [
+        "Approved",
+        "Approved by",
+        "Building level",
+        "Content type",
+        "Discipline",
+        "File ID",
+        "File area",
+        "File name",
+        "Phase",
+        "SHA256",
+        "Suitability",
+        "Title",
+        "Uploaded",
+        "Uploaded by",
+        "Version"
+      ],
+      "unmapped_columns": [
+        "Dalux_Zone"
+      ],
+      "vendor_profile": "dalux_en"
+    },
+    {
+      "cde_source_id": "cde_folder_iso19650_folder",
+      "mapped_columns": [],
+      "unmapped_columns": [],
+      "vendor_profile": "iso19650_folder_tree"
+    },
+    {
+      "cde_source_id": "cde_opencde_fixture_d_opencde_snapshot",
+      "mapped_columns": [
+        "approval_date",
+        "approver",
+        "discipline",
+        "document_type",
+        "phase",
+        "status",
+        "suitability"
+      ],
+      "unmapped_columns": [
+        "opencde_origin"
+      ],
+      "vendor_profile": "buildingSMART_openCDE_v1"
+    },
+    {
+      "cde_source_id": "bcf_fixture_c_issues",
+      "mapped_columns": [],
+      "unmapped_columns": [],
+      "vendor_profile": "buildingSMART_BCF_XML"
+    },
+    {
+      "cde_source_id": "icdd_fixture_d_permit_package",
+      "mapped_columns": [],
+      "unmapped_columns": [],
+      "vendor_profile": "ISO_21597_ICDD"
+    }
+  ],
+  "controlling_template": "hoai_lp1_lp9",
+  "discovered_vocabulary": {
+    "adapters": [
+      "bcf_xml",
+      "folder_iso19650",
+      "icdd",
+      "opencde_api",
+      "tabular"
+    ],
+    "cde_sources": [
+      "cde_fixture_a_thinkproject_de",
+      "cde_fixture_b_dalux_site",
+      "cde_folder_iso19650_folder",
+      "cde_opencde_fixture_d_opencde_snapshot",
+      "bcf_fixture_c_issues",
+      "icdd_fixture_d_permit_package"
+    ],
+    "disciplines": {
+      "ARC": 3,
+      "FIR": 1,
+      "MEP": 1,
+      "STR": 1
+    },
+    "iso19650_statuses": {
+      "Published": 5,
+      "Shared": 1
+    },
+    "phases": {
+      "LP4": 1,
+      "LP5": 3,
+      "LP6": 1,
+      "UNSPECIFIED": 1
+    },
+    "stakeholders": [
+      "Authority Zeta",
+      "BrandSafe Epsilon",
+      "Client Gamma",
+      "GC Omega",
+      "Ingenieure Delta",
+      "PM Beta",
+      "Site Manager Psi",
+      "StructWorks Kappa",
+      "Studio Alpha"
+    ]
+  },
+  "generated_at": "2026-12-06T12:00:00Z",
+  "kpis_summary": {
+    "discrepancy_count": 1,
+    "open_bcf_issues": 2,
+    "published_pct": 83.3,
+    "sibling_correction_count": 1,
+    "total_containers": 6,
+    "total_revisions": 10
+  },
+  "lifecycle_framework": "ISO_19650+HOAI",
+  "project_id": "PRJ01",
+  "project_name": "Synthetic Civic Building",
+  "schema": "cde.manifest/1",
+  "warnings": []
+}

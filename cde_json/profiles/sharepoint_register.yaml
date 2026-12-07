@@ -1,0 +1,29 @@
+profile_id: sharepoint_register
+vendor: Microsoft SharePoint / Office File Register
+language: en
+columns:
+  container_id: ["Document ID", "ContainerID", "ID"]
+  title: ["Title", "Document Title"]
+  filename: ["Name", "File Leaf Ref", "Filename"]
+  revision_id: ["Version", "Revision"]
+  status: ["Approval Status", "Status", "Moderation Status"]
+  suitability: ["Suitability"]
+  discipline: ["Discipline", "Department"]
+  document_type: ["Content Type", "DocType"]
+  phase: ["Phase", "Stage"]
+  level: ["Level"]
+  sha256: ["SHA256", "Hash"]
+  uploaded_at: ["Modified", "Created"]
+  reviewed_at: ["Reviewed Date"]
+  approved_at: ["Approved Date"]
+  uploaded_by: ["Modified By", "Created By", "Author"]
+  reviewed_by: ["Reviewed By"]
+  approved_by: ["Approved By"]
+  review_outcome: ["Approval Status"]
+  review_comments: ["Check In Comment", "Comments"]
+status_map:
+  "Draft": WIP
+  "Pending": Shared
+  "Approved": Published
+  "Rejected": Shared
+  "Archived": Archived

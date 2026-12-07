@@ -1,0 +1,32 @@
+profile_id: thinkproject_de
+vendor: Thinkproject (German Planliste Export)
+language: de
+columns:
+  container_id: ["Plannummer", "Dokumentnummer", "Container-ID", "Plan-Nr."]
+  title: ["Planbezeichnung", "Titel", "Bezeichnung", "Dokumenttitel"]
+  filename: ["Dateiname", "Datei"]
+  revision_id: ["Index", "Änderungsindex", "Revision", "Version"]
+  status: ["Status", "Freigabestatus", "Planstatus"]
+  suitability: ["Eignungscode", "Eignung", "Statuscode"]
+  discipline: ["Fachbereich", "Gewerk", "Disziplin", "Planer"]
+  document_type: ["Planart", "Dokumenttyp", "Typ"]
+  phase: ["Leistungsphase", "Phase", "LPH", "HOAI"]
+  level: ["Geschoss", "Ebene", "Bauteil/Geschoss"]
+  sha256: ["SHA256", "Prüfsumme", "Hash"]
+  uploaded_at: ["Eingangsdatum", "Hochgeladen am", "Ausgabedatum", "Datum"]
+  reviewed_at: ["Prüfdatum", "Geprüft am"]
+  approved_at: ["Freigabedatum", "Freigegeben am"]
+  uploaded_by: ["Verfasser", "Ersteller", "Firma", "Hochgeladen von"]
+  reviewed_by: ["Prüfer", "Geprüft von"]
+  approved_by: ["Freigeber", "Freigegeben von"]
+  review_outcome: ["Prüfergebnis", "Freigabeergebnis"]
+  review_comments: ["Bemerkung", "Kommentar", "Prüfkommentar"]
+status_map:
+  "In Bearbeitung": WIP
+  "Vorabzug": WIP
+  "Zur Prüfung": Shared
+  "Abgestimmt": Shared
+  "Freigegeben": Published
+  "Ausführungsreif": Published
+  "Archiviert": Archived
+  "Ungültig": Archived

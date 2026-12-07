@@ -1,0 +1,385 @@
+{
+  "@context": {
+    "ct": "https://standards.iso.org/iso/21597/-1/ed-1/en/Container#",
+    "ls": "https://standards.iso.org/iso/21597/-1/ed-1/en/Linkset#",
+    "els": "https://standards.iso.org/iso/21597/-2/ed-1/en/ExtendedLinkset#",
+    "icddl": "https://w3id.org/icddl#",
+    "cde": "https://github.com/sw-83/haparchida-cde-json/ns/cde#"
+  },
+  "@graph": [
+    {
+      "@id": "urn:haparchida:cde:PRJ01:container_description",
+      "@type": "ct:ContainerDescription",
+      "ct:description": "Synthetic Civic Building",
+      "ct:versionID": "1",
+      "cde:projectId": "PRJ01",
+      "cde:lifecycleFramework": "ISO_19650+HOAI",
+      "ct:containsDocument": [
+        {
+          "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+        },
+        {
+          "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-02-DR-A-0102"
+        },
+        {
+          "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-XX-M3-A-0001"
+        },
+        {
+          "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-FIR-B1-XX-RP-F-0001"
+        },
+        {
+          "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-MEP-B1-01-DR-M-0201"
+        },
+        {
+          "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-STR-B1-XX-M3-S-0001"
+        }
+      ]
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101",
+      "@type": "ct:InternalDocument",
+      "ct:name": "Grundriss 1. OG",
+      "ct:versionID": "C01",
+      "cde:iso19650Status": "Published",
+      "cde:suitability": "A1",
+      "cde:discipline": "ARC",
+      "cde:phase": "LP6",
+      "cde:sha256": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-02-DR-A-0102",
+      "@type": "ct:InternalDocument",
+      "ct:name": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+      "ct:versionID": "C01",
+      "cde:iso19650Status": "Published",
+      "cde:suitability": "",
+      "cde:discipline": "ARC",
+      "cde:phase": "",
+      "cde:sha256": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-XX-M3-A-0001",
+      "@type": "ct:InternalDocument",
+      "ct:name": "Architectural BIM Model",
+      "ct:versionID": "C01",
+      "cde:iso19650Status": "Published",
+      "cde:suitability": "A1",
+      "cde:discipline": "ARC",
+      "cde:phase": "LP5",
+      "cde:sha256": "2ea41ecee4b23b6ba4e974f14ca37886e66a1f16955de376756e6764fc438997"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-FIR-B1-XX-RP-F-0001",
+      "@type": "ct:InternalDocument",
+      "ct:name": "Fire Safety Concept Permit",
+      "ct:versionID": "C01",
+      "cde:iso19650Status": "Published",
+      "cde:suitability": "A1",
+      "cde:discipline": "FIR",
+      "cde:phase": "LP4",
+      "cde:sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-MEP-B1-01-DR-M-0201",
+      "@type": "ct:InternalDocument",
+      "ct:name": "Lüftung 1. OG",
+      "ct:versionID": "P01",
+      "cde:iso19650Status": "Shared",
+      "cde:suitability": "S3",
+      "cde:discipline": "MEP",
+      "cde:phase": "LP5",
+      "cde:sha256": "2f35c6d84c7add02c8ff7d92032661b1a859df434e38e4fbd4b9a64fe0a80e05"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-STR-B1-XX-M3-S-0001",
+      "@type": "ct:InternalDocument",
+      "ct:name": "Structural BIM Model",
+      "ct:versionID": "C01",
+      "cde:iso19650Status": "Published",
+      "cde:suitability": "A1",
+      "cde:discipline": "STR",
+      "cde:phase": "LP5",
+      "cde:sha256": "1eddf092705e90cbc7e97a9594910f0ebd6301d356fde629b8d9026a9aae6ee1"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:1",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "ICDD_BINARYLINK",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-FIR-B1-XX-RP-F-0001"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+          }
+        }
+      ],
+      "icddl:provenance": "icdd_fixture_d_permit_package:permit_links.rdf"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:2",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "MIGRATED_FROM",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:SITE-ARC-0101"
+          }
+        }
+      ],
+      "icddl:provenance": "cde_fixture_b_dalux_site"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:3",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "SUPERSEDES",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:rev:PRJ01-ARC-B1-01-DR-A-0101@P02"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:rev:PRJ01-ARC-B1-01-DR-A-0101@P01"
+          }
+        }
+      ],
+      "icddl:provenance": "cde_fixture_a_thinkproject_de"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:4",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "SUPERSEDES",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:rev:PRJ01-ARC-B1-01-DR-A-0101@C01"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:rev:PRJ01-ARC-B1-01-DR-A-0101@P02"
+          }
+        }
+      ],
+      "icddl:provenance": "cde_fixture_a_thinkproject_de"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:5",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "TRACKS_ISSUE",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:bcf:33333333-3333-3333-3333-333333333333"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-XX-M3-A-0001"
+          }
+        }
+      ],
+      "icddl:provenance": "cde_opencde_fixture_d_opencde_snapshot"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:6",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "AFFECTS_IFC_ELEMENT",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:bcf:33333333-3333-3333-3333-333333333333"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:ifc:3xyzStairGuid00000001"
+          }
+        }
+      ],
+      "icddl:provenance": "cde_opencde_fixture_d_opencde_snapshot"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:7",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "TRACKS_ISSUE",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:bcf:11111111-1111-1111-1111-111111111111"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-MEP-B1-01-DR-M-0201"
+          }
+        }
+      ],
+      "icddl:provenance": "bcf_fixture_c_issues"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:8",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "AFFECTS_IFC_ELEMENT",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:bcf:11111111-1111-1111-1111-111111111111"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:ifc:2O2Fr%24t4X7Zf8NOew3FLOH"
+          }
+        }
+      ],
+      "icddl:provenance": "bcf_fixture_c_issues"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:9",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "TRACKS_ISSUE",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:bcf:22222222-2222-2222-2222-222222222222"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+          }
+        }
+      ],
+      "icddl:provenance": "bcf_fixture_c_issues"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:10",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "LINKS_ARTIFACT",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-STR-B1-XX-M3-S-0001"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:artifact:ifc/00_manifest.json"
+          }
+        }
+      ],
+      "icddl:provenance": "haparchida-ifc-json"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:11",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "LINKS_ARTIFACT",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:artifact:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json"
+          }
+        }
+      ],
+      "icddl:provenance": "haparchida-vectorpdf-json"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:12",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "CONTRADICTS_METADATA",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:artifact:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json"
+          }
+        }
+      ],
+      "icddl:provenance": "haparchida-vectorpdf-json"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:13",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "LINKS_ARTIFACT",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-FIR-B1-XX-RP-F-0001"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:artifact:pdf_md/catalog.jsonl%23doc_bsk_01"
+          }
+        }
+      ],
+      "icddl:provenance": "haparchida-pdf-markdown"
+    },
+    {
+      "@id": "urn:haparchida:cde:PRJ01:link:14",
+      "@type": "ls:BinaryLink",
+      "cde:relation": "LINKS_ARTIFACT",
+      "ls:hasLinkElement": [
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:doc:PRJ01-ARC-B1-01-DR-A-0101"
+          }
+        },
+        {
+          "@type": "ls:LinkElement",
+          "ls:hasDocument": {
+            "@id": "urn:haparchida:cde:PRJ01:artifact:outlook/20260422_140000_Release_Approval_PRJ01.md"
+          }
+        }
+      ],
+      "icddl:provenance": "haparchida-outlook-markdown"
+    }
+  ]
+}

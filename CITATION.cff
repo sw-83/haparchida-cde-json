@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use haparchida-cde-json in academic research or AEC data pipelines, please cite it using the metadata below."
+title: "haparchida-cde-json: Universal CDE Metadata-to-JSON Converter & Semantic Building Lifecycle Spine"
+type: software
+version: "0.1.0"
+date-released: "2026-12-07"
+license: "Apache-2.0"
+authors:
+  - family-names: "Won"
+    given-names: "Sunnam"
+    orcid: "https://orcid.org/0009-0003-9021-196X"
+    alias: "sw-83"
+abstract: "A local command-line converter that turns Common Data Environment (CDE) metadata into one AI-readable project JSON (cde.project/1): CSV, TSV, XLSX and JSON registers mapped by YAML vendor profiles (unmapped columns are kept), ISO 19650 folder trees, BCF-XML issue archives, ISO 21597 ICDD containers and buildingSMART openCDE snapshots. Statuses are normalized to ISO 19650 states while the original values and their sources are kept. It writes an append-only lifecycle ledger with a SQLite index and reconciles containers across CDE handovers by hash, container ID or a mapping file. It adds delivery controlling with phase-gate templates (HOAI LP 1-9, ISO 19650 gates, Digital Building Logbook handover), bottleneck KPIs, a stakeholder matrix, a plain-file graph, a Markdown overview, RAG chunks, an optional ICDD JSON-LD export, deterministic pseudonymization and an optional read-only MCP server. Cross-linking with other haparchida converters is experimental in this version."
+keywords:
+  - "Common Data Environment"
+  - "CDE"
+  - "ISO 19650"
+  - "openCDE"
+  - "ICDD"
+  - "BCF"
+  - "BIM"
+  - "Digital Building Logbook"
+  - "Linked Building Data"
+  - "JSON"
+repository-code: "https://github.com/sw-83/haparchida-cde-json"

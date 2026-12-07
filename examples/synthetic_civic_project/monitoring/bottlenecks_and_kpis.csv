@@ -1,0 +1,5 @@
+discipline,container_count,revision_count,published_count,shared_count,wip_count,rejection_count,rejection_churn_pct,avg_review_days,open_bcf_blockers
+ARC,3,6,3,0,0,1,16.7,2.58,1
+FIR,1,2,1,0,0,0,0.0,4.0,0
+MEP,1,1,0,1,0,1,100.0,11.0,1
+STR,1,1,1,0,0,0,0.0,3.33,0

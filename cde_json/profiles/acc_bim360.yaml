@@ -1,0 +1,30 @@
+profile_id: acc_bim360
+vendor: Autodesk Construction Cloud / BIM 360 Docs
+language: en
+columns:
+  container_id: ["Document Number", "Naming Standard ID", "Item ID", "Container ID"]
+  title: ["Title", "Description"]
+  filename: ["Name", "File Name"]
+  revision_id: ["Version", "Revision"]
+  status: ["Review status", "Status", "ISO 19650 Status"]
+  suitability: ["Suitability", "Status Code"]
+  discipline: ["Discipline", "Role"]
+  document_type: ["Type", "Document Type"]
+  phase: ["Phase", "Stage"]
+  level: ["Level", "Location"]
+  sha256: ["SHA256", "Checksum"]
+  uploaded_at: ["Last updated", "Created At", "Uploaded At"]
+  reviewed_at: ["Review Date"]
+  approved_at: ["Approved At"]
+  uploaded_by: ["Updated by", "Created By", "Originator"]
+  reviewed_by: ["Reviewer"]
+  approved_by: ["Approver"]
+  review_outcome: ["Review Status", "Outcome"]
+  review_comments: ["Review Comments", "Notes"]
+status_map:
+  "Work in Progress": WIP
+  "In Review": Shared
+  "Approved": Published
+  "Approved with comments": Published
+  "Rejected": Shared
+  "Archived": Archived

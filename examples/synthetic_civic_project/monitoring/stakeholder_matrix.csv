@@ -1,0 +1,11 @@
+org_id,stakeholder_name,discipline,phase,lifecycle_roles
+ORG_2ac293e29ecb,Authority Zeta,,LP4,data_user
+ORG_f6a6560ab6d5,BrandSafe Epsilon,FIR,LP4,data_provider
+ORG_7211a689f8bf,Client Gamma,,LP5,data_user
+ORG_01aa5362b111,GC Omega,ARC,LP6,data_provider
+ORG_df746bebead2,Ingenieure Delta,MEP,LP5,data_provider
+ORG_2714cbe20dc6,PM Beta,,LP4,data_user
+ORG_2714cbe20dc6,PM Beta,,LP5,data_user
+ORG_ba3be7049e05,Site Manager Psi,,LP6,data_user
+ORG_6c97bd5e642c,StructWorks Kappa,STR,LP5,data_provider
+ORG_3c4f64baa145,Studio Alpha,ARC,LP5,data_provider

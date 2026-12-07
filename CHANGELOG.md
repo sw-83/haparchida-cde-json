@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Added
+- Zenodo DOI `10.5281/zenodo.24955181` (all versions) in `CITATION.cff` and as a badge in the README. Version 0.1.0 has the DOI `10.5281/zenodo.24955182`.
+
 ## 0.1.0 (2026-12-07)
 
 First public release. It passes 7 end-to-end tests on synthetic CDE exports (vendor registers, ISO 19650 folders, BCF, openCDE and ICDD) with Python 3.13 on macOS. It has not been tested on Windows or Linux yet.

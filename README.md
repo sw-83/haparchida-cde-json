@@ -1,5 +1,7 @@
 # `haparchida-cde-json` — Universal CDE Metadata-to-JSON Converter & Building Lifecycle Spine
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24955181.svg)](https://doi.org/10.5281/zenodo.24955181)
+
 An **Apache-2.0**, local-first, zero-database Python converter that transforms heterogeneous **Common Data Environment (CDE)** metadata exports, ISO 19650 folder registers, **BCF-XML** issue archives, **ISO 21597 ICDD** containers, and **buildingSMART openCDE** snapshots into a unified, AI-readable **Canonical Project JSON (`cde.project/1`)**, append-only lifecycle history, semantic graph, and project-management monitoring dashboard.
 
 > **Status: version 0.1.0 (early release).** Developed with AI assistance. It passes 7 end-to-end tests on synthetic CDE exports (registers, folders, BCF, openCDE and ICDD) with Python 3.13 on macOS. Windows and Linux have not been tested yet. Licensed under **Apache-2.0** (see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).  
@@ -160,6 +162,6 @@ The licences of the libraries used (PyYAML; optional openpyxl and MCP SDK) and t
 
 ## Citation, Security & Contributing
 
-- **Citation:** use GitHub's **Cite this repository** button (based on [`CITATION.cff`](CITATION.cff)).
+- **Citation:** use GitHub's **Cite this repository** button (based on [`CITATION.cff`](CITATION.cff)) or cite DOI [`10.5281/zenodo.24955181`](https://doi.org/10.5281/zenodo.24955181) (all versions; version `0.1.0`: [`10.5281/zenodo.24955182`](https://doi.org/10.5281/zenodo.24955182)).
 - **Security & privacy reporting:** see [`SECURITY.md`](SECURITY.md).
 - **Issues & contributions:** bug reports and pull requests are welcome through GitHub Issues. Please never attach real project registers; reproduce the problem with synthetic data (see `tests/fixtures/make_synthetic_cde.py`) or use `--anonymize`. Run `python3 -m unittest discover -s tests` before opening a pull request.

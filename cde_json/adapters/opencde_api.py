@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Native buildingSMART openCDE Documents API & BCF API adapter (primary benchmark target, QOC-2).
+"""Native buildingSMART openCDE Documents API & BCF API adapter.
 
 References:
 - Oraskari, Schulz, Werbrouck & Beetz (2022), 10.7146/aul.455.c200
-- Höltgen, Cleve & Hagedorn (2021), 32. Forum Bauinformatik
 - DIN SPEC 91391-2 / buildingSMART openCDE Documents API & BCF API
 """
 

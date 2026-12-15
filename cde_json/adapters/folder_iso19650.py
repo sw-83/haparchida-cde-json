@@ -58,7 +58,7 @@ def ingest_iso19650_folder(
 
         # Infer CDE status from parent directory names (e.g., 01_WIP, 02_Shared, 03_Published, 04_Archived)
         folder_context = " ".join(rel.parts[:-1])
-        norm_status, norm_suit = normalize_iso19650_status(folder_context)
+        norm_status, norm_suit = normalize_iso19650_status(folder_context, from_folder=True)
 
         m = ISO19650_FILENAME_RE.match(stem)
         if m:
@@ -71,7 +71,12 @@ def ingest_iso19650_folder(
             # Avoid polluting stakeholder organization names with bare discipline codes like 'ARC'
             org = raw_org if raw_org.lower() not in DISCIPLINE_ALIASES else ""
             if norm_status == "Unknown":
-                norm_status, norm_suit = normalize_iso19650_status(rev_id)
+                if re.fullmatch(r"C\d+(?:\.\d+)?", rev_id, re.I):
+                    norm_status = "Published"
+                elif re.fullmatch(r"P\d+(?:\.\d+)?", rev_id, re.I):
+                    norm_status = "Shared"
+                else:
+                    norm_status, norm_suit = normalize_iso19650_status(rev_id)
         else:
             container_id = normalize_container_id(None, path.name)
             rm = GERMAN_REV_RE.search(stem)

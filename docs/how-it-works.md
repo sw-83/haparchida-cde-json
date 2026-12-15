@@ -4,9 +4,9 @@ This page explains what happens between a CDE export and the files that `cde-jso
 
 ![Overview of haparchida-cde-json: CDE data is read by one adapter per source type, containers are reconciled across CDE systems, optionally matched with sibling outputs (experimental) and pseudonymized; the pipeline then records the history, builds a graph and monitoring reports and writes the project files.](overview.svg)
 
-Vector version: [overview.svg](overview.svg). Raster version: [overview.png](overview.png) (2400 × 1554 pixels).
+Vector version: [overview.svg](overview.svg). Raster version: [overview.png](overview.png) (2400 × 1710 pixels).
 
-> **Reading the picture:** solid blue steps always run, dashed steps need a flag, the orange step is experimental, and dotted boxes are planned. Everything except the planned parts exists in version 0.1.0.
+> **Reading the picture:** solid blue steps always run, dashed steps need a flag, and the orange step is experimental. Everything shown exists in version 0.2.0.
 
 ---
 
@@ -29,11 +29,11 @@ flowchart TD
 
 1. **Read the sources.** There is one adapter per source type. A register (CSV, TSV, XLSX or JSON) is mapped by a YAML vendor profile (`thinkproject_de`, `dalux_en`, `acc_bim360`, `aconex`, `sharepoint_register` or `iso19650_generic`). Columns that a profile does not map are kept in `unmapped_vendor_fields`. German and English statuses become the ISO 19650 states `WIP`, `Shared`, `Published` and `Archived`; the original text stays in `raw_status`.
 2. **Reconcile across CDEs.** The same file can appear in several systems under different IDs. See section 2.
-3. **Match sibling outputs (experimental, `--link-workspace`).** Adds missing values from other `haparchida-*` outputs with `source: "sibling_corrected"` and flags conflicts instead of overwriting. In version 0.1.0 it recognizes only the synthetic sibling outputs of the tests.
-4. **Pseudonymize (`--anonymize`).** Runs before anything is written. Person names, e-mail addresses and organizations are replaced in revisions, BCF issues, lifecycle events, stakeholders and discrepancies, the same way on every run. File names and container titles are not changed, so check them before you share the output. The default salt is public; pass your own with `--anon-salt`.
+3. **Match sibling outputs (experimental, `--link-workspace`).** Adds missing values from other `haparchida-*` outputs with `source: "sibling_corrected"` and flags conflicts instead of overwriting. It reads the real outputs of `haparchida-ifc-json` (`00_manifest.json`), `haparchida-vectorpdf-json` (drawing JSON), `haparchida-pdf-markdown` (`_library/catalog.jsonl`) and `haparchida-outlook-markdown` (e-mail notes). A title-block status is compared with the register revision the drawing belongs to, so an older revision is not flagged.
+4. **Pseudonymize (`--anonymize`).** Runs in two passes before anything is written: Pass 1 collects every actor, contact and organization across stakeholders, revisions, BCF issues and events; Pass 2 scrubs free-text comments, BCF titles/descriptions, unmapped fields and discrepancies using word-boundary matching so short names do not corrupt longer words. File names and container titles are not changed, so check them before you share the output. It needs your own secret salt (`--anon-salt`); without one, cde-json stops before it writes anything.
 5. **Record the history.** New lifecycle events are appended to `_history/events.jsonl` once (by event ID), and the SQLite index `cde_history.db` is rebuilt from that file. See section 3.
-6. **Graph and controlling.** Writes the plain-file graph (`_library/`) and the monitoring reports (`monitoring/`): stakeholder matrix, bottleneck and revision-churn KPIs, and phase-gate checks from a template (`hoai_lp1_lp9` by default, or `iso19650_gates`, `dbl_handover`).
-7. **Write the project files.** The canonical JSON (`cde.project/1`), the manifest, the Markdown overview, the summary and the RAG chunks. With `--profile jsonld-icdd` a JSON-LD file for ISO 21597 is added.
+6. **Graph and controlling.** Writes the plain-file graph (`_library/`) and the monitoring reports (`monitoring/`): stakeholder matrix, bottleneck and revision-churn KPIs, and phase-gate checks with full completeness gating (`PASS` vs. `WARN_PARTIAL`, excluding `Archived` from active `Published` gates) from a template (`iso19650_gates` by default, or `hoai_lp1_lp9`, `riba_2020`, `sia_112`, `lm_vm_2023`, `eu_dbl_lifecycle`, `dbl_handover`).
+7. **Write the project files.** The canonical JSON (`cde.project/1`), the manifest, the Markdown overview, the summary, the RAG chunks and the card `<slug>.card.json` for `haparchida-aec-orchestrator`. With `--profile jsonld-icdd` a JSON-LD file for ISO 21597 is added.
 
 ---
 
@@ -90,7 +90,7 @@ Read the ledger with `cde-json history --history-dir <out>/_history`.
 | A briefing for people and AI | `00_Project_Overview.md` |
 | The complete structured record | `<slug>.cde.json` (`cde.project/1`) |
 | What is late or blocked | `monitoring/delivery_controlling.md` and `monitoring/bottlenecks_and_kpis.csv` |
-| Graph tools | `_library/nodes.csv` and `_library/edges.csv` |
+| Graph tools | `_library/nodes.csv` and `_library/edges.csv` (one `BcfIssue` node per source record, joined by `SAME_TOPIC`) |
 
 The full list of outputs is in the [README](../README.md#data-schema--output-format).
 
@@ -98,4 +98,43 @@ The full list of outputs is in the [README](../README.md#data-schema--output-for
 
 ## 5. How it fits the haparchida series
 
-`haparchida-cde-json` is a standalone repository and does not import code from its siblings. Today it works on its own. Two things are planned, both through the `haparchida-aec-orchestrator` hub, which is not released yet: a card file per run that lists what the register says about each container, and a `--context` option that reads a project registry back. Until then, `--link-workspace` stays experimental.
+<!-- series-map:start -->
+`haparchida-cde-json` is part of the six-repository `haparchida` AEC series (with `haparchida-dms_ecm-json` noted as an optional future external repository). They share no code: each one reads its own inputs and writes plain files (including `haparchida.card/1` cards) that the others can read. Solid lines are implemented; dashed lines mark optional future external extensions.
+
+```mermaid
+flowchart LR
+    PDFMD["haparchida-pdf-markdown<br/>reports and standards"]
+    VPDF["haparchida-vectorpdf-json<br/>vector drawings"]
+    IFC["haparchida-ifc-json<br/>IFC models"]
+    OUTLOOK["haparchida-outlook-markdown<br/>e-mails (Outlook macro)"]
+    CDE["haparchida-cde-json<br/>CDE registers"]
+    DMS["haparchida-dms_ecm-json<br/>optional future external repo"]
+    CARDS["native cards<br/>haparchida.card/1"]
+    ADAPTER["hub adapters<br/>PDF / mail / IDS / SHACL"]
+    HUB["haparchida-aec-orchestrator<br/>registry, export, bench, local AI"]
+    CTX("--context feedback<br/>cde, ifc, vectorpdf")
+    PDFMD -- "vector-drawing pages" --> VPDF
+    CDE & IFC & VPDF --> CARDS
+    PDFMD & OUTLOOK --> ADAPTER
+    CARDS --> HUB
+    ADAPTER --> HUB
+    DMS -.-> HUB
+    HUB --> CTX
+    classDef me fill:#dbe4ff,stroke:#3b5bdb,stroke-width:3px
+    classDef dev fill:#f8f9fa,stroke:#868e96,stroke-dasharray:5 5
+    classDef step fill:#ffffff,stroke:#adb5bd
+    class DMS dev
+    class CARDS,ADAPTER,CTX step
+    class CDE me
+```
+
+How `haparchida-cde-json` relates to the others:
+
+| With | What flows | State |
+|---|---|---|
+| [`haparchida-ifc-json`](https://github.com/sw-83/haparchida-ifc-json) | cde-json's `--link-workspace` links the model's `00_manifest.json` to its register container (by SHA-256, then file name) and fills the document type | experimental (superseded by hub sync) |
+| [`haparchida-vectorpdf-json`](https://github.com/sw-83/haparchida-vectorpdf-json) | cde-json's `--link-workspace` links each drawing JSON to its container (by SHA-256, plan ID or file name) and compares the title-block status with the matching register revision | experimental (superseded by hub sync) |
+| [`haparchida-pdf-markdown`](https://github.com/sw-83/haparchida-pdf-markdown) | cde-json's `--link-workspace` links pdf-markdown catalog rows (`_library/catalog.jsonl`) to containers by SHA-256 or file name | experimental (superseded by hub sync) |
+| [`haparchida-outlook-markdown`](https://github.com/sw-83/haparchida-outlook-markdown) | cde-json's `--link-workspace` links e-mail notes to containers by attachment file name or a container ID in the subject | experimental (superseded by hub sync) |
+| [`haparchida-aec-orchestrator`](https://github.com/sw-83/haparchida-aec-orchestrator) | cde-json writes its own `haparchida.card/1` bundle card (containers, revisions, BCF issues), evaluates ISO 19650-4 5C MIDP (`--midp`), and reads `_orchestrator/registry.json` back with `--context` | implemented |
+<!-- series-map:end -->

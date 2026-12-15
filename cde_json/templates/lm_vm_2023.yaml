@@ -1,0 +1,24 @@
+template_id: lm_vm_2023
+framework: ISO_19650+LM_VM_2023
+description: Austrian LM.VM 2023 lifecycle delivery gates aligned with OENORM EN ISO 19650 / OENORM A 6241.
+gates:
+  - gate_id: LMVM_ENTWURF
+    phase: Entwurf
+    label: "LM.VM — Entwurfsplanung (Design Coordination)"
+    required_status: Shared
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: LMVM_EINREICHUNG
+    phase: Einreichung
+    label: "LM.VM — Einreichplanung (Building Permit Submission)"
+    required_status: Published
+    required_disciplines: ["ARC", "FIR"]
+  - gate_id: LMVM_AUSFUEHRUNG
+    phase: Ausfuehrung
+    label: "LM.VM — Ausführungsplanung (Execution Release)"
+    required_status: Published
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: LMVM_DOKUMENTATION
+    phase: Dokumentation
+    label: "LM.VM — Bestandsdokumentation & Betriebsübergabe (AIM)"
+    required_status: Published
+    required_disciplines: ["ARC", "MEP", "FM"]

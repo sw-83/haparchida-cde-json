@@ -8,11 +8,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-from cde_json.models import ProjectSpine
+from cde_json import __version__
+from cde_json.models import ProjectSpine, safe_slug
 
 
 def build_manifest(spine: ProjectSpine, kpis: dict[str, Any], controlling: dict[str, Any]) -> dict[str, Any]:
-    """Build runtime discovery manifest (Hellin et al., 2026)."""
+    """Build runtime discovery manifest."""
     status_counts = Counter(c.current_status for c in spine.containers)
     disc_counts = Counter(c.discipline or "UNASSIGNED" for c in spine.containers)
     phase_counts = Counter(c.current_phase or "UNSPECIFIED" for c in spine.containers)
@@ -27,6 +28,12 @@ def build_manifest(spine: ProjectSpine, kpis: dict[str, Any], controlling: dict[
     ]
     return {
         "schema": "cde.manifest/1",
+        "producer": {
+            "tool": "haparchida-cde-json",
+            "version": __version__,
+            "schema": "cde.manifest/1",
+            "generated_at": spine.generated_at,
+        },
         "project_id": spine.project_id,
         "project_name": spine.project_name,
         "lifecycle_framework": spine.lifecycle_framework,
@@ -55,7 +62,7 @@ def build_manifest(spine: ProjectSpine, kpis: dict[str, Any], controlling: dict[
 
 
 def build_project_dna(spine: ProjectSpine, kpis: dict[str, Any]) -> dict[str, Any]:
-    """Build compact Project & Building Construction DNA for DBL handover (Heiß et al., 2025; Mêda et al., 2024)."""
+    """Build compact Project & Building Construction DNA for DBL handover."""
     sibling_coverage: Counter[str] = Counter()
     for c in spine.containers:
         for conv, refs in c.linked_haparchida_artifacts.items():
@@ -84,7 +91,7 @@ def build_project_dna(spine: ProjectSpine, kpis: dict[str, Any]) -> dict[str, An
 
 
 def build_rag_chunks(spine: ProjectSpine, kpis: dict[str, Any]) -> list[dict[str, Any]]:
-    """Build hierarchical GraphRAG-friendly chunks (Edge et al., 2025)."""
+    """Build hierarchical GraphRAG-friendly chunks."""
     chunks: list[dict[str, Any]] = [
         {
             "chunk_id": f"{spine.project_id}:manifest",
@@ -131,15 +138,20 @@ def build_rag_chunks(spine: ProjectSpine, kpis: dict[str, Any]) -> list[dict[str
                 ),
             }
         )
+    # One chunk per issue record: the same BCF topic from two sources stays two records, each naming its source.
     for b in spine.bcf_issues:
+        source = b.cde_source_id or "unknown_source"
         chunks.append(
             {
-                "chunk_id": f"{spine.project_id}:bcf:{b.topic_guid}",
+                "chunk_id": f"{spine.project_id}:bcf:{source}:{b.topic_guid}",
                 "chunk_type": "bcf_issue",
                 "project_id": spine.project_id,
                 "topic_guid": b.topic_guid,
+                "cde_source_id": b.cde_source_id,
+                "source_adapter": b.source_adapter,
                 "text": (
-                    f"BCF Issue {b.topic_guid} [{b.status}/{b.priority}] '{b.title}': {b.description} "
+                    f"BCF Issue {b.topic_guid} from source {source} ({b.source_adapter or 'unknown adapter'}) "
+                    f"[{b.status}/{b.priority}] '{b.title}': {b.description} "
                     f"AssignedTo={b.assigned_to}; Containers={b.linked_container_ids}; IfcGuids={b.affected_ifc_guids}."
                 ),
             }
@@ -208,6 +220,20 @@ def render_overview_markdown(
     for g in controlling["gates"]:
         lines.append(f"| `{g['gate_id']}` | {g['phase']} | `{g['required_status']}` | {g['completeness_pct']}% |")
 
+    if spine.bcf_issues:
+        lines.extend(["", "## BCF Issues by Source", ""])
+        lines.append("One row per issue record. A topic reported by two sources appears twice, once per source.")
+        lines.append("")
+        lines.append("| Topic | Title | Status | Priority | Source | Adapter | Containers |")
+        lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+        for b in sorted(spine.bcf_issues, key=lambda x: (x.topic_guid, x.cde_source_id)):
+            title = str(b.title).replace("|", "\\|")
+            cids = ", ".join(f"`{c}`" for c in b.linked_container_ids) or "—"
+            lines.append(
+                f"| `{b.topic_guid}` | {title} | {b.status} | {b.priority or '—'} | "
+                f"`{b.cde_source_id or 'unknown'}` | {b.source_adapter or '—'} | {cids} |"
+            )
+
     if spine.discrepancies:
         lines.extend(["", "## Flagged Metadata Discrepancies (Non-Silent Audit)", ""])
         lines.append("| Container | Type | CDE Value | Other Source Value | Source |")
@@ -232,11 +258,13 @@ def write_all_core_outputs(
     kpis: dict[str, Any],
     controlling: dict[str, Any],
     emit_jsonld: bool = False,
+    context_fills: list[dict[str, Any]] | None = None,
+    cross_checks: list[dict[str, Any]] | None = None,
 ) -> dict[str, str]:
     """Write 00_project_manifest.json, <slug>.cde.json, <slug>.dna.json, 00_Project_Overview.md, chunks.jsonl, and optional JSON-LD."""
     root = Path(out_dir)
     root.mkdir(parents=True, exist_ok=True)
-    slug = spine.project_id.lower().replace(" ", "_")
+    slug = safe_slug(spine.project_id)  # no path separators or `..`: files stay inside out_dir
 
     manifest = build_manifest(spine, kpis, controlling)
     dna = build_project_dna(spine, kpis)
@@ -249,7 +277,18 @@ def write_all_core_outputs(
     paths["manifest"] = str(p_manifest)
 
     p_cde = root / f"{slug}.cde.json"
-    p_cde.write_text(json.dumps(spine.to_dict(), indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    cde_payload = spine.to_dict()
+    cde_payload["producer"] = {
+        "tool": "haparchida-cde-json",
+        "version": __version__,
+        "schema": spine.schema,
+        "generated_at": spine.generated_at,
+    }
+    if context_fills:
+        cde_payload["context_fills"] = context_fills
+    if cross_checks:
+        cde_payload["cross_checks"] = cross_checks
+    p_cde.write_text(json.dumps(cde_payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     paths["cde_json"] = str(p_cde)
 
     p_dna = root / f"{slug}.dna.json"

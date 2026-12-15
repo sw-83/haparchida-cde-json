@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""3-tier multi-CDE handover reconciliation and lifecycle event synthesis (Oraskari et al., 2022; Hagedorn, 2023)."""
+"""3-tier multi-CDE handover reconciliation and lifecycle event synthesis."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+import re
 
 import yaml
 
@@ -18,6 +18,35 @@ from cde_json.models import (
     StakeholderOrg,
 )
 from cde_json.normalize import stable_id
+
+_ISO_REV_RE = re.compile(r"^(P|C)(\d+)(?:\.(\d+))?$", re.I)
+_NEGATED_REJECTION_RE = re.compile(
+    r"\b(?:no|not|without|ohne|kein\w*)\s+(?:reject(?:ed|ion)?|revision\s+(?:needed|required))\b",
+    re.I,
+)
+_REJECTION_RE = re.compile(
+    r"(?<![a-z])(reject(?:ed|ion)?|abgelehnt|not\s+approved|revise\s+and\s+resubmit|"
+    r"revision\s+required|zur\s+überarbeitung|zur\s+ueberarbeitung|nachbesserung)(?![a-z])",
+    re.I,
+)
+
+
+def _revision_sort_key(rev_id: str) -> tuple:
+    """Semantic + natural revision sort key: P01 < P02 < P10 < C01 < C02; Rev2 < Rev10."""
+    text = (rev_id or "").strip()
+    m = _ISO_REV_RE.match(text)
+    if m:
+        stage = 0 if m.group(1).upper() == "P" else 1
+        major = int(m.group(2))
+        minor = int(m.group(3) or 0)
+        return (0, stage, major, minor, text.upper())
+    parts = tuple((0, int(tok)) if tok.isdigit() else (1, tok.upper()) for tok in re.split(r"(\d+)", text) if tok)
+    return (1, 0, parts, text.upper())
+
+
+def _is_rejection_outcome(outcome: str) -> bool:
+    cleaned = _NEGATED_REJECTION_RE.sub(" ", outcome or "")
+    return bool(_REJECTION_RE.search(cleaned))
 
 
 def load_id_mapping(mapping_path: str | Path | None) -> dict[str, str]:
@@ -39,7 +68,7 @@ def reconcile_revisions(
 ) -> ProjectSpine:
     """Group revisions into canonical containers across CDE migrations without overwriting history."""
     id_map = explicit_id_map or {}
-    sha_to_canonical: dict[str, str] = {}
+    sha_to_canonical: dict[str, tuple[str, str]] = {}  # sha256 -> (canonical container ID, CDE source)
     containers_by_id: dict[str, ContainerRecord] = {c.container_id: c for c in spine.containers}
 
     # Dated revisions sort chronologically first; undated container observations sort before dated ones of the same ID
@@ -53,17 +82,17 @@ def reconcile_revisions(
         canonical_id = id_map.get(raw_cid, raw_cid)
         migrated_from = ""
 
-        # Tier 1: exact SHA-256 match reconciles renamed IDs across CDE handovers
-        if rev.sha256 and rev.sha256 in sha_to_canonical:
-            matched_cid = sha_to_canonical[rev.sha256]
-            if matched_cid != canonical_id:
-                migrated_from = canonical_id
-                canonical_id = matched_cid
+        # Tier 1: exact SHA-256 match reconciles renamed IDs across CDE handovers. Within one source, two IDs
+        # with the same file are two containers (e.g. one product data sheet listed for two types), not a rename.
+        matched = sha_to_canonical.get(rev.sha256) if rev.sha256 else None
+        if matched and matched[0] != canonical_id and matched[1] != rev.cde_source_id:
+            migrated_from = canonical_id
+            canonical_id = matched[0]
         elif raw_cid in id_map and id_map[raw_cid] != raw_cid:
             migrated_from = raw_cid
 
         if rev.sha256 and rev.sha256 not in sha_to_canonical:
-            sha_to_canonical[rev.sha256] = canonical_id
+            sha_to_canonical[rev.sha256] = (canonical_id, rev.cde_source_id)
 
         if canonical_id not in containers_by_id:
             containers_by_id[canonical_id] = ContainerRecord(
@@ -145,12 +174,31 @@ def reconcile_revisions(
         if data_role not in org.lifecycle_roles[ph]:
             org.lifecycle_roles[ph].append(data_role)
 
+    # one event per id and one link per (source, target, relation), even when several sources
+    # report the same revision or BCF topic
+    seen_events: set[str] = {e.event_id for e in spine.events}
+    seen_links: set[tuple[str, str, str]] = {(l.source_id, l.target_id, l.relation) for l in spine.semantic_links}
+
+    def add_event(event: LifecycleEvent) -> None:
+        if event.event_id not in seen_events:
+            seen_events.add(event.event_id)
+            spine.events.append(event)
+
+    def add_link(link: SemanticLink) -> None:
+        key = (link.source_id, link.target_id, link.relation)
+        if key not in seen_links:
+            seen_links.add(key)
+            spine.semantic_links.append(link)
+
     for container in sorted(containers_by_id.values(), key=lambda c: c.container_id):
         container.revisions.sort(
-            key=lambda r: (0 if not r.uploaded_at else 1, r.uploaded_at, r.revision_id, r.cde_source_id)
+            key=lambda r: (0 if not r.uploaded_at else 1, r.uploaded_at, _revision_sort_key(r.revision_id), r.cde_source_id)
         )
         prev_status = ""
         prev_rev_id = ""
+        # revisions in the order they first appear; a later source re-reporting an older
+        # revision (for example a folder scan dated by file time) does not extend the chain
+        chain_revs: set[str] = set()
         seen_rev_hashes: dict[str, tuple[str, str]] = {}
 
         rolling_phase = container.current_phase
@@ -198,8 +246,9 @@ def reconcile_revisions(
                     details={"suitability": rev.suitability, "raw_status": rev.raw_status, "sha256": rev.sha256},
                 )
             )
-            if prev_rev_id and prev_rev_id != rev.revision_id:
-                spine.semantic_links.append(
+            is_new_revision = rev.revision_id not in chain_revs
+            if is_new_revision and prev_rev_id and prev_rev_id != rev.revision_id:
+                add_link(
                     SemanticLink(
                         source_id=f"{container.container_id}@{rev.revision_id}",
                         target_id=f"{container.container_id}@{prev_rev_id}",
@@ -213,7 +262,7 @@ def reconcile_revisions(
             if prev_status and rev.status != "Unknown" and rev.status != prev_status:
                 spine.events.append(
                     LifecycleEvent(
-                        event_id=stable_id("ev", spine.project_id, container.container_id, rev.revision_id, "status_changed", prev_status, rev.status),
+                        event_id=stable_id("ev", spine.project_id, container.container_id, rev.revision_id, "status_changed", prev_status, rev.status, rev.cde_source_id),
                         event_type="status_changed",
                         timestamp=rev.approved_at or rev.reviewed_at or ts,
                         project_id=spine.project_id,
@@ -228,7 +277,7 @@ def reconcile_revisions(
                 )
 
             outcome_low = rev.review_outcome.lower()
-            if "reject" in outcome_low or "abgelehnt" in outcome_low or "revision" in outcome_low:
+            if _is_rejection_outcome(rev.review_outcome):
                 spine.events.append(
                     LifecycleEvent(
                         event_id=stable_id("ev", spine.project_id, container.container_id, rev.revision_id, "rejected", rev.cde_source_id),
@@ -272,7 +321,9 @@ def reconcile_revisions(
                 rolling_suitability = rev.suitability
             if rev.sha256:
                 rolling_sha = rev.sha256
-            prev_rev_id = rev.revision_id
+            if is_new_revision:
+                chain_revs.add(rev.revision_id)
+                prev_rev_id = rev.revision_id
 
         latest = container.revisions[-1]
         container.current_phase = rolling_phase
@@ -281,8 +332,23 @@ def reconcile_revisions(
         container.current_revision = latest.revision_id
         container.current_sha256 = rolling_sha
 
+    # BCF 2.1 document references name a file; resolve file names to the container that holds that file
+    by_filename: dict[str, set[str]] = {}
+    for cid, container in containers_by_id.items():
+        for rev in container.revisions:
+            if rev.filename:
+                by_filename.setdefault(rev.filename.replace("\\", "/").rsplit("/", 1)[-1].casefold(), set()).add(cid)
     for issue in spine.bcf_issues:
-        spine.events.append(
+        resolved: list[str] = []
+        for ref in issue.linked_container_ids:
+            hits = by_filename.get(ref.casefold(), set()) if ref not in containers_by_id else set()
+            for cid in (sorted(hits) if hits else [ref]):
+                if cid not in resolved:
+                    resolved.append(cid)
+        issue.linked_container_ids = resolved
+
+    for issue in spine.bcf_issues:
+        add_event(
             LifecycleEvent(
                 event_id=stable_id("ev", spine.project_id, issue.topic_guid, "bcf_opened"),
                 event_type="bcf_opened",
@@ -297,7 +363,7 @@ def reconcile_revisions(
             )
         )
         if issue.status.lower() in ("closed", "resolved", "done"):
-            spine.events.append(
+            add_event(
                 LifecycleEvent(
                     event_id=stable_id("ev", spine.project_id, issue.topic_guid, "bcf_resolved"),
                     event_type="bcf_resolved",
@@ -316,7 +382,7 @@ def reconcile_revisions(
                 for rev in containers_by_id[cid].revisions:
                     if issue.topic_guid not in rev.linked_bcf_ids:
                         rev.linked_bcf_ids.append(issue.topic_guid)
-            spine.semantic_links.append(
+            add_link(
                 SemanticLink(
                     source_id=issue.topic_guid,
                     target_id=cid,
@@ -328,7 +394,7 @@ def reconcile_revisions(
                 )
             )
         for ifc_guid in issue.affected_ifc_guids:
-            spine.semantic_links.append(
+            add_link(
                 SemanticLink(
                     source_id=issue.topic_guid,
                     target_id=ifc_guid,

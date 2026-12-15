@@ -223,13 +223,13 @@
       "discipline": "ARC",
       "discrepancies": [
         {
-          "cde_value": "Published",
+          "cde_value": "Published (revision C01)",
           "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
-          "discrepancy_id": "disc_1df5d43c67a9",
-          "field_name": "current_status",
-          "note": "CDE register status disagrees with on-sheet Plankopf status; inspect before release.",
+          "discrepancy_id": "disc_bbd2cc5cd9d3",
+          "field_name": "status",
+          "note": "CDE register status disagrees with the status printed in the drawing title block; inspect before release.",
           "other_source": "haparchida-vectorpdf-json:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json",
-          "other_value": "WIP (Vorabzug (WIP))",
+          "other_value": "WIP (Vorabzug)",
           "resolution_status": "open",
           "severity": "warning",
           "type": "status_mismatch_register_vs_plankopf"
@@ -640,7 +640,7 @@
       "level": "XX",
       "linked_haparchida_artifacts": {
         "haparchida-pdf-markdown": [
-          "pdf_md/catalog.jsonl#doc_bsk_01"
+          "pdf_md/catalog.jsonl#prj01-fir-b1-xx-rp-f-0001-c01"
         ]
       },
       "migrated_from_ids": [],
@@ -658,7 +658,7 @@
           "level": "",
           "linked_bcf_ids": [],
           "linked_haparchida_artifacts": {
-            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#doc_bsk_01"
+            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#prj01-fir-b1-xx-rp-f-0001-c01"
           },
           "phase": "",
           "provenance": {
@@ -699,7 +699,7 @@
           "level": "XX",
           "linked_bcf_ids": [],
           "linked_haparchida_artifacts": {
-            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#doc_bsk_01"
+            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#prj01-fir-b1-xx-rp-f-0001-c01"
           },
           "phase": "LP4",
           "provenance": {
@@ -928,13 +928,13 @@
   ],
   "discrepancies": [
     {
-      "cde_value": "Published",
+      "cde_value": "Published (revision C01)",
       "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
-      "discrepancy_id": "disc_1df5d43c67a9",
-      "field_name": "current_status",
-      "note": "CDE register status disagrees with on-sheet Plankopf status; inspect before release.",
+      "discrepancy_id": "disc_bbd2cc5cd9d3",
+      "field_name": "status",
+      "note": "CDE register status disagrees with the status printed in the drawing title block; inspect before release.",
       "other_source": "haparchida-vectorpdf-json:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json",
-      "other_value": "WIP (Vorabzug (WIP))",
+      "other_value": "WIP (Vorabzug)",
       "resolution_status": "open",
       "severity": "warning",
       "type": "status_mismatch_register_vs_plankopf"
@@ -1066,7 +1066,7 @@
       "cde_source_id": "cde_fixture_a_thinkproject_de",
       "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
       "details": {},
-      "event_id": "ev_3e35c0ef22cd",
+      "event_id": "ev_d7ab6964afb3",
       "event_type": "status_changed",
       "from_state": "WIP",
       "phase": "LP5",
@@ -1212,7 +1212,7 @@
       "cde_source_id": "cde_fixture_a_thinkproject_de",
       "container_id": "PRJ01-ARC-B1-01-DR-A-0101",
       "details": {},
-      "event_id": "ev_aa3d71424a78",
+      "event_id": "ev_34b3b7bbfa34",
       "event_type": "status_changed",
       "from_state": "Shared",
       "phase": "LP5",
@@ -1385,6 +1385,12 @@
   ],
   "generated_at": "2026-12-06T12:00:00Z",
   "lifecycle_framework": "ISO_19650+HOAI",
+  "producer": {
+    "generated_at": "2026-12-06T12:00:00Z",
+    "schema": "cde.project/1",
+    "tool": "haparchida-cde-json",
+    "version": "0.2.0"
+  },
   "project_id": "PRJ01",
   "project_name": "Synthetic Civic Building",
   "schema": "cde.project/1",
@@ -1490,7 +1496,7 @@
     },
     {
       "provenance": "haparchida-vectorpdf-json",
-      "reason": "CDE=Published vs Plankopf=WIP",
+      "reason": "CDE=Published vs title block=WIP (revision C01)",
       "relation": "CONTRADICTS_METADATA",
       "source_id": "PRJ01-ARC-B1-01-DR-A-0101",
       "source_type": "Container",
@@ -1503,12 +1509,12 @@
       "relation": "LINKS_ARTIFACT",
       "source_id": "PRJ01-FIR-B1-XX-RP-F-0001",
       "source_type": "Container",
-      "target_id": "pdf_md/catalog.jsonl#doc_bsk_01",
+      "target_id": "pdf_md/catalog.jsonl#prj01-fir-b1-xx-rp-f-0001-c01",
       "target_type": "PdfMarkdownArtifact"
     },
     {
       "provenance": "haparchida-outlook-markdown",
-      "reason": "Email attachment/subject match ([[Release Approval LP5]])",
+      "reason": "E-mail note matched by attachment PRJ01-ARC-B1-01-DR-A-0101_C01.pdf ([[Release Approval LP5]])",
       "relation": "LINKS_ARTIFACT",
       "source_id": "PRJ01-ARC-B1-01-DR-A-0101",
       "source_type": "Container",
@@ -1647,5 +1653,7 @@
       ]
     }
   ],
-  "warnings": []
+  "warnings": [
+    "no --anon-salt given: actor hashes omitted"
+  ]
 }

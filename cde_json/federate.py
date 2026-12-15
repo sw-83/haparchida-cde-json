@@ -1,11 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Independent cross-haparchida semantic federator and provenance-tracked metadata corrector (QOC-4).
+"""Independent cross-haparchida semantic federator and provenance-tracked metadata corrector.
 
-Consumes plain-file JSON / JSONL / YAML-frontmatter outputs from:
-- haparchida-ifc-json (`00_manifest.json`, `*.compact.json`)
-- haparchida-vectorpdf-json (`*.json` with `schema: vectorpdf.drawing/*`)
-- haparchida-pdf-markdown (`_library/catalog.jsonl` or `*.record.json`)
-- haparchida-outlook-markdown (`*.md` with YAML frontmatter `thread` & `attachments`)
+Consumes the plain-file outputs of the published sibling converters (experimental, `--link-workspace`):
+- haparchida-ifc-json: `00_manifest.json` with `format: "haparchida-ifc-manifest"`; matched by `source.sha256`,
+  then `source.filename`
+- haparchida-vectorpdf-json: `*.json` with `schema: vectorpdf.drawing/*`; matched by `sha256`, then
+  `logical_plan_candidate`, then `source_filename`; the title block is `pages[*].plankopf.fields`
+- haparchida-pdf-markdown: `_library/catalog.jsonl` rows that carry `slug` and `record` (other catalogs, such as
+  the ones cde-json and vectorpdf-json write, are skipped); matched by `sha256`, then the file name of `source`
+- haparchida-outlook-markdown: `*.md` notes with YAML front matter `thread` or tag `outlook`; matched by attachment
+  file name (the trailing size such as ` (245 KB)` is removed) and by container IDs named in the subject (case-insensitive;
+  a longer ID wins over a shorter one inside it); one link per note and container, also for notes without attachments
+
+Large JSON files (above 8 MB, such as ifc-json's compact and ifcJSON tracks) are parsed only when their first 4 KB
+name a format read here, so a workspace with big models stays fast.
 
 Never mutates sibling outputs; enriches missing CDE fields with MetadataCorrection provenance
 and flags conflicts (e.g., Published vs. Vorabzug) in discrepancies[] without silent overwrites.
@@ -14,6 +22,7 @@ and flags conflicts (e.g., Published vs. Vorabzug) in discrepancies[] without si
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +38,6 @@ from cde_json.models import (
 )
 from cde_json.normalize import (
     normalize_container_id,
-    normalize_discipline,
     normalize_iso19650_status,
     stable_id,
 )
@@ -113,18 +121,85 @@ def _apply_correction(
     return False
 
 
+def _plankopf_fields(data: dict[str, Any]) -> dict[str, Any]:
+    """Title-block fields of a vectorpdf-json record: the first page whose `plankopf.fields` is not empty."""
+    for page in data.get("pages") or []:
+        pk = page.get("plankopf") if isinstance(page, dict) else None
+        if isinstance(pk, dict) and isinstance(pk.get("fields"), dict) and pk["fields"]:
+            return pk["fields"]
+    return {}
+
+
+def _find_revision(container: ContainerRecord, sha256: str = "", filename: str = "", revision: str = ""):
+    """The register revision an artifact belongs to: by SHA-256, then file name, then revision label."""
+    for rev in container.revisions:
+        if sha256 and rev.sha256 and rev.sha256.lower() == sha256.lower():
+            return rev
+    for rev in container.revisions:
+        if filename and rev.filename and rev.filename.lower() == filename.lower():
+            return rev
+    label = revision.strip().upper()
+    for rev in container.revisions:
+        if label and rev.revision_id.strip().upper() == label:
+            return rev
+    return None
+
+
+_FRONTMATTER_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
+_ATTACHMENT_SIZE_RE = re.compile(r"\s+\([^()]*\)\s*$")
+_JSON_MARKERS = ('"vectorpdf.drawing', '"haparchida-ifc-manifest"')
+_JSON_PEEK_BYTES = 4096
+_JSON_FULL_PARSE_MAX_BYTES = 8 * 1024 * 1024
+
+
 def _read_yaml_frontmatter(md_path: Path) -> dict[str, Any]:
-    text = md_path.read_text(encoding="utf-8", errors="replace")
-    if not text.startswith("---"):
-        return {}
-    parts = text.split("---", 2)
-    if len(parts) < 3:
+    """YAML front matter: from the first line `---` to the next line that is exactly `---` (not any `---` in a value)."""
+    text = md_path.read_text(encoding="utf-8", errors="replace").lstrip("\ufeff")
+    m = _FRONTMATTER_RE.match(text)
+    if not m:
         return {}
     try:
-        parsed = yaml.safe_load(parts[1])
+        parsed = yaml.safe_load(m.group(1))
         return parsed if isinstance(parsed, dict) else {}
     except yaml.YAMLError:
         return {}
+
+
+def _attachment_file_name(entry: Any) -> str:
+    """`"Plan (1).pdf (245 KB)"` -> `"Plan (1).pdf"`: only the trailing size that outlook-markdown appends is removed."""
+    return _ATTACHMENT_SIZE_RE.sub("", str(entry)).strip()
+
+
+def _containers_named_in(text: str, by_id: dict[str, ContainerRecord]) -> list[ContainerRecord]:
+    """Containers whose ID appears in `text` (case-insensitive); an ID found only inside a longer matched ID is ignored."""
+    hay = text.upper()
+    found: list[tuple[int, int, ContainerRecord]] = []
+    for cid in sorted(by_id, key=len, reverse=True):
+        key = cid.upper()
+        if not key:
+            continue
+        start = hay.find(key)
+        while start != -1:
+            end = start + len(key)
+            if not any(s <= start and end <= e for s, e, _ in found):
+                found.append((start, end, by_id[cid]))
+                break
+            start = hay.find(key, start + 1)
+    return [c for _, _, c in sorted(found, key=lambda x: x[0])]
+
+
+def _load_candidate_json(json_path: Path) -> Any:
+    """Parse a workspace JSON file, skipping large files whose head names none of the formats read here."""
+    try:
+        size = json_path.stat().st_size
+        if size > _JSON_FULL_PARSE_MAX_BYTES:
+            with json_path.open("rb") as fh:
+                head = fh.read(_JSON_PEEK_BYTES).decode("utf-8", errors="replace")
+            if not any(marker in head for marker in _JSON_MARKERS):
+                return None
+        return json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
 
 
 def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[str, int]:
@@ -154,10 +229,7 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                 by_file[r.filename.lower()] = c
 
     for json_path in sorted(root.rglob("*.json")):
-        try:
-            data = json.loads(json_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
+        data = _load_candidate_json(json_path)
         if not isinstance(data, dict):
             continue
 
@@ -165,16 +237,18 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
         schema = str(data.get("schema") or "")
 
         if schema.startswith("vectorpdf.drawing"):
-            lpid = str(data.get("logical_plan_id") or "").strip()
-            src = data.get("source", {}) if isinstance(data.get("source"), dict) else {}
-            sha = str(src.get("sha256") or "").strip().lower()
-            fname = str(src.get("filename") or "").strip()
-            pk = data.get("plankopf", {}).get("fields", {}) if isinstance(data.get("plankopf"), dict) else {}
+            sha = str(data.get("sha256") or "").strip().lower()
+            fname = str(data.get("source_filename") or "").strip()
+            lpid = str(data.get("logical_plan_candidate") or "").strip()
+            pk = _plankopf_fields(data)
             matched = _match_container(by_id, by_sha, by_file, lpid, sha, fname)
             if not matched:
                 continue
             stats["vectorpdf_json"] += 1
             _attach_artifact_ref(matched, "haparchida-vectorpdf-json", rel, sha, fname)
+            rev = _find_revision(matched, sha, fname, str(pk.get("revision") or ""))
+            if rev is not None:
+                rev.linked_haparchida_artifacts["haparchida-vectorpdf-json"] = rel
             spine.semantic_links.append(
                 SemanticLink(
                     source_id=matched.container_id,
@@ -183,34 +257,25 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                     source_type="Container",
                     target_type="VectorPdfArtifact",
                     provenance="haparchida-vectorpdf-json",
-                    reason=f"Matched via {'sha256' if sha else 'logical_plan_id'}",
+                    reason=f"Matched via {'sha256' if sha and sha in by_sha else 'logical_plan_candidate or file name'}",
                 )
             )
-            disc = normalize_discipline(str(pk.get("discipline") or ""))
-            lvl = str(pk.get("level") or "").strip()
-            ptype = str(pk.get("plan_type") or "").strip()
-            for fn, val, rsn in (
-                ("discipline", disc, "Backfilled missing discipline from drawing Plankopf"),
-                ("level", lvl, "Backfilled missing storey/level from drawing Plankopf"),
-                ("document_type", ptype, "Backfilled missing document_type from drawing Plankopf"),
-            ):
-                if _apply_correction(spine, matched, fn, val, "haparchida-vectorpdf-json", rel, rsn):
-                    stats["corrections"] += 1
-
-            pk_raw_status = str(pk.get("status_suitability") or pk.get("status") or "").strip()
-            if pk_raw_status:
+            # Compare the title block with the register revision it belongs to (never with the container's latest
+            # status: an older sheet legitimately shows an older status).
+            pk_raw_status = str(pk.get("status") or "").strip()
+            if pk_raw_status and rev is not None:
                 pk_norm_status, _ = normalize_iso19650_status(pk_raw_status)
-                if pk_norm_status != "Unknown" and matched.current_status != "Unknown" and pk_norm_status != matched.current_status:
+                if pk_norm_status != "Unknown" and rev.status != "Unknown" and pk_norm_status != rev.status:
                     flag = DiscrepancyFlag(
-                        discrepancy_id=stable_id("disc", matched.container_id, "status", rel),
+                        discrepancy_id=stable_id("disc", matched.container_id, "status", rev.revision_id, rel),
                         type="status_mismatch_register_vs_plankopf",
                         container_id=matched.container_id,
-                        field_name="current_status",
-                        cde_value=matched.current_status,
+                        field_name="status",
+                        cde_value=f"{rev.status} (revision {rev.revision_id})",
                         other_value=f"{pk_norm_status} ({pk_raw_status})",
                         other_source=f"haparchida-vectorpdf-json:{rel}",
                         severity="warning",
-                        note="CDE register status disagrees with on-sheet Plankopf status; inspect before release.",
+                        note="CDE register status disagrees with the status printed in the drawing title block; inspect before release.",
                     )
                     matched.discrepancies.append(flag)
                     spine.discrepancies.append(flag)
@@ -223,16 +288,15 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                             source_type="Container",
                             target_type="VectorPdfArtifact",
                             provenance="haparchida-vectorpdf-json",
-                            reason=f"CDE={matched.current_status} vs Plankopf={pk_norm_status}",
+                            reason=f"CDE={rev.status} vs title block={pk_norm_status} (revision {rev.revision_id})",
                         )
                     )
 
-        elif "ifc_class_counts" in data or "file_schema" in data or data.get("converter") == "haparchida-ifc-json":
-            src = data.get("source", {}) if isinstance(data.get("source"), dict) else data
+        elif data.get("format") == "haparchida-ifc-manifest":
+            src = data.get("source", {}) if isinstance(data.get("source"), dict) else {}
             sha = str(src.get("sha256") or "").strip().lower()
             fname = str(src.get("filename") or "").strip()
-            cid = str(data.get("container_id") or "").strip()
-            matched = _match_container(by_id, by_sha, by_file, cid, sha, fname)
+            matched = _match_container(by_id, by_sha, by_file, "", sha, fname)
             if not matched:
                 continue
             stats["ifc_json"] += 1
@@ -245,14 +309,11 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                     source_type="Container",
                     target_type="IfcModelArtifact",
                     provenance="haparchida-ifc-json",
-                    reason=f"Matched IFC manifest ({data.get('file_schema', 'IFC')})",
+                    reason=f"Matched IFC manifest ({src.get('schema', 'IFC')})",
                 )
             )
             if _apply_correction(spine, matched, "document_type", "BIM_IFC", "haparchida-ifc-json", rel, "Confirmed IFC BIM model type from haparchida-ifc-json manifest"):
                 stats["corrections"] += 1
-            if data.get("discipline"):
-                if _apply_correction(spine, matched, "discipline", normalize_discipline(str(data["discipline"])), "haparchida-ifc-json", rel, "Backfilled discipline from IFC manifest"):
-                    stats["corrections"] += 1
 
     for cat_path in sorted(root.rglob("catalog.jsonl")):
         rel_cat = cat_path.relative_to(root).as_posix()
@@ -263,14 +324,15 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                 rec = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            if not isinstance(rec, dict) or not rec.get("slug") or not rec.get("record"):
+                continue  # not a haparchida-pdf-markdown catalog row (cde-json and vectorpdf-json write catalogs too)
             sha = str(rec.get("sha256") or "").strip().lower()
-            fname = str(rec.get("filename") or rec.get("source_file") or "").strip()
-            cid = str(rec.get("container_id") or rec.get("doc_id") or "").strip()
-            matched = _match_container(by_id, by_sha, by_file, cid, sha, fname)
+            fname = Path(str(rec.get("source") or "")).name
+            matched = _match_container(by_id, by_sha, by_file, "", sha, fname)
             if not matched:
                 continue
             stats["pdf_markdown"] += 1
-            ref = f"{rel_cat}#{rec.get('doc_id', fname)}"
+            ref = f"{rel_cat}#{rec['slug']}"
             _attach_artifact_ref(matched, "haparchida-pdf-markdown", ref, sha, fname)
             spine.semantic_links.append(
                 SemanticLink(
@@ -283,9 +345,6 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                     reason="Matched report/permit/spec via catalog.jsonl",
                 )
             )
-            if rec.get("document_type"):
-                if _apply_correction(spine, matched, "document_type", str(rec["document_type"]), "haparchida-pdf-markdown", ref, "Backfilled document_type from PDF-Markdown catalog"):
-                    stats["corrections"] += 1
 
     for md_path in sorted(root.rglob("*.md")):
         fm = _read_yaml_frontmatter(md_path)
@@ -293,17 +352,23 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
             continue
         rel = md_path.relative_to(root).as_posix()
         attachments = fm.get("attachments") or []
+        if not isinstance(attachments, list):
+            attachments = [attachments]
         subject = str(fm.get("subject") or "")
+        # Attachments first (by file name), then every container named in the subject; one link per container.
+        matches: list[tuple[ContainerRecord, str, str]] = []
         for att in attachments:
-            att_name = str(att).split(" (")[0].strip()
-            matched = _match_container(by_id, by_sha, by_file, "", "", att_name)
-            if not matched:
-                for cid_key, c_obj in by_id.items():
-                    if cid_key in subject:
-                        matched = c_obj
-                        break
-            if not matched:
+            att_name = _attachment_file_name(att)
+            matched = _match_container(by_id, by_sha, by_file, "", "", att_name) if att_name else None
+            if matched is not None:
+                matches.append((matched, att_name, f"attachment {att_name}"))
+        for matched in _containers_named_in(subject, by_id):
+            matches.append((matched, "", "container ID in the subject"))
+        seen: set[str] = set()
+        for matched, att_name, how in matches:
+            if matched.container_id in seen:
                 continue
+            seen.add(matched.container_id)
             stats["outlook_markdown"] += 1
             _attach_artifact_ref(matched, "haparchida-outlook-markdown", rel, "", att_name)
             spine.semantic_links.append(
@@ -314,7 +379,7 @@ def federate_workspace(spine: ProjectSpine, workspace_dir: str | Path) -> dict[s
                     source_type="Container",
                     target_type="OutlookEmailThread",
                     provenance="haparchida-outlook-markdown",
-                    reason=f"Email attachment/subject match ({fm.get('thread', subject)})",
+                    reason=f"E-mail note matched by {how} ({fm.get('thread', subject)})",
                 )
             )
 

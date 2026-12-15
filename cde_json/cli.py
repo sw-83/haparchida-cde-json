@@ -39,10 +39,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_conv.add_argument("--icdd", action="append", default=[], help="ISO 21597 .icdd archive (repeatable).")
     p_conv.add_argument("--id-map", default=None, help="Optional YAML mapping old container IDs across CDE handovers.")
     p_conv.add_argument("--link-workspace", default=None, help="Sibling haparchida-* output folder for metadata matching & correction.")
-    p_conv.add_argument("--phase-template", default="hoai_lp1_lp9", help="Phase-gate template (hoai_lp1_lp9 | iso19650_gates | dbl_handover | YAML path).")
+    p_conv.add_argument(
+        "--phase-template",
+        default="iso19650_gates",
+        help="Phase-gate template (iso19650_gates | hoai_lp1_lp9 | riba_2020 | sia_112 | lm_vm_2023 | eu_dbl_lifecycle | dbl_handover | YAML path).",
+    )
     p_conv.add_argument("--profile", choices=["compact", "jsonld-icdd"], default="compact", help="Emit AI-Compact only or also ISO 21597 JSON-LD.")
     p_conv.add_argument("--anonymize", action="store_true", help="Pseudonymize person names, emails, and orgs deterministically.")
-    p_conv.add_argument("--anon-salt", default="haparchida-cde-default", help="Salt for deterministic --anonymize.")
+    p_conv.add_argument("--anon-salt", default=None, help="Your own secret salt for name hashes; required by --anonymize. Without it, cards carry actor roles only.")
+    p_conv.add_argument("--generated-at", default=None, help="Fixed RFC 3339 timestamp for deterministic output (falls back to SOURCE_DATE_EPOCH).")
+    p_conv.add_argument("--midp", default=None, help="Optional ISO 19650-4 MIDP/TIDP schedule (.yaml or .csv) for 5C delivery controlling.")
+    p_conv.add_argument("--context", default=None, help="Optional haparchida.registry/1 file for non-destructive cross-tool context fills & checks.")
     p_conv.add_argument("--out", "-o", required=True, help="Output directory.")
 
     p_hist = sub.add_parser("history", help="Inspect accumulated append-only lifecycle history.")
@@ -78,22 +85,30 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "convert":
         regs = [parse_register_arg(r) for r in args.register]
-        result = run_pipeline(
-            project_id=args.project_id,
-            project_name=args.project_name,
-            out_dir=args.out,
-            registers=regs,
-            folders=args.folder,
-            opencde_files=args.opencde,
-            bcf_files=args.bcf,
-            icdd_files=args.icdd,
-            id_map_path=args.id_map,
-            link_workspace=args.link_workspace,
-            phase_template=args.phase_template,
-            emit_jsonld=(args.profile == "jsonld-icdd"),
-            anonymize=args.anonymize,
-            anon_salt=args.anon_salt,
-        )
+        try:
+            result = run_pipeline(
+                project_id=args.project_id,
+                project_name=args.project_name,
+                out_dir=args.out,
+                registers=regs,
+                folders=args.folder,
+                opencde_files=args.opencde,
+                bcf_files=args.bcf,
+                icdd_files=args.icdd,
+                id_map_path=args.id_map,
+                link_workspace=args.link_workspace,
+                phase_template=args.phase_template,
+                emit_jsonld=(args.profile == "jsonld-icdd"),
+                anonymize=args.anonymize,
+                anon_salt=args.anon_salt,
+                generated_at=args.generated_at,
+                midp_path=args.midp,
+                context_path=args.context,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            # Invalid input (e.g. --project-id "..", malformed MIDP); YAML messages span several lines, so join them.
+            print("error: " + " ".join(str(exc).split()), file=sys.stderr)
+            return 2
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 

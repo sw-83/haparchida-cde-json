@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""ISO 21597-1/2 ICDD (.icdd) ZIP container reader (Hagedorn, 2023; Francis et al., 2025)."""
+"""ISO 21597-1/2 ICDD (.icdd) ZIP container reader."""
 
 from __future__ import annotations
 
@@ -44,17 +44,38 @@ def ingest_icdd_archive(
 
     with zipfile.ZipFile(file_path, "r") as zf:
         names = zf.namelist()
-        payload_hashes: dict[str, tuple[str, int]] = {}
+        payload_hashes_by_rel: dict[str, tuple[str, int]] = {}
+        payload_hashes_by_name: dict[str, list[tuple[str, int]]] = {}
         for name in names:
             if name.startswith("Payload documents/") and not name.endswith("/"):
                 raw = zf.read(name)
-                payload_hashes[Path(name).name] = (hashlib.sha256(raw).hexdigest(), len(raw))
+                digest_pair = (hashlib.sha256(raw).hexdigest(), len(raw))
+                rel_key = name[len("Payload documents/"):]
+                payload_hashes_by_rel[rel_key] = digest_pair
+                payload_hashes_by_name.setdefault(Path(name).name, []).append(digest_pair)
+
+        def _lookup_payload(fname: str) -> tuple[str, int | None]:
+            norm = fname.replace("\\", "/").lstrip("/")
+            if norm.startswith("Payload documents/"):
+                norm = norm[len("Payload documents/"):]
+            if norm in payload_hashes_by_rel:
+                return payload_hashes_by_rel[norm]
+            by_base = payload_hashes_by_name.get(Path(norm).name, [])
+            if len(by_base) == 1:
+                return by_base[0]
+            return ("", None)
 
         index_name = next((n for n in names if n.lower() == "index.rdf"), None)
+        root = None
         if not index_name:
             warnings.append(f"{source_id}:missing_index_rdf")
         else:
-            root = ET.fromstring(zf.read(index_name))
+            try:
+                root = ET.fromstring(zf.read(index_name))
+            except ET.ParseError as exc:
+                # same handling as a broken linkset: report it and keep the other sources of the run
+                warnings.append(f"{source_id}:{index_name}:xml_parse_error:{exc}")
+        if root is not None:
             for elem in root.iter():
                 if _local(elem.tag) in ("InternalDocument", "ExternalDocument", "Document"):
                     doc_id = _attr_any(elem, "about") or _attr_any(elem, "ID")
@@ -79,7 +100,7 @@ def ingest_icdd_archive(
                     cid = normalize_container_id(doc_id.split("#")[-1] if "#" in doc_id else doc_id, filename)
                     norm_status, norm_suit = normalize_iso19650_status(status_val)
                     created_ts, _ = normalize_timestamp(created_val)
-                    sha256, bsize = payload_hashes.get(Path(filename).name, ("", None))
+                    sha256, bsize = _lookup_payload(filename)
                     revisions.append(
                         RevisionRecord(
                             revision_id=version_id,
@@ -113,20 +134,73 @@ def ingest_icdd_archive(
             except ET.ParseError as exc:
                 warnings.append(f"{source_id}:{ls_name}:xml_parse_error:{exc}")
                 continue
+            # Pass 1: index LinkElement nodes -> resolved document#identifier target
+            link_elements: dict[str, str] = {}
+            for elem in ls_root.iter():
+                if _local(elem.tag) == "LinkElement":
+                    le_id = (_attr_any(elem, "about") or _attr_any(elem, "ID")).split("#")[-1]
+                    doc_ref = ""
+                    ident = ""
+                    for ch in elem.iter():
+                        clt = _local(ch.tag)
+                        if clt == "hasDocument":
+                            doc_ref = (_attr_any(ch, "resource") or (ch.text or "").strip()).split("#")[-1]
+                        elif clt in ("identifier", "uri", "queryExpression"):
+                            val = (ch.text or "").strip()
+                            if val:
+                                ident = val
+                    if le_id and doc_ref:
+                        link_elements[le_id] = f"{doc_ref}#{ident}" if ident else doc_ref
+
+            def _resolve_le(ch: ET.Element) -> str:
+                res = (_attr_any(ch, "resource") or (ch.text or "").strip()).split("#")[-1]
+                if res:
+                    return link_elements.get(res, res)
+                # Nested inline LinkElement
+                doc_ref = ""
+                ident = ""
+                for sub in ch.iter():
+                    slt = _local(sub.tag)
+                    if slt == "hasDocument":
+                        doc_ref = (_attr_any(sub, "resource") or (sub.text or "").strip()).split("#")[-1]
+                    elif slt in ("identifier", "uri", "queryExpression") and (sub.text or "").strip():
+                        ident = (sub.text or "").strip()
+                if doc_ref:
+                    return f"{doc_ref}#{ident}" if ident else doc_ref
+                return ""
+
             for elem in ls_root.iter():
                 lt = _local(elem.tag)
                 if "Link" in lt and lt not in ("Linkset", "LinkElement"):
-                    refs: list[str] = []
-                    for ch in elem.iter():
-                        if _local(ch.tag) in ("hasDocument", "hasLinkElement", "hasFromLinkElement", "hasToLinkElement"):
-                            res = _attr_any(ch, "resource") or (ch.text or "").strip()
-                            if res:
-                                refs.append(res.split("#")[-1])
-                    if len(refs) >= 2:
+                    from_refs: list[str] = []
+                    to_refs: list[str] = []
+                    undirected_refs: list[str] = []
+                    for ch in elem:
+                        clt = _local(ch.tag)
+                        if clt == "hasFromLinkElement":
+                            r = _resolve_le(ch)
+                            if r:
+                                from_refs.append(r)
+                        elif clt == "hasToLinkElement":
+                            r = _resolve_le(ch)
+                            if r:
+                                to_refs.append(r)
+                        elif clt in ("hasLinkElement", "hasDocument"):
+                            r = _resolve_le(ch)
+                            if r:
+                                undirected_refs.append(r)
+                    pairs: list[tuple[str, str]] = []
+                    if from_refs and to_refs:
+                        for fr in from_refs:
+                            for tr in to_refs:
+                                pairs.append((fr, tr))
+                    elif len(undirected_refs) >= 2:
+                        pairs.append((undirected_refs[0], undirected_refs[1]))
+                    for src_ref, dst_ref in pairs:
                         links.append(
                             SemanticLink(
-                                source_id=refs[0],
-                                target_id=refs[1],
+                                source_id=src_ref,
+                                target_id=dst_ref,
                                 relation=f"ICDD_{lt.upper()}",
                                 source_type="Container",
                                 target_type="Container",

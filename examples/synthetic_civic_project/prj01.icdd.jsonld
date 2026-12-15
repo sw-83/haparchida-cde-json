@@ -355,7 +355,7 @@
         {
           "@type": "ls:LinkElement",
           "ls:hasDocument": {
-            "@id": "urn:haparchida:cde:PRJ01:artifact:pdf_md/catalog.jsonl%23doc_bsk_01"
+            "@id": "urn:haparchida:cde:PRJ01:artifact:pdf_md/catalog.jsonl%23prj01-fir-b1-xx-rp-f-0001-c01"
           }
         }
       ],

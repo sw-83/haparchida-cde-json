@@ -1,41 +1,109 @@
-# `haparchida-cde-json` — Universal CDE Metadata-to-JSON Converter & Building Lifecycle Spine
+# haparchida-cde-json
+
+Turns the document registers and issue files of a Common Data Environment (CDE) into one AI-readable project JSON with a full lifecycle history, so people and AI can ask which document is current, who approved it, and where delivery is stuck.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24955181.svg)](https://doi.org/10.5281/zenodo.24955181)
 
-An **Apache-2.0**, local-first, zero-database Python converter that transforms heterogeneous **Common Data Environment (CDE)** metadata exports, ISO 19650 folder registers, **BCF-XML** issue archives, **ISO 21597 ICDD** containers, and **buildingSMART openCDE** snapshots into a unified, AI-readable **Canonical Project JSON (`cde.project/1`)**, append-only lifecycle history, semantic graph, and project-management monitoring dashboard.
-
-> **Status: version 0.1.0 (early release).** Developed with AI assistance. It passes 7 end-to-end tests on synthetic CDE exports (registers, folders, BCF, openCDE and ICDD) with Python 3.13 on macOS. Windows and Linux have not been tested yet. Licensed under **Apache-2.0** (see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).  
-> **Standards:** ISO 19650-1/-4, DIN SPEC 91391-1/-2, buildingSMART openCDE and BCF, ISO 21597 (ICDD), EN 17412 / ISO 7817 (LOIN). See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+> **Status: version 0.2.0 (early release).** Developed with AI assistance. It has 62 automated tests on synthetic CDE exports (registers, folders, BCF, openCDE and ICDD), phase-gate presets, national role-code packs and the real output formats of its sibling converters, run with Python 3.13 on macOS. Windows and Linux have not been tested yet. Licensed under **Apache-2.0** (see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).    
+> **Standards supported (no conformance claim):** ISO 19650-1/-2/-4 (with 7 role-code packs; `uk_na_2018` uses the role codes of the UK National Annex), DIN SPEC 91391-1/-2, buildingSMART openCDE and BCF, ISO 21597 (ICDD). See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ---
 
 ## Overview
 
-A one-page picture of how it works ([SVG](docs/overview.svg), [PNG](docs/overview.png)) and flowcharts of the steps are in [docs/how-it-works.md](docs/how-it-works.md).
+### What it does
 
-### Role in the `haparchida-*` Series
+- **Reads what a CDE exports:** register lists (CSV, TSV, XLSX, JSON) from thinkproject, Dalux, ACC/BIM 360, Aconex or SharePoint through built-in profiles, ISO 19650 folders, BCF issue archives, buildingSMART openCDE snapshots and ISO 21597 ICDD containers.
+- **Writes one canonical project file** (`cde.project/1`): every container with its revisions, ISO 19650 status and suitability, issues and discrepancies, each value with its source. Unknown register columns are kept, never dropped.
+- **Keeps the lifecycle history:** an append-only event log across runs, also when a project moves from one CDE to another.
+- **Reports delivery:** phase gates with full completeness checks (`iso19650_gates` default, plus `hoai_lp1_lp9`, `riba_2020`, `sia_112`, `lm_vm_2023`, `eu_dbl_lifecycle` and `dbl_handover`; archived containers excluded from active `Published` gates), approval bottlenecks, rejection churn and who provides or uses which data.
+- **Feeds AI tools:** an overview in Markdown, RAG chunks, a plain-file graph and an optional read-only MCP server.
+- **Pseudonymizes** people's names, e-mail addresses and organizations on request, before you share the output.
 
-`haparchida-cde-json` is an **independent, standalone repository**. It is designed as the project-information spine of the `haparchida-*` series:
-- **`haparchida-ifc-json`** — BIM/IFC models: `GlobalId`s, storeys and manifests.
-- **`haparchida-vectorpdf-json`** — drawing title blocks (`Plankopf`) and revision indexes (`Änderungsindex`).
-- **`haparchida-pdf-markdown`** — permits, specifications and DIN/ISO standard references.
-- **`haparchida-outlook-markdown`** — project correspondence and decision rationale.
+### When to use it
 
-In version 0.1.0, linking to these outputs (`--link-workspace`) is **experimental**: it is tested only on the synthetic sibling outputs in `tests/fixtures/make_synthetic_cde.py`, and real outputs of the other converters do not match yet. Reliable cross-linking is planned in a separate repository, `haparchida-aec-orchestrator` (not yet released).
+| You have or want | Use |
+|---|---|
+| A register export from a CDE, or a project folder named by ISO 19650 | `cde-json convert --register …` or `--folder …` |
+| BCF issues, an openCDE snapshot or an ICDD container | `cde-json convert --bcf …`, `--opencde …` or `--icdd …` |
+| To know which revision is current, who approved it and when | `cde-json history`, or the MCP tool `get_container_lineage` |
+| Phase-gate reports and approval bottlenecks | `cde-json convert --phase-template …`, then the files in `monitoring/` |
+| To check the register against the drawings' title blocks and the IFC model | `sync` in `haparchida-aec-orchestrator` (cde-json's own `--link-workspace` is experimental) |
+| The content of drawings or models themselves | `haparchida-vectorpdf-json` or `haparchida-ifc-json` |
 
-### Key Features
+### Commands, MCP tools and skills
 
-1. **Multi-Format CDE Ingestion + Native `openCDE` Benchmark Target:**
-   - **Native `buildingSMART openCDE`** Documents API & BCF API snapshot adapter (primary conformance benchmark).
-   - **Declarative YAML Vendor Profiles** (`thinkproject_de`, `dalux_en`, `acc_bim360`, `aconex`, `sharepoint_register`, `iso19650_generic`) for CSV/TSV/XLSX/JSON *Planlisten* with **zero-drop column conservation** (`unmapped_vendor_fields{}`).
-   - **ISO 19650 Folder Scanner**, **BCF-XML (`.bcf`/`.bcfzip`)**, and **ISO 21597 ICDD (`.icdd`)** readers.
-2. **ISO 19650 Core + Multi-CDE Handover Reconciliation:**
-   - Normalizes localized DE/EN statuses into canonical ISO 19650 states (`WIP`, `Shared`, `Published`, `Archived`) while preserving `raw_status` and full source provenance.
-   - Maintains an immutable append-only `_history/events.jsonl` ledger + reproducible SQLite index (`_history/cde_history.db`) and reconciles containers across CDE migrations (a `sha256` already seen under another ID wins, then the mapping YAML, then the container ID as written).
-3. **Cross-`haparchida` Metadata Matching, Verification & Correction (`--link-workspace`, experimental):**
-   - Consumes sibling converter manifests to enrich missing fields (e.g., discipline, level, revision) with `source: "sibling_corrected"` provenance while flagging conflicts (e.g., register says `Published` while drawing `Plankopf` says `Vorabzug`) without silent overwrites. Tested on synthetic sibling outputs only (see above).
-4. **Lifecycle Monitoring, Delivery Controlling & DBL Handover:**
-   - Pluggable YAML phase-gate templates (`hoai_lp1_lp9`, `iso19650_gates`, `dbl_handover`), approval bottleneck & rejection-churn KPIs, Stakeholder `data_provider` / `data_user` matrix, compact DBL **`project_dna.json`**, RAG `.chunks.jsonl`, optional **`--profile jsonld-icdd`**, and optional local read-only **MCP server**.
+<!-- usage-table:start -->
+| To do this | Command | MCP tool | Agent kit |
+|---|---|---|---|
+| Convert a CDE register (CSV, TSV, XLSX, JSON) | `cde-json convert --register <file>:<profile> --out <dir>` | — | `cde-register-conversion` (skill)<br>`cde-lifecycle-specialist` (agent) |
+| See which register profiles are built in | `cde-json profiles` | — | `cde-register-conversion` (skill) |
+| Convert an ISO 19650 folder, BCF issues, an openCDE snapshot or an ICDD container | `cde-json convert --folder <dir> --out <dir>`<br>`cde-json convert --bcf <file> --out <dir>`<br>`cde-json convert --opencde <file> --out <dir>`<br>`cde-json convert --icdd <file> --out <dir>` | — | `cde-register-conversion` (skill) |
+| Share the output without people's names | `cde-json convert --register <file> --anonymize --anon-salt <salt> --out <dir>` | — | `cde-register-conversion` (skill) |
+| Follow one container through its revisions and approvals | `cde-json history --history-dir <dir> --container-id <id>` | `get_container_lineage` | `cde-lifecycle-specialist` (agent) |
+| Ask an assistant about containers, statuses and delivery KPIs | `cde-json mcp --output-dir <dir>` | `get_project_manifest`<br>`query_containers`<br>`get_lifecycle_kpis` | `cde-lifecycle-specialist` (agent) |
+| Evaluate ISO 19650-4 5C MIDP/TIDP delivery readiness and read registry context back | `cde-json convert --register <file> --midp <file> --out <dir>`<br>`cde-json convert --register <file> --context <registry> --out <dir>` | — | `information-manager-ilc` (agent) |
+| Check the register against drawings and models | `haparchida-aec-orchestrator sync <project>` | `get_entity` (hub)<br>`trace_artifact` (hub) | `orchestrator-reconcile` (skill) |
+| Link sibling outputs inside cde-json (experimental) | `cde-json convert --register <file> --link-workspace <project> --out <dir>` | `trace_artifact_context` | — |
+
+Rows that name `haparchida-aec-orchestrator`, a tool marked "(hub)" or the agent kit use the orchestrator, [`haparchida-aec-orchestrator`](https://github.com/sw-83/haparchida-aec-orchestrator). The agent kit (skills, agents, workflows) lives there and works with any AI assistant.
+<!-- usage-table:end -->
+
+Input formats, reconciliation across CDE migrations and lifecycle monitoring in detail: [docs/reference.md](docs/reference.md). A one-page picture ([SVG](docs/overview.svg), [PNG](docs/overview.png)) and flowcharts of the steps are in [docs/how-it-works.md](docs/how-it-works.md). Supported standards, and what was tested: [docs/standards-and-testing.md](docs/standards-and-testing.md).
+
+### The haparchida series
+
+<!-- series-map:start -->
+`haparchida-cde-json` is part of the six-repository `haparchida` AEC series (with `haparchida-dms_ecm-json` noted as an optional future external repository). They share no code: each one reads its own inputs and writes plain files (including `haparchida.card/1` cards) that the others can read. Solid lines are implemented; dashed lines mark optional future external extensions.
+
+```mermaid
+flowchart LR
+    PDFMD["haparchida-pdf-markdown<br/>reports and standards"]
+    VPDF["haparchida-vectorpdf-json<br/>vector drawings"]
+    IFC["haparchida-ifc-json<br/>IFC models"]
+    OUTLOOK["haparchida-outlook-markdown<br/>e-mails (Outlook macro)"]
+    CDE["haparchida-cde-json<br/>CDE registers"]
+    DMS["haparchida-dms_ecm-json<br/>optional future external repo"]
+    CARDS["native cards<br/>haparchida.card/1"]
+    ADAPTER["hub adapters<br/>PDF / mail / IDS / SHACL"]
+    HUB["haparchida-aec-orchestrator<br/>registry, export, bench, local AI"]
+    CTX("--context feedback<br/>cde, ifc, vectorpdf")
+    PDFMD -- "vector-drawing pages" --> VPDF
+    CDE & IFC & VPDF --> CARDS
+    PDFMD & OUTLOOK --> ADAPTER
+    CARDS --> HUB
+    ADAPTER --> HUB
+    DMS -.-> HUB
+    HUB --> CTX
+    classDef me fill:#dbe4ff,stroke:#3b5bdb,stroke-width:3px
+    classDef dev fill:#f8f9fa,stroke:#868e96,stroke-dasharray:5 5
+    classDef step fill:#ffffff,stroke:#adb5bd
+    class DMS dev
+    class CARDS,ADAPTER,CTX step
+    class CDE me
+```
+
+How `haparchida-cde-json` relates to the others:
+
+| With | What flows | State |
+|---|---|---|
+| [`haparchida-ifc-json`](https://github.com/sw-83/haparchida-ifc-json) | cde-json's `--link-workspace` links the model's `00_manifest.json` to its register container (by SHA-256, then file name) and fills the document type | experimental (superseded by hub sync) |
+| [`haparchida-vectorpdf-json`](https://github.com/sw-83/haparchida-vectorpdf-json) | cde-json's `--link-workspace` links each drawing JSON to its container (by SHA-256, plan ID or file name) and compares the title-block status with the matching register revision | experimental (superseded by hub sync) |
+| [`haparchida-pdf-markdown`](https://github.com/sw-83/haparchida-pdf-markdown) | cde-json's `--link-workspace` links pdf-markdown catalog rows (`_library/catalog.jsonl`) to containers by SHA-256 or file name | experimental (superseded by hub sync) |
+| [`haparchida-outlook-markdown`](https://github.com/sw-83/haparchida-outlook-markdown) | cde-json's `--link-workspace` links e-mail notes to containers by attachment file name or a container ID in the subject | experimental (superseded by hub sync) |
+| [`haparchida-aec-orchestrator`](https://github.com/sw-83/haparchida-aec-orchestrator) | cde-json writes its own `haparchida.card/1` bundle card (containers, revisions, BCF issues), evaluates ISO 19650-4 5C MIDP (`--midp`), and reads `_orchestrator/registry.json` back with `--context` | implemented |
+<!-- series-map:end -->
+
+#### Series Architecture & 6-Repository Static Analysis Snapshot
+
+[![haparchida AEC Series — Architecture and 6-Repository Static Analysis Snapshot](https://raw.githubusercontent.com/sw-83/haparchida-aec-orchestrator/main/docs_repository_visualisation/series_analysis_snapshot.png)](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/docs_repository_visualisation)
+
+| Scope | Direct links |
+|---|---|
+| **All 6 repositories** | [`haparchida-aec-orchestrator`](https://github.com/sw-83/haparchida-aec-orchestrator) · [`haparchida-cde-json`](https://github.com/sw-83/haparchida-cde-json) · [`haparchida-ifc-json`](https://github.com/sw-83/haparchida-ifc-json) · [`haparchida-vectorpdf-json`](https://github.com/sw-83/haparchida-vectorpdf-json) · [`haparchida-pdf-markdown`](https://github.com/sw-83/haparchida-pdf-markdown) · [`haparchida-outlook-markdown`](https://github.com/sw-83/haparchida-outlook-markdown) |
+| **Hub main folders** | [`aec_orchestrator/contract/`](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/aec_orchestrator/contract) · [`aec_orchestrator/sync/`](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/aec_orchestrator/sync) · [`aec_orchestrator/adapters/`](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/aec_orchestrator/adapters) · [`aec_orchestrator/agent_kit/`](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/aec_orchestrator/agent_kit) · [`docs/`](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/docs) · [`docs_repository_visualisation/`](https://github.com/sw-83/haparchida-aec-orchestrator/tree/main/docs_repository_visualisation) |
+
+For the full interactive offline page (2D Dependency Star Map, 3D Data-Flow Layers L0–L6, and filterable repository diagnosis), download [`haparchida-aec-orchestrator`](https://github.com/sw-83/haparchida-aec-orchestrator) and open `docs_repository_visualisation/index.html` in a browser.
 
 ---
 
@@ -52,10 +120,13 @@ haparchida-cde-json/
 ├── .env.example                  # Empty placeholder for the optional openCDE token
 ├── pyproject.toml                # Package metadata (Apache-2.0, core dependency: PyYAML)
 ├── benchmarks/
-│   ├── run_benchmarks.py         # openCDE conformance and synthetic scale benchmark
+│   ├── run_benchmarks.py         # synthetic scale benchmark with openCDE input
 │   └── BENCHMARK_REPORT.md
 ├── docs/
 │   ├── how-it-works.md           # Flowcharts: steps in order, reconciliation, history ledger
+│   ├── standards-and-testing.md  # Supported standards, tested and not tested
+│   ├── test-results.md           # A recorded test run on open building data
+│   ├── reference.md              # Details: input formats, reconciliation, lifecycle monitoring
 │   ├── overview.svg              # One-page overview picture (vector)
 │   └── overview.png              # The same overview as a raster image
 ├── cde_json/
@@ -67,6 +138,11 @@ haparchida-cde-json/
 │   ├── ledger.py                 # Append-only event ledger and SQLite index
 │   ├── federate.py               # Cross-haparchida matching (`--link-workspace`, experimental)
 │   ├── controlling.py            # Phase-gate delivery controlling and bottleneck KPIs
+│   ├── midp.py                   # Delivery check against an MIDP/TIDP plan (`--midp`)
+│   ├── card_writer.py            # `haparchida.card/1` card for the orchestrator
+│   ├── context.py                # Reads the orchestrator's registry (`--context`)
+│   ├── contract/                 # Pinned copy of the card contract kit (do not edit)
+│   ├── contract_pin.py           # Expected hash of that copy
 │   ├── graph.py                  # Plain-file graph (`_library/`) and stakeholder matrix
 │   ├── render.py                 # Manifest, project JSON, DNA, overview and chunk writers
 │   ├── anonymize.py              # Deterministic salted pseudonymizer (`--anonymize`)
@@ -74,7 +150,7 @@ haparchida-cde-json/
 │   ├── adapters/                 # Tabular registers, ISO 19650 folders, BCF-XML, openCDE, ICDD
 │   ├── exporters/                # Optional JSON-LD / ISO 21597 ICDD export
 │   ├── profiles/                 # YAML vendor profiles
-│   ├── templates/                # YAML phase-gate templates
+│   ├── templates/                # YAML phase-gate templates (`iso19650_gates`, `hoai_lp1_lp9`, `riba_2020`, `sia_112`, `lm_vm_2023`, `eu_dbl_lifecycle`, `dbl_handover`)
 │   └── schemas/                  # `cde_project_v1.schema.json`
 ├── examples/
 │   └── synthetic_civic_project/  # Complete synthetic output bundle
@@ -91,24 +167,29 @@ haparchida-cde-json/
 | :--- | :--- |
 | `<slug>.cde.json` | Canonical project JSON, schema `cde.project/1` (`cde_json/schemas/cde_project_v1.schema.json`): containers, revisions, statuses, issues, discrepancies and lifecycle events, each with source provenance |
 | `00_project_manifest.json` | Runtime vocabulary catalog: sources, profiles, statuses and counts |
-| `00_Project_Overview.md` | Human- and AI-readable project overview |
+| `00_Project_Overview.md` | Human- and AI-readable project overview, with BCF issues listed per source |
 | `<slug>.dna.json` | Compact Digital Building Logbook (DBL) summary |
-| `<slug>.chunks.jsonl` | RAG chunks |
+| `<slug>.chunks.jsonl` | RAG chunks: project manifest, one per discipline, container lineage, and one per BCF issue record (named after its source) |
+| `<slug>.card.json` | Card for `haparchida-aec-orchestrator`, schema `haparchida.card/1`: containers, revisions and BCF issues with their evidence |
 | `<slug>.icdd.jsonld` | ISO 21597 ICDD JSON-LD (only with `--profile jsonld-icdd`) |
 | `_history/events.jsonl`, `_history/cde_history.db` | Append-only lifecycle ledger and its SQLite index |
 | `_library/catalog.jsonl`, `nodes.csv`, `edges.csv` | Plain-file semantic graph |
-| `monitoring/` | Delivery controlling (`delivery_controlling.md`), bottleneck KPIs and stakeholder matrix (CSV) |
+| `monitoring/` | Delivery controlling (`delivery_controlling.md`), bottleneck KPIs and stakeholder matrix (CSV); with `--midp` also `midp_5c_report.json` and `.md` |
 
 ---
 
 ## Quickstart & Usage
 
-```bash
-# Install core (Apache-2.0, PyYAML only; optional extras: .[xlsx], .[mcp], .[all])
-pip install -e .
+**Install** (Python 3.10+; core dependency PyYAML; optional extras `.[xlsx]`, `.[mcp]`, `.[all]`; the tests need `.[xlsx]`):
 
-# Convert one or more heterogeneous CDE sources (native openCDE, CSV/XLSX, BCF, ICDD, folders)
-python3 -m cde_json convert \
+```bash
+pip install -e .
+```
+
+**Convert** one or more CDE sources into one project (`python3 -m cde_json` works the same as `cde-json`):
+
+```bash
+cde-json convert \
   --project-id PRJ01 \
   --project-name "Synthetic Civic Building" \
   --opencde path/to/opencde_snapshot.json \
@@ -116,30 +197,45 @@ python3 -m cde_json convert \
   --register path/to/dalux_export.xlsx:dalux_en \
   --bcf path/to/issues.bcfzip \
   --icdd path/to/package.icdd \
-  --phase-template hoai_lp1_lp9 \
+  --phase-template iso19650_gates \
   --profile jsonld-icdd \
   --out _output/PRJ01
-
-# Experimental: match sibling haparchida outputs (tested on synthetic sibling outputs only)
-python3 -m cde_json convert --register path/to/export.csv --link-workspace path/to/haparchida_outputs --out _output/PRJ01
-
-# Inspect accumulated lifecycle history
-python3 -m cde_json history --history-dir _output/PRJ01/_history
-
-# List the built-in vendor profiles
-python3 -m cde_json profiles
-
-# Run optional local read-only stdio MCP server
-python3 -m cde_json mcp --output-dir _output/PRJ01
-
-# Run the synthetic end-to-end test suite
-python3 -m unittest discover -s tests -v
-
-# Run native openCDE conformance & synthetic scale benchmark
-python3 benchmarks/run_benchmarks.py
 ```
 
-See [`examples/synthetic_civic_project/`](./examples/synthetic_civic_project/) for a complete synthetic output bundle. Its cross-links to other `haparchida-*` outputs come from the synthetic sibling outputs of the tests.
+Built-in `--phase-template` presets: `iso19650_gates` (default), `hoai_lp1_lp9` (DE), `riba_2020` (UK), `sia_112` (CH), `lm_vm_2023` (AT), `eu_dbl_lifecycle` (EU), `dbl_handover`, or any custom YAML path.
+
+**Check a delivery plan, use the registry of `haparchida-aec-orchestrator`, or share without names:**
+
+```bash
+cde-json convert --register path/to/export.csv --midp path/to/midp.yaml --out _output/PRJ01
+cde-json convert --register path/to/export.csv --context path/to/project/_orchestrator/registry.json --out _output/PRJ01
+cde-json convert --register path/to/export.csv --anonymize --anon-salt "$MY_SECRET_SALT" --out _output/shared
+```
+
+`--generated-at <time>` or the environment variable `SOURCE_DATE_EPOCH` fixes the timestamp, so two runs on the same files give the same output.
+
+**Look up profiles and history, or ask through MCP:**
+
+```bash
+cde-json profiles                                      # built-in register profiles
+cde-json history --history-dir _output/PRJ01/_history  # accumulated lifecycle history
+cde-json mcp --output-dir _output/PRJ01                # local read-only MCP server (needs .[mcp])
+```
+
+**Experimental:** link the outputs of the other haparchida converters in a project folder:
+
+```bash
+cde-json convert --register path/to/export.csv --link-workspace path/to/haparchida_outputs --out _output/PRJ01
+```
+
+**Tests and benchmark:**
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 benchmarks/run_benchmarks.py                   # synthetic scale benchmark with openCDE input
+```
+
+See [`examples/synthetic_civic_project/`](./examples/synthetic_civic_project/) for a complete synthetic output bundle, made with `--phase-template hoai_lp1_lp9`. Its cross-links come from small synthetic files in the real output formats of the sibling converters (`tests/fixtures/make_synthetic_cde.py`).
 
 ---
 
@@ -147,8 +243,9 @@ See [`examples/synthetic_civic_project/`](./examples/synthetic_civic_project/) f
 
 - **Provenance:** normalized values never replace the source: `raw_status` and the original register columns are kept (`unmapped_vendor_fields{}`), and every field records the source it came from.
 - **Lifecycle history:** each run appends new events to `_history/events.jsonl` (idempotent by event ID) and rebuilds the SQLite index from it. Containers are matched across CDE migrations like this: a `sha256` already seen under another ID wins, otherwise the mapping YAML (`--id-map`) renames the ID, and otherwise the container ID as written is used.
-- **Experimental cross-linking:** `--link-workspace` adds sibling values with `source: "sibling_corrected"` and flags conflicts instead of overwriting. It recognizes only the synthetic sibling outputs of the tests in 0.1.0.
-- **Privacy:** the converter runs locally. The optional openCDE client sends read-only `GET` requests and reads its token only from the environment variable `OPENCDE_BEARER_TOKEN` (see [`.env.example`](./.env.example)). `--anonymize --anon-salt <secret>` pseudonymizes person names, e-mail addresses and organizations before you share outputs. All test fixtures and the example bundle are synthetic.
+- **Experimental cross-linking:** `--link-workspace` adds sibling values with `source: "sibling_corrected"` and flags conflicts instead of overwriting. A drawing's title-block status is compared with the register revision the drawing belongs to (matched by hash, file name or revision label), never with the container's latest status.
+- **Privacy:** the converter runs locally. The optional openCDE client sends read-only `GET` requests and reads its token only from the environment variable `OPENCDE_BEARER_TOKEN` (see [`.env.example`](./.env.example)). `--anonymize --anon-salt <secret>` pseudonymizes person names, e-mail addresses and organizations before you share outputs. The salt is required and should stay secret: anyone who knows it can test names against the pseudonyms. File names and container titles are not changed. All test fixtures and the example bundle are synthetic.
+- **Test results:** a recorded run on the open Duplex Apartment and Schependomlaan data, with all inputs, `--link-workspace` and the MCP tools, is in [docs/test-results.md](./docs/test-results.md).
 
 ---
 
@@ -162,6 +259,6 @@ The licences of the libraries used (PyYAML; optional openpyxl and MCP SDK) and t
 
 ## Citation, Security & Contributing
 
-- **Citation:** use GitHub's **Cite this repository** button (based on [`CITATION.cff`](CITATION.cff)) or cite DOI [`10.5281/zenodo.24955181`](https://doi.org/10.5281/zenodo.24955181) (all versions; version `0.1.0`: [`10.5281/zenodo.24955182`](https://doi.org/10.5281/zenodo.24955182)).
+- **Citation:** use GitHub's **Cite this repository** button (based on [`CITATION.cff`](CITATION.cff)) or cite DOI [`10.5281/zenodo.24955181`](https://doi.org/10.5281/zenodo.24955181) (all versions; it resolves to the latest).
 - **Security & privacy reporting:** see [`SECURITY.md`](SECURITY.md).
-- **Issues & contributions:** bug reports and pull requests are welcome through GitHub Issues. Please never attach real project registers; reproduce the problem with synthetic data (see `tests/fixtures/make_synthetic_cde.py`) or use `--anonymize`. Run `python3 -m unittest discover -s tests` before opening a pull request.
+- **Issues & contributions:** bug reports and pull requests are welcome through GitHub Issues. Please never attach real project registers; reproduce the problem with synthetic data (see `tests/fixtures/make_synthetic_cde.py`) or use `--anonymize --anon-salt <secret>`. Run `python3 -m unittest discover -s tests` before opening a pull request.

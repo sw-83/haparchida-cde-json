@@ -131,7 +131,7 @@ def build_synthetic_corpus(base_dir: str | Path) -> dict[str, Path]:
 </Markup>""",
         )
 
-    # Fixture D1: Native buildingSMART openCDE Documents + BCF API JSON Snapshot (Primary Benchmark Target, QOC-2)
+    # Fixture D1: Native buildingSMART openCDE Documents + BCF API JSON Snapshot
     fix_opencde = root / "fixture_d_opencde_snapshot.json"
     opencde_payload = {
         "opencde_version": "1.0",
@@ -207,28 +207,31 @@ def build_synthetic_corpus(base_dir: str | Path) -> dict[str, Path]:
         )
         zf.writestr("Payload documents/PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf", permit_pdf_bytes)
 
-    # Fixture D3: Sibling haparchida-* Mock Workspace (tests QOC-4 cross-matching, metadata correction & mismatch flagging)
+    # Fixture D3: sibling haparchida-* workspace in the shapes the published converters really write
+    # (ifc-json 0.2.0 manifest, vectorpdf-json 0.1.0 record, pdf-markdown 0.9.0 catalog row, outlook-markdown 0.9.1 note)
     sibling_ws = root / "sibling_workspace"
     (sibling_ws / "vectorpdf").mkdir(parents=True, exist_ok=True)
     (sibling_ws / "ifc").mkdir(parents=True, exist_ok=True)
     (sibling_ws / "pdf_md").mkdir(parents=True, exist_ok=True)
     (sibling_ws / "outlook").mkdir(parents=True, exist_ok=True)
 
-    # VectorPDF output: intentional status mismatch (CDE=Published vs Plankopf=Vorabzug)
+    # VectorPDF output: intentional status mismatch (register C01 = Freigegeben/Published, title block = Vorabzug)
     (sibling_ws / "vectorpdf" / "PRJ01-ARC-B1-01-DR-A-0101_C01.json").write_text(
         json.dumps(
             {
                 "schema": "vectorpdf.drawing/1",
-                "logical_plan_id": "PRJ01-ARC-B1-01-DR-A-0101",
-                "source": {"filename": "PRJ01-ARC-B1-01-DR-A-0101_C01.pdf", "sha256": sha_arc_l1_c1},
-                "plankopf": {
-                    "fields": {
-                        "discipline": "Architecture",
-                        "level": "01.OG",
-                        "plan_type": "Grundriss",
-                        "status_suitability": "Vorabzug (WIP)",
+                "doc_id": sha_arc_l1_c1[:12],
+                "sha256": sha_arc_l1_c1,
+                "source_filename": "PRJ01-ARC-B1-01-DR-A-0101_C01.pdf",
+                "logical_plan_candidate": "PRJ01-ARC-B1-01-DR-A-0101",
+                "pages": [
+                    {
+                        "page_number": 1,
+                        "plankopf": {
+                            "fields": {"plan_id": "PRJ01-ARC-B1-01-DR-A-0101", "revision": "C01", "status": "Vorabzug"},
+                        },
                     }
-                },
+                ],
             },
             indent=2,
         ),
@@ -240,12 +243,10 @@ def build_synthetic_corpus(base_dir: str | Path) -> dict[str, Path]:
     (sibling_ws / "ifc" / "00_manifest.json").write_text(
         json.dumps(
             {
-                "converter": "haparchida-ifc-json",
-                "container_id": "PRJ01-STR-B1-XX-M3-S-0001",
-                "file_schema": "IFC4",
-                "discipline": "Structural",
-                "source": {"filename": "PRJ01-STR-B1-XX-M3-S-0001_C01.ifc", "sha256": sha_str_ifc},
-                "ifc_class_counts": {"IfcWall": 42, "IfcBeam": 18, "IfcSlab": 6},
+                "format": "haparchida-ifc-manifest",
+                "format_version": "0.2.0",
+                "source": {"filename": "PRJ01-STR-B1-XX-M3-S-0001_C01.ifc", "sha256": sha_str_ifc, "schema": "IFC4"},
+                "vocabulary": {"ifc_class_counts": {"IfcWall": 42, "IfcBeam": 18, "IfcSlab": 6}},
             },
             indent=2,
         ),
@@ -256,11 +257,13 @@ def build_synthetic_corpus(base_dir: str | Path) -> dict[str, Path]:
     (sibling_ws / "pdf_md" / "catalog.jsonl").write_text(
         json.dumps(
             {
-                "doc_id": "doc_bsk_01",
-                "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
-                "filename": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
+                "slug": "prj01-fir-b1-xx-rp-f-0001-c01",
+                "doc_id": sha_fir_permit[:12],
+                "title": "Brandschutzkonzept",
+                "source": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
                 "sha256": sha_fir_permit,
-                "document_type": "FireSafetyReport",
+                "note": "prj01-fir-b1-xx-rp-f-0001-c01/prj01-fir-b1-xx-rp-f-0001-c01.md",
+                "record": "prj01-fir-b1-xx-rp-f-0001-c01/prj01-fir-b1-xx-rp-f-0001-c01.json",
             }
         )
         + "\n",

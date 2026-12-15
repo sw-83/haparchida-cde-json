@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Declarative ISO 19650 / HOAI / DBL Delivery Controlling & Bottleneck KPIs (Klusmann et al., 2020; Akbas et al., 2025)."""
+"""Declarative ISO 19650 / HOAI / DBL Delivery Controlling & Bottleneck KPIs."""
 
 from __future__ import annotations
 
@@ -13,12 +13,48 @@ from typing import Any
 import yaml
 
 from cde_json.models import ContainerRecord, ProjectSpine
+from cde_json.reconcile import _is_rejection_outcome
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
-STATUS_RANK = {"Unknown": 0, "WIP": 1, "Shared": 2, "Published": 3, "Archived": 3}
+STATUS_RANK = {"Unknown": 0, "WIP": 1, "Shared": 2, "Published": 3, "Archived": -1}
+DEFAULT_PHASE_TEMPLATE = "iso19650_gates"
 
 
-def load_phase_template(template_ref: str = "hoai_lp1_lp9") -> dict[str, Any]:
+def list_builtin_phase_templates() -> list[str]:
+    """Return sorted IDs of all built-in phase-gate templates."""
+    if not TEMPLATES_DIR.is_dir():
+        return []
+    return sorted(p.stem for p in TEMPLATES_DIR.glob("*.yaml"))
+
+
+def _norm_phase(phase: str | None) -> str:
+    """Normalize European phase labels ('LPH 5'/'LP 5'/'LP5' -> 'LP5', 'RIBA Stage 4'/'Stage 4' -> 'STAGE 4', 'SIA 32'/'Phase 32' -> '32')."""
+    text = (phase or "").strip()
+    if not text:
+        return ""
+    compact = " ".join(text.upper().split())
+    if compact.startswith("LPH"):
+        rest = compact[3:].strip()
+        if rest:
+            return f"LP{rest}"
+    if compact.startswith("LP "):
+        rest = compact[3:].strip()
+        if rest:
+            return f"LP{rest}"
+    if compact.startswith("RIBA "):
+        compact = compact[5:].strip()
+    if compact.startswith("SIA "):
+        rest = compact[4:].strip()
+        if rest:
+            return rest
+    if compact.startswith("PHASE "):
+        rest = compact[6:].strip()
+        if rest:
+            return rest
+    return compact
+
+
+def load_phase_template(template_ref: str = DEFAULT_PHASE_TEMPLATE) -> dict[str, Any]:
     candidate = Path(template_ref)
     if candidate.is_file():
         return yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
@@ -53,11 +89,13 @@ def compute_kpis(spine: ProjectSpine) -> dict[str, Any]:
         }
     )
 
-    open_bcf_by_container: dict[str, int] = defaultdict(int)
+    # one BCF topic can arrive from several sources (BCF file, openCDE snapshot): count each topic GUID once
+    open_topics_by_container: dict[str, set[str]] = defaultdict(set)
     for bcf in spine.bcf_issues:
         if bcf.status.lower() not in ("closed", "resolved", "done"):
             for cid in bcf.linked_container_ids:
-                open_bcf_by_container[cid] += 1
+                open_topics_by_container[cid].add(bcf.topic_guid)
+    open_bcf_by_container = {cid: len(guids) for cid, guids in open_topics_by_container.items()}
 
     for c in spine.containers:
         disc = c.discipline or "UNASSIGNED"
@@ -74,8 +112,7 @@ def compute_kpis(spine: ProjectSpine) -> dict[str, Any]:
         row["open_bcf_count"] += open_bcf_by_container.get(c.container_id, 0)
 
         for r in c.revisions:
-            out_low = r.review_outcome.lower()
-            if "reject" in out_low or "abgelehnt" in out_low:
+            if _is_rejection_outcome(r.review_outcome):
                 row["rejection_count"] += 1
             t_up = _parse_iso(r.uploaded_at)
             t_done = _parse_iso(r.approved_at or r.reviewed_at)
@@ -105,13 +142,13 @@ def compute_kpis(spine: ProjectSpine) -> dict[str, Any]:
 
     total_c = len(spine.containers)
     pub_c = sum(1 for c in spine.containers if c.current_status == "Published")
-    open_bcf = sum(1 for b in spine.bcf_issues if b.status.lower() not in ("closed", "resolved", "done"))
+    open_bcf = len({b.topic_guid for b in spine.bcf_issues if b.status.lower() not in ("closed", "resolved", "done")})
     return {
         "total_containers": total_c,
         "total_revisions": sum(len(c.revisions) for c in spine.containers),
         "published_pct": round(100.0 * pub_c / max(1, total_c), 1),
         "open_bcf_issues": open_bcf,
-        "total_bcf_issues": len(spine.bcf_issues),
+        "total_bcf_issues": len({b.topic_guid for b in spine.bcf_issues}),
         "discrepancy_count": len(spine.discrepancies),
         "correction_count": sum(len(c.corrections) for c in spine.containers),
         "by_discipline": disc_rows,
@@ -119,18 +156,19 @@ def compute_kpis(spine: ProjectSpine) -> dict[str, Any]:
 
 
 def _container_rank_in_phase(c: ContainerRecord, phase: str) -> int | None:
-    """Return max ISO 19650 status rank achieved by container in `phase` (preserving historical phase gates)."""
+    """Return max active ISO 19650 status rank achieved by container in `phase` (preserving historical phase gates)."""
     if not phase:
         return STATUS_RANK.get(c.current_status, 0)
-    phase_revs = [r for r in c.revisions if r.phase == phase]
+    target = _norm_phase(phase)
+    phase_revs = [r for r in c.revisions if _norm_phase(r.phase) == target]
     if phase_revs:
         return max(STATUS_RANK.get(r.status, 0) for r in phase_revs)
-    if c.current_phase == phase:
+    if _norm_phase(c.current_phase) == target:
         return STATUS_RANK.get(c.current_status, 0)
     return None
 
 
-def evaluate_delivery_controlling(spine: ProjectSpine, template_ref: str = "hoai_lp1_lp9") -> dict[str, Any]:
+def evaluate_delivery_controlling(spine: ProjectSpine, template_ref: str = DEFAULT_PHASE_TEMPLATE) -> dict[str, Any]:
     """Evaluate containers against declarative ISO 19650 / HOAI / DBL phase-gate requirements."""
     tpl = load_phase_template(template_ref)
     gates_out: list[dict[str, Any]] = []
@@ -153,9 +191,11 @@ def evaluate_delivery_controlling(spine: ProjectSpine, template_ref: str = "hoai
                 if rank is not None
             ]
             ready_count = sum(1 for rnk in matching_ranks if rnk >= req_rank)
-            if ready_count > 0:
+            if matching_ranks and ready_count == len(matching_ranks):
                 state = "PASS"
                 passed_discs += 1
+            elif ready_count > 0:
+                state = "WARN_PARTIAL"
             elif matching_ranks:
                 state = "WARN_INCOMPLETE_STATUS"
             else:
@@ -191,7 +231,7 @@ def evaluate_delivery_controlling(spine: ProjectSpine, template_ref: str = "hoai
 def write_monitoring_reports(
     spine: ProjectSpine,
     out_dir: str | Path,
-    template_ref: str = "hoai_lp1_lp9",
+    template_ref: str = DEFAULT_PHASE_TEMPLATE,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Write monitoring/bottlenecks_and_kpis.csv and monitoring/delivery_controlling.md."""
     mon_dir = Path(out_dir) / "monitoring"

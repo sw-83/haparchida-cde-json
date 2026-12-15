@@ -4,8 +4,37 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 0.2.0 (2026-12-15)
+
+### Changes that can affect you
+- `--anonymize` now needs your own `--anon-salt`. Before, a built-in public salt was used, so pseudonyms could be tested against a list of names. Organization IDs are now salted too.
+- The default `--phase-template` is the neutral `iso19650_gates`; pass `hoai_lp1_lp9` for the old default.
+- Phase gates need complete delivery: `PASS`, or `WARN_PARTIAL` with a readiness ratio. Before, one container was enough. Archived containers no longer count as `Published`.
+- All inputs are checked before the first file is written; a wrong path (also for `--link-workspace`), project ID or plan gives one `error:` line and exit code 2.
+- IDs of status-change events now include their source. If you continue a `_history/` folder from 0.1.0, these events are added once more under the new IDs; start a new output folder to avoid this.
+
 ### Added
-- Zenodo DOI `10.5281/zenodo.24955181` (all versions) in `CITATION.cff` and as a badge in the README. Version 0.1.0 has the DOI `10.5281/zenodo.24955182`.
+- `<slug>.card.json` (`haparchida.card/1`) for `haparchida-aec-orchestrator`: containers, revisions and BCF issues with their evidence. The card format is defined by a pinned, byte-identical copy of the contract kit from `haparchida-aec-orchestrator`.
+- `--context <registry.json>`: reads the orchestrator's registry and adds `context_fills` and `cross_checks`; observed values are never changed.
+- `--midp <plan>`: checks the containers against an MIDP/TIDP delivery plan (YAML or CSV) and writes `monitoring/midp_5c_report.json` and `.md`.
+- `--generated-at` and `SOURCE_DATE_EPOCH` for repeatable output, and a `producer` record in the manifest and the project JSON.
+- Phase templates `riba_2020`, `sia_112`, `lm_vm_2023` and `eu_dbl_lifecycle`; seven role-code packs (`generic`, `uk_na_2018`, `de_din_spec_91391`, `at_oenorm_a6241`, `ch_sia_2051`, `fr_xp_p07_150`, `nl_ils`).
+- `docs/test-results.md` (a recorded run on the open Duplex Apartment and Schependomlaan data), `docs/standards-and-testing.md` (what is and is not tested) and `docs/reference.md`.
+
+### Changed
+- BCF issue records stay separate by source: when the same topic comes from two sources, each record is kept and names its source in the chunks, the graph (`SAME_TOPIC` edges) and the overview. KPIs count each topic once.
+- `--link-workspace` (experimental) reads the real output formats of the sibling converters. A title-block status is compared with the register revision the drawing belongs to, not with the latest one.
+- The schema `$id` points to the real file on GitHub.
+- The README has the same shape as in the other `haparchida-*` repositories.
+
+### Fixed
+- Status and revisions: `B1`–`B9` and `CR` are recognized; `C01` is no longer read as `Published`; folder names such as `A1_Building` are no longer read as a status; revisions sort naturally (`P02 < P10 < C01`); "Approved - no revision needed" is no longer a rejection; timestamps without a time zone are flagged.
+- BCF: affected elements come from the selected components (`<Selection>` in BCF 2.1 and 3.0, `Selected="true"` in BCF 2.0), not from the visibility exceptions; `DocumentReference` uses the referenced file name; a topic from several sources gives one event per change.
+- ICDD: payload hashes use the full path in the archive, link directions are kept, and a damaged `index.rdf` gives a warning instead of stopping the run.
+- Pseudonymization runs in two passes with word boundaries, so a short name no longer changes longer words.
+- Reconciliation: two container IDs with the same SHA-256 in one register stay two containers; the `SUPERSEDES` chain follows the order in which revisions first appear; `status_changed` events of two sources have different IDs.
+- E-mail notes: linked by subject when they have no attachment, names with brackets are kept whole, and `---` inside a front-matter value no longer ends the front matter.
+- cde-json's own `catalog.jsonl` is no longer read as pdf-markdown output, and large JSON files in the workspace are only read when they are in a known format.
 
 ## 0.1.0 (2026-12-07)
 

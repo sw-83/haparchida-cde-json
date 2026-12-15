@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Opt-in W3C JSON-LD exporter aligned with ISO 21597 ICDD & ICDDL (Höltgen et al., 2021; Hagedorn, 2023)."""
+"""Opt-in W3C JSON-LD exporter aligned with ISO 21597 ICDD & ICDDL."""
 
 from __future__ import annotations
 

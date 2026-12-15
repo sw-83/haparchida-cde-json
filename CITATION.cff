@@ -1,24 +1,21 @@
 cff-version: 1.2.0
 message: "If you use haparchida-cde-json in academic research or AEC data pipelines, please cite it using the metadata below."
-title: "haparchida-cde-json: Universal CDE Metadata-to-JSON Converter & Semantic Building Lifecycle Spine"
+title: "haparchida-cde-json: ISO 19650 CDE Metadata-to-JSON Converter & Spine"
 type: software
-version: "0.1.0"
-date-released: "2026-12-07"
+version: "0.2.0"
+date-released: "2026-12-15"
 license: "Apache-2.0"
 doi: "10.5281/zenodo.24955181"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24955181"
     description: "Concept DOI: all versions, resolves to the latest version."
-  - type: doi
-    value: "10.5281/zenodo.24955182"
-    description: "Versioned DOI for version 0.1.0."
 authors:
   - family-names: "Won"
     given-names: "Sunnam"
     orcid: "https://orcid.org/0009-0003-9021-196X"
     alias: "sw-83"
-abstract: "A local command-line converter that turns Common Data Environment (CDE) metadata into one AI-readable project JSON (cde.project/1): CSV, TSV, XLSX and JSON registers mapped by YAML vendor profiles (unmapped columns are kept), ISO 19650 folder trees, BCF-XML issue archives, ISO 21597 ICDD containers and buildingSMART openCDE snapshots. Statuses are normalized to ISO 19650 states while the original values and their sources are kept. It writes an append-only lifecycle ledger with a SQLite index and reconciles containers across CDE handovers by hash, container ID or a mapping file. It adds delivery controlling with phase-gate templates (HOAI LP 1-9, ISO 19650 gates, Digital Building Logbook handover), bottleneck KPIs, a stakeholder matrix, a plain-file graph, a Markdown overview, RAG chunks, an optional ICDD JSON-LD export, deterministic pseudonymization and an optional read-only MCP server. Cross-linking with other haparchida converters is experimental in this version."
+abstract: "A local command-line converter that turns Common Data Environment (CDE) metadata into one AI-readable project JSON (cde.project/1): CSV, TSV, XLSX and JSON registers mapped by YAML vendor profiles (unmapped columns are kept), ISO 19650 folder trees, BCF-XML issue archives, ISO 21597 ICDD containers and buildingSMART openCDE snapshots. Statuses are normalized to ISO 19650 states while the original values and their sources are kept. It writes an append-only lifecycle ledger with a SQLite index and reconciles containers across CDE handovers by hash, container ID or a mapping file. It adds delivery controlling with phase-gate templates (ISO 19650 gates by default; HOAI, RIBA, SIA, LM.VM and Digital Building Logbook presets), a check against an MIDP delivery plan, bottleneck KPIs, a stakeholder matrix, a plain-file graph, a Markdown overview, RAG chunks, an optional ICDD JSON-LD export, a haparchida.card/1 card for haparchida-aec-orchestrator, deterministic pseudonymization and an optional read-only MCP server. Cross-linking with other haparchida converters is experimental in this version."
 keywords:
   - "Common Data Environment"
   - "CDE"
@@ -31,3 +28,16 @@ keywords:
   - "Linked Building Data"
   - "JSON"
 repository-code: "https://github.com/sw-83/haparchida-cde-json"
+references:
+  - type: software
+    title: "PyYAML"
+    authors:
+      - name: "PyYAML contributors"
+    url: "https://github.com/yaml/pyyaml"
+    license: "MIT"
+  - type: software
+    title: "Model Context Protocol Python SDK"
+    authors:
+      - name: "Model Context Protocol contributors"
+    url: "https://github.com/modelcontextprotocol/python-sdk"
+    license: "MIT"

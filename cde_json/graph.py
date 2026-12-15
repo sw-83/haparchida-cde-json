@@ -11,6 +11,11 @@ from typing import Any
 from cde_json.models import ProjectSpine
 
 
+def bcf_record_id(cde_source_id: str, topic_guid: str) -> str:
+    """Graph node id of one BCF issue record: `<cde_source_id>:<topic_guid>`."""
+    return f"{cde_source_id or 'unknown_source'}:{topic_guid}"
+
+
 def write_library_graph(spine: ProjectSpine, out_dir: str | Path) -> dict[str, Any]:
     """Emit _library/catalog.jsonl, _library/nodes.csv, and _library/edges.csv."""
     lib_dir = Path(out_dir) / "_library"
@@ -84,10 +89,32 @@ def write_library_graph(spine: ProjectSpine, out_dir: str | Path) -> dict[str, A
             )
         )
 
+    # One node per issue record (`<cde_source_id>:<topic_guid>`), so it stays clear which source reported
+    # what. Records of the same BCF topic are joined by SAME_TOPIC edges; they are not merged.
+    records_by_topic: dict[str, list[str]] = {}
     for issue in spine.bcf_issues:
-        add_node(issue.topic_guid, "BcfIssue", issue.title, f"{issue.status}|{issue.priority}")
+        rec_id = bcf_record_id(issue.cde_source_id, issue.topic_guid)
+        add_node(rec_id, "BcfIssue", issue.title,
+                 f"{issue.status}|{issue.priority}|source={issue.cde_source_id}|topic={issue.topic_guid}")
+        if issue.cde_source_id:
+            add_edge(rec_id, issue.cde_source_id, "REPORTED_IN", issue.source_adapter, "BCF issue record source")
+        for cid in issue.linked_container_ids:
+            add_edge(rec_id, cid, "TRACKS_ISSUE", issue.cde_source_id, "BCF document reference")
+        for ifc_guid in issue.affected_ifc_guids:
+            add_node(ifc_guid, "IfcElement", ifc_guid)
+            add_edge(rec_id, ifc_guid, "AFFECTS_IFC_ELEMENT", issue.cde_source_id, "BCF viewpoint component selection")
+        records_by_topic.setdefault(issue.topic_guid, [])
+        if rec_id not in records_by_topic[issue.topic_guid]:
+            records_by_topic[issue.topic_guid].append(rec_id)
+    for topic, rec_ids in sorted(records_by_topic.items()):
+        ordered = sorted(rec_ids)
+        for i, a in enumerate(ordered):
+            for b in ordered[i + 1:]:
+                add_edge(a, b, "SAME_TOPIC", "bcf_topic_guid", f"Same BCF topic {topic}, reported by two sources")
 
     for link in spine.semantic_links:
+        if link.source_type == "BcfIssue":
+            continue  # written above, per issue record
         add_node(link.source_id, link.source_type, link.source_id)
         add_node(link.target_id, link.target_type, link.target_id)
         add_edge(link.source_id, link.target_id, link.relation, link.provenance, link.reason)

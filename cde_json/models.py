@@ -4,9 +4,27 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import re
 from typing import Any
 
 ISO19650_STATES = ("WIP", "Shared", "Published", "Archived", "Unknown")
+
+_SLUG_UNSAFE = re.compile(r"[^\w.-]")
+_SLUG_DOTS = re.compile(r"\.{2,}")
+
+
+def safe_slug(project_id: str) -> str:
+    """File-name slug for a project ID: letters, digits, `_`, `-`, `.` only.
+
+    Path separators and other characters become `_`, runs of dots collapse to one,
+    and leading/trailing dots are stripped, so the slug can never leave `--out`.
+    Raises ValueError when nothing usable is left (e.g. `..`).
+    """
+    slug = _SLUG_UNSAFE.sub("_", str(project_id or "").strip().lower().replace(" ", "_"))
+    slug = _SLUG_DOTS.sub(".", slug).strip(".")
+    if not slug or not slug.strip("_-"):
+        raise ValueError(f"--project-id {project_id!r} gives no usable file name; use letters, digits, '-', '_' or '.'")
+    return slug
 
 
 @dataclass
@@ -176,7 +194,7 @@ class ContainerRecord:
 
 @dataclass
 class BcfIssueRecord:
-    """Normalized BCF issue record (Kandler et al., 2025; Oraskari et al., 2022)."""
+    """Normalized BCF issue record."""
 
     topic_guid: str
     title: str

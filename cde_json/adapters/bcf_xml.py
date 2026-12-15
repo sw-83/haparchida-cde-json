@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""BCF-XML (2.1 & 3.0) parser for .bcf / .bcfzip archives (Kandler et al., 2025; Oraskari et al., 2022)."""
+"""BCF-XML (2.0, 2.1 & 3.0) parser for .bcf / .bcfzip archives."""
 
 from __future__ import annotations
 
@@ -50,11 +50,34 @@ def ingest_bcf_xml(
                 warnings.append(f"{source_id}:{vp_name}:xml_parse_error:{exc}")
                 continue
             guids = topic_ifc_guids.setdefault(topic_dir, set())
+            selected: set[str] = set()
+            colored: set[str] = set()
             for elem in root.iter():
-                if _local(elem.tag) == "Component":
-                    guid = elem.attrib.get("IfcGuid", "").strip()
-                    if guid:
-                        guids.add(guid)
+                tag = _local(elem.tag)
+                if tag == "Selection":
+                    for ch in elem.iter():
+                        if _local(ch.tag) == "Component":
+                            guid = ch.attrib.get("IfcGuid", "").strip()
+                            if guid:
+                                selected.add(guid)
+                elif tag == "Coloring":
+                    for ch in elem.iter():
+                        if _local(ch.tag) == "Component":
+                            guid = ch.attrib.get("IfcGuid", "").strip()
+                            if guid:
+                                colored.add(guid)
+                elif tag == "Components":
+                    # BCF 2.0 has no <Selection>: the components sit directly here, with Selected and Color attributes.
+                    for ch in elem:
+                        guid = ch.attrib.get("IfcGuid", "").strip()
+                        if _local(ch.tag) != "Component" or not guid:
+                            continue
+                        if ch.attrib.get("Selected", "").strip().lower() in ("true", "1"):
+                            selected.add(guid)
+                        elif ch.attrib.get("Color", "").strip():
+                            colored.add(guid)
+            # Only use Selection (or Coloring if no Selection) — never Visibility/Exceptions (hidden context elements).
+            guids.update(selected or colored)
 
         for mk_name in markup_files:
             topic_dir = mk_name.split("/")[0] if "/" in mk_name else ""
@@ -97,7 +120,10 @@ def ingest_bcf_xml(
                         if doc_ref:
                             linked_containers.append(doc_ref)
                 elif lname == "DocumentReference":
-                    doc_ref = ch.attrib.get("Guid", "").strip() or _child_text(ch, "ReferencedDocument") or _child_text(ch, "Description")
+                    # BCF 2.1: the Guid attribute names the reference itself, not the document, so the referenced
+                    # file comes first (its base name is resolved to a container in reconcile_revisions)
+                    referenced = _child_text(ch, "ReferencedDocument").replace("\\", "/").rsplit("/", 1)[-1]
+                    doc_ref = referenced or _child_text(ch, "Description") or ch.attrib.get("Guid", "").strip()
                     if doc_ref:
                         linked_containers.append(doc_ref)
 

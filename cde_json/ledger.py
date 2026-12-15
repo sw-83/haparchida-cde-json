@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 from typing import Any
 
-from cde_json.models import LifecycleEvent, ProjectSpine
+from cde_json.models import ProjectSpine
 
 
 def write_history_ledger(spine: ProjectSpine, history_dir: str | Path) -> dict[str, Any]:

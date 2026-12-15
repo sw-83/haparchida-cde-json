@@ -1,0 +1,29 @@
+template_id: eu_dbl_lifecycle
+framework: ISO_19650+EU_DBL
+description: Country-neutral EU Digital Building Permit (DBP), Construction, Digital Building Logbook (DBL), and Decommissioning lifecycle gates.
+gates:
+  - gate_id: EU_DBP_PERMIT
+    phase: Permit
+    label: "Digital Building Permit (DBP) Submission Package"
+    required_status: Published
+    required_disciplines: ["ARC", "STR", "FIR"]
+  - gate_id: EU_CONSTRUCTION_RELEASE
+    phase: Construction
+    label: "Authorized Construction Information Package"
+    required_status: Published
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: EU_DBL_HANDOVER
+    phase: Handover
+    label: "As-Built BIM, Material Passport & DBL Handover"
+    required_status: Published
+    required_disciplines: ["ARC", "STR", "MEP", "FM"]
+  - gate_id: EU_OPERATION_AIM
+    phase: Operation
+    label: "Operational Asset Information Model (AIM / Logbook)"
+    required_status: Published
+    required_disciplines: ["ARC", "FM"]
+  - gate_id: EU_DECOMMISSIONING_DPP
+    phase: Decommissioning
+    label: "Circularity & Decommissioning Material Inventory"
+    required_status: Published
+    required_disciplines: ["ARC", "STR"]

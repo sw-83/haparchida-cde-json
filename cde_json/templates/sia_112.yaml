@@ -1,0 +1,29 @@
+template_id: sia_112
+framework: ISO_19650+SIA_112
+description: Swiss SIA 112 (Phases 31-53) delivery gates aligned with SN EN ISO 19650 / SIA 2051.
+gates:
+  - gate_id: SIA_31_VORPROJEKT
+    phase: "31"
+    label: "SIA 31 — Vorprojekt (Preliminary Design)"
+    required_status: Shared
+    required_disciplines: ["ARC", "STR"]
+  - gate_id: SIA_32_BAUPROJEKT
+    phase: "32"
+    label: "SIA 32 — Bauprojekt (Building Design)"
+    required_status: Shared
+    required_disciplines: ["ARC", "STR", "MEP", "FIR"]
+  - gate_id: SIA_33_BEWILLIGUNG
+    phase: "33"
+    label: "SIA 33 — Bewilligungsverfahren (Permit Submission)"
+    required_status: Published
+    required_disciplines: ["ARC", "FIR"]
+  - gate_id: SIA_51_AUSFUEHRUNG
+    phase: "51"
+    label: "SIA 51 — Ausführungsprojekt (Execution Design)"
+    required_status: Published
+    required_disciplines: ["ARC", "STR", "MEP"]
+  - gate_id: SIA_53_ABSCHLUSS
+    phase: "53"
+    label: "SIA 53 — Inbetriebnahme & Abschluss (Handover / AIM)"
+    required_status: Published
+    required_disciplines: ["ARC", "MEP", "FM"]

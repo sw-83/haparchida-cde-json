@@ -1,0 +1,2029 @@
+{
+  "card_id": "card_9ee85a2972f7196d",
+  "context": null,
+  "outputs": [
+    {
+      "path": "00_project_manifest.json",
+      "role": "manifest",
+      "schema": "cde.manifest/1"
+    },
+    {
+      "path": "prj01.cde.json",
+      "role": "native",
+      "schema": "cde.project/1"
+    }
+  ],
+  "producer": {
+    "generated_at": "2026-12-06T12:00:00Z",
+    "schema": "cde.project/1",
+    "tool": "haparchida-cde-json",
+    "version": "0.2.0"
+  },
+  "relations": [
+    {
+      "from": "issue:11111111-1111-1111-1111-111111111111",
+      "rel": "affects",
+      "to": "container:PRJ01-MEP-B1-01-DR-M-0201"
+    },
+    {
+      "from": "issue:22222222-2222-2222-2222-222222222222",
+      "rel": "affects",
+      "to": "container:PRJ01-ARC-B1-01-DR-A-0101"
+    },
+    {
+      "from": "issue:33333333-3333-3333-3333-333333333333",
+      "rel": "affects",
+      "to": "container:PRJ01-ARC-B1-XX-M3-A-0001"
+    },
+    {
+      "from": "revision:PRJ01-ARC-B1-01-DR-A-0101/C01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-ARC-B1-01-DR-A-0101"
+    },
+    {
+      "from": "revision:PRJ01-ARC-B1-01-DR-A-0101/P01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-ARC-B1-01-DR-A-0101"
+    },
+    {
+      "from": "revision:PRJ01-ARC-B1-01-DR-A-0101/P02",
+      "rel": "revision_of",
+      "to": "container:PRJ01-ARC-B1-01-DR-A-0101"
+    },
+    {
+      "from": "revision:PRJ01-ARC-B1-02-DR-A-0102/C01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-ARC-B1-02-DR-A-0102"
+    },
+    {
+      "from": "revision:PRJ01-ARC-B1-XX-M3-A-0001/C01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-ARC-B1-XX-M3-A-0001"
+    },
+    {
+      "from": "revision:PRJ01-FIR-B1-XX-RP-F-0001/C01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-FIR-B1-XX-RP-F-0001"
+    },
+    {
+      "from": "revision:PRJ01-MEP-B1-01-DR-M-0201/P01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-MEP-B1-01-DR-M-0201"
+    },
+    {
+      "from": "revision:PRJ01-STR-B1-XX-M3-S-0001/C01",
+      "rel": "revision_of",
+      "to": "container:PRJ01-STR-B1-XX-M3-S-0001"
+    }
+  ],
+  "schema": "haparchida.card/1",
+  "source": {
+    "doc_id": "8a07eae93999",
+    "filename": "prj01.cde.json",
+    "inputs": [
+      {
+        "filename": "fixture_c_issues.bcfzip",
+        "role": "bcf",
+        "sha256": "09f5b2fd352e6121555932d4c19f357a636940da0cabdfef6fc468a7a3ed6784"
+      },
+      {
+        "filename": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+        "role": "folder_item",
+        "sha256": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e"
+      },
+      {
+        "filename": "fixture_d_permit_package.icdd",
+        "role": "icdd",
+        "sha256": "98f3c11ab8fa901ebc01413e986b7631c515d6646f188ad842e18005e7c28364"
+      },
+      {
+        "filename": "fixture_d_opencde_snapshot.json",
+        "role": "opencde",
+        "sha256": "0db8809ca0c5fe9e3bd54bd0e474e18598e278bee487eccb71b5c909347e356b"
+      },
+      {
+        "filename": "fixture_a_thinkproject_de.csv",
+        "profile": "thinkproject_de",
+        "role": "register",
+        "sha256": "901aa682cfe785fefa893070f643c742e36dba4bcd053fb23350c33b327f4634"
+      },
+      {
+        "filename": "fixture_b_dalux_site.xlsx",
+        "profile": "dalux_en",
+        "role": "register",
+        "sha256": "91e57082f8152f31cb5cdbc83f1b4f9ec96eb4053d9e3bff2130d170dd77d980"
+      }
+    ],
+    "kind": "bundle",
+    "media_type": "application/json",
+    "sha256": "8a07eae93999113d0111d54382a534140faee44e95749dc9e2689afd2dc42f0c",
+    "size_bytes": 53804
+  },
+  "subjects": [
+    {
+      "claims": [
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "container_id",
+          "method": "cde:containers.container_id",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "PRJ01-ARC-B1-01-DR-A-0101"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/discipline",
+          "key": "discipline",
+          "method": "cde:containers.discipline",
+          "origin": "observed",
+          "raw": "ARC",
+          "value": "architecture"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/document_type",
+          "key": "document_type",
+          "method": "cde:containers.document_type",
+          "origin": "observed",
+          "raw": "Grundriss",
+          "value": "drawing"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.conformance",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "7_field"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.level",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.number",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "0101"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.originator",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "ARC"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.project",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "PRJ01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.role",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "A"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "DR"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/container_id",
+          "key": "iso19650.volume",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101",
+          "value": "B1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/current_phase",
+          "key": "phase",
+          "method": "cde:containers.current_phase",
+          "origin": "observed",
+          "raw": "LP6",
+          "value": "LP6"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/current_revision",
+          "key": "revision",
+          "method": "cde:containers.current_revision",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/current_status",
+          "key": "status",
+          "method": "cde:containers.current_status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/current_suitability",
+          "key": "suitability",
+          "method": "cde:containers.current_suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/title",
+          "key": "title",
+          "method": "cde:containers.title",
+          "origin": "observed",
+          "raw": "Grundriss 1. OG",
+          "value": "Grundriss 1. OG"
+        }
+      ],
+      "ref": "container:PRJ01-ARC-B1-01-DR-A-0101",
+      "type": "container"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "container_id",
+          "method": "cde:containers.container_id",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "PRJ01-ARC-B1-02-DR-A-0102"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/discipline",
+          "key": "discipline",
+          "method": "cde:containers.discipline",
+          "origin": "observed",
+          "raw": "ARC",
+          "value": "architecture"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/1/container_id",
+          "key": "document_type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "DR",
+          "value": "drawing"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.conformance",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "7_field"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.level",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "02"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.number",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "0102"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.originator",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "ARC"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.project",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "PRJ01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.role",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "A"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "DR"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/container_id",
+          "key": "iso19650.volume",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102",
+          "value": "B1"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/1/level",
+          "key": "level_code",
+          "method": "cde:containers.level",
+          "origin": "derived",
+          "raw": "02",
+          "value": "02"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/current_revision",
+          "key": "revision",
+          "method": "cde:containers.current_revision",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/current_status",
+          "key": "status",
+          "method": "cde:containers.current_status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/title",
+          "key": "title",
+          "method": "cde:containers.title",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+          "value": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf"
+        }
+      ],
+      "ref": "container:PRJ01-ARC-B1-02-DR-A-0102",
+      "type": "container"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "container_id",
+          "method": "cde:containers.container_id",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "PRJ01-ARC-B1-XX-M3-A-0001"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/discipline",
+          "key": "discipline",
+          "method": "cde:containers.discipline",
+          "origin": "observed",
+          "raw": "ARC",
+          "value": "architecture"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/document_type",
+          "key": "document_type",
+          "method": "cde:containers.document_type",
+          "origin": "observed",
+          "raw": "BIM_IFC",
+          "value": "model"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.conformance",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "7_field"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.level",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "XX"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.number",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "0001"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.originator",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "ARC"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.project",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "PRJ01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.role",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "A"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "M3"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/container_id",
+          "key": "iso19650.volume",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001",
+          "value": "B1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/current_phase",
+          "key": "phase",
+          "method": "cde:containers.current_phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/current_revision",
+          "key": "revision",
+          "method": "cde:containers.current_revision",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/current_status",
+          "key": "status",
+          "method": "cde:containers.current_status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/current_suitability",
+          "key": "suitability",
+          "method": "cde:containers.current_suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/title",
+          "key": "title",
+          "method": "cde:containers.title",
+          "origin": "observed",
+          "raw": "Architectural BIM Model",
+          "value": "Architectural BIM Model"
+        }
+      ],
+      "ref": "container:PRJ01-ARC-B1-XX-M3-A-0001",
+      "type": "container"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "container_id",
+          "method": "cde:containers.container_id",
+          "origin": "observed",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "PRJ01-FIR-B1-XX-RP-F-0001"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/discipline",
+          "key": "discipline",
+          "method": "cde:containers.discipline",
+          "origin": "observed",
+          "raw": "FIR",
+          "value": "fire_safety"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/document_type",
+          "key": "document_type",
+          "method": "cde:containers.document_type",
+          "origin": "observed",
+          "raw": "Gutachten",
+          "value": "report"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.conformance",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "7_field"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.level",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "XX"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.number",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "0001"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.originator",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "FIR"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.project",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "PRJ01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.role",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "F"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "RP"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/container_id",
+          "key": "iso19650.volume",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "value": "B1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/current_phase",
+          "key": "phase",
+          "method": "cde:containers.current_phase",
+          "origin": "observed",
+          "raw": "LP4",
+          "value": "LP4"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/current_revision",
+          "key": "revision",
+          "method": "cde:containers.current_revision",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/current_status",
+          "key": "status",
+          "method": "cde:containers.current_status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/current_suitability",
+          "key": "suitability",
+          "method": "cde:containers.current_suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/title",
+          "key": "title",
+          "method": "cde:containers.title",
+          "origin": "observed",
+          "raw": "Fire Safety Concept Permit",
+          "value": "Fire Safety Concept Permit"
+        }
+      ],
+      "ref": "container:PRJ01-FIR-B1-XX-RP-F-0001",
+      "type": "container"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "container_id",
+          "method": "cde:containers.container_id",
+          "origin": "observed",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "PRJ01-MEP-B1-01-DR-M-0201"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/discipline",
+          "key": "discipline",
+          "method": "cde:containers.discipline",
+          "origin": "observed",
+          "raw": "MEP",
+          "value": "mep"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/document_type",
+          "key": "document_type",
+          "method": "cde:containers.document_type",
+          "origin": "observed",
+          "raw": "Grundriss",
+          "value": "drawing"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.conformance",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "7_field"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.level",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.number",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "0201"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.originator",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "MEP"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.project",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "PRJ01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.role",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "M"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "DR"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/container_id",
+          "key": "iso19650.volume",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201",
+          "value": "B1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/current_phase",
+          "key": "phase",
+          "method": "cde:containers.current_phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/current_revision",
+          "key": "revision",
+          "method": "cde:containers.current_revision",
+          "origin": "observed",
+          "raw": "P01",
+          "value": "P01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/current_status",
+          "key": "status",
+          "method": "cde:containers.current_status",
+          "origin": "observed",
+          "raw": "Shared",
+          "value": "shared"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/current_suitability",
+          "key": "suitability",
+          "method": "cde:containers.current_suitability",
+          "origin": "observed",
+          "raw": "S3",
+          "value": "S3"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/title",
+          "key": "title",
+          "method": "cde:containers.title",
+          "origin": "observed",
+          "raw": "Lüftung 1. OG",
+          "value": "Lüftung 1. OG"
+        }
+      ],
+      "ref": "container:PRJ01-MEP-B1-01-DR-M-0201",
+      "type": "container"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "container_id",
+          "method": "cde:containers.container_id",
+          "origin": "observed",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "PRJ01-STR-B1-XX-M3-S-0001"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/discipline",
+          "key": "discipline",
+          "method": "cde:containers.discipline",
+          "origin": "observed",
+          "raw": "STR",
+          "value": "structural"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/document_type",
+          "key": "document_type",
+          "method": "cde:containers.document_type",
+          "origin": "observed",
+          "raw": "BIM_IFC",
+          "value": "model"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.conformance",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "7_field"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.level",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "XX"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.number",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "0001"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.originator",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "STR"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.project",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "PRJ01"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.role",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "S"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.type",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "M3"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/container_id",
+          "key": "iso19650.volume",
+          "method": "cde:containers.container_id",
+          "origin": "derived",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001",
+          "value": "B1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/current_phase",
+          "key": "phase",
+          "method": "cde:containers.current_phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/current_revision",
+          "key": "revision",
+          "method": "cde:containers.current_revision",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/current_status",
+          "key": "status",
+          "method": "cde:containers.current_status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/current_suitability",
+          "key": "suitability",
+          "method": "cde:containers.current_suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/title",
+          "key": "title",
+          "method": "cde:containers.title",
+          "origin": "observed",
+          "raw": "Structural BIM Model",
+          "value": "Structural BIM Model"
+        }
+      ],
+      "ref": "container:PRJ01-STR-B1-XX-M3-S-0001",
+      "type": "container"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "medium",
+          "evidence": "native:/bcf_issues/1/assigned_to",
+          "key": "issue.assigned_role",
+          "method": "cde:bcf.assigned_role",
+          "origin": "derived",
+          "raw": "assigned",
+          "value": "task_team"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/bcf_issues/1/topic_guid",
+          "key": "issue.guid",
+          "method": "cde:bcf.topic_guid",
+          "origin": "observed",
+          "raw": "11111111-1111-1111-1111-111111111111",
+          "value": "11111111-1111-1111-1111-111111111111"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/bcf_issues/1/priority",
+          "key": "issue.priority",
+          "method": "cde:bcf.priority",
+          "origin": "observed",
+          "raw": "High",
+          "value": "High"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/bcf_issues/1/status",
+          "key": "issue.status",
+          "method": "cde:bcf.status",
+          "origin": "observed",
+          "raw": "Open",
+          "value": "Open"
+        }
+      ],
+      "ref": "issue:11111111-1111-1111-1111-111111111111",
+      "type": "issue"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "medium",
+          "evidence": "native:/bcf_issues/2/assigned_to",
+          "key": "issue.assigned_role",
+          "method": "cde:bcf.assigned_role",
+          "origin": "derived",
+          "raw": "assigned",
+          "value": "task_team"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/bcf_issues/2/topic_guid",
+          "key": "issue.guid",
+          "method": "cde:bcf.topic_guid",
+          "origin": "observed",
+          "raw": "22222222-2222-2222-2222-222222222222",
+          "value": "22222222-2222-2222-2222-222222222222"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/bcf_issues/2/priority",
+          "key": "issue.priority",
+          "method": "cde:bcf.priority",
+          "origin": "observed",
+          "raw": "Normal",
+          "value": "Normal"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/bcf_issues/2/status",
+          "key": "issue.status",
+          "method": "cde:bcf.status",
+          "origin": "observed",
+          "raw": "Closed",
+          "value": "Closed"
+        }
+      ],
+      "ref": "issue:22222222-2222-2222-2222-222222222222",
+      "type": "issue"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "medium",
+          "evidence": "native:/bcf_issues/0/assigned_to",
+          "key": "issue.assigned_role",
+          "method": "cde:bcf.assigned_role",
+          "origin": "derived",
+          "raw": "assigned",
+          "value": "task_team"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/bcf_issues/0/topic_guid",
+          "key": "issue.guid",
+          "method": "cde:bcf.topic_guid",
+          "origin": "observed",
+          "raw": "33333333-3333-3333-3333-333333333333",
+          "value": "33333333-3333-3333-3333-333333333333"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/bcf_issues/0/priority",
+          "key": "issue.priority",
+          "method": "cde:bcf.priority",
+          "origin": "observed",
+          "raw": "Medium",
+          "value": "Medium"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/bcf_issues/0/status",
+          "key": "issue.status",
+          "method": "cde:bcf.status",
+          "origin": "observed",
+          "raw": "Open",
+          "value": "Open"
+        }
+      ],
+      "ref": "issue:33333333-3333-3333-3333-333333333333",
+      "type": "issue"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/approved_at",
+          "key": "approved_at",
+          "method": "cde:revisions.approved_at",
+          "origin": "observed",
+          "raw": "2026-04-23T00:00:00Z",
+          "value": "2026-04-23T00:00:00Z"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/approved_at",
+          "key": "approved_at",
+          "method": "cde:revisions.approved_at",
+          "origin": "observed",
+          "raw": "2026-05-03T12:00:00Z",
+          "value": "2026-05-03T12:00:00Z"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101_C01.pdf",
+          "value": "PRJ01-ARC-B1-01-DR-A-0101_C01.pdf"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "SITE-ARC-0101_C01.pdf",
+          "value": "SITE-ARC-0101_C01.pdf"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/revisions/2/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+          "value": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/revisions/3/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481",
+          "value": "5e35fcc4647d1c8ac4c8194d91a570d266b95edd848ad05b4a2cd09cbc5d2481"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP6",
+          "value": "LP6"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/2/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "appointing_party",
+          "value": "appointing_party"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/3/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "appointing_party",
+          "value": "appointing_party"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "ARC",
+          "value": "ARC"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "ARC",
+          "value": "ARC"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/2/review_outcome",
+          "key": "review_outcome",
+          "method": "cde:revisions.review_outcome",
+          "origin": "observed",
+          "raw": "Approved",
+          "value": "Approved"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Freigegeben",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Published files",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/2/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-04-20T00:00:00Z",
+          "value": "2026-04-20T00:00:00Z"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/3/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-05-02T10:00:00Z",
+          "value": "2026-05-02T10:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-ARC-B1-01-DR-A-0101/C01",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101_P01.pdf",
+          "value": "PRJ01-ARC-B1-01-DR-A-0101_P01.pdf"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/revisions/0/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "5f03b6f92d9eabc9d3c32ab5317b5c64ac0a21f6bc20b60a0b7b8ccd35f2f112",
+          "value": "5f03b6f92d9eabc9d3c32ab5317b5c64ac0a21f6bc20b60a0b7b8ccd35f2f112"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/0/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "task_team",
+          "value": "task_team"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "ARC",
+          "value": "ARC"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/0/review_outcome",
+          "key": "review_outcome",
+          "method": "cde:revisions.review_outcome",
+          "origin": "observed",
+          "raw": "Draft",
+          "value": "Draft"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "P01",
+          "value": "P01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Vorabzug",
+          "value": "wip"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "S0",
+          "value": "S0"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/0/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-04-05T00:00:00Z",
+          "value": "2026-04-05T00:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-ARC-B1-01-DR-A-0101/P01",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-01-DR-A-0101_P02.pdf",
+          "value": "PRJ01-ARC-B1-01-DR-A-0101_P02.pdf"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/0/revisions/1/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "433856224397a368c31df7c65c73aa8b4e4cf58838ed37baa29cfc9f0d769f4e",
+          "value": "433856224397a368c31df7c65c73aa8b4e4cf58838ed37baa29cfc9f0d769f4e"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/1/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "task_team",
+          "value": "task_team"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "ARC",
+          "value": "ARC"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/0/revisions/1/review_outcome",
+          "key": "review_outcome",
+          "method": "cde:revisions.review_outcome",
+          "origin": "observed",
+          "raw": "Rejected",
+          "value": "Rejected"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "P02",
+          "value": "P02"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Zur Prüfung",
+          "value": "shared"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "S3",
+          "value": "S3"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/0/revisions/1/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-04-12T00:00:00Z",
+          "value": "2026-04-12T00:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-ARC-B1-01-DR-A-0101/P02",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/revisions/0/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
+          "value": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/1/revisions/0/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e",
+          "value": "f607315ec03bec6f36b753ddc9c946e63faa913883c018157bce2b0e0e86ab9e"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/revisions/0/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "ARC",
+          "value": "ARC"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/revisions/0/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/revisions/0/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "03_Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/1/revisions/0/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-12-06T12:00:00Z",
+          "value": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-ARC-B1-02-DR-A-0102/C01",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/approved_at",
+          "key": "approved_at",
+          "method": "cde:revisions.approved_at",
+          "origin": "observed",
+          "raw": "2026-04-21T15:00:00Z",
+          "value": "2026-04-21T15:00:00Z"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-ARC-B1-XX-M3-A-0001_C01.ifc",
+          "value": "PRJ01-ARC-B1-XX-M3-A-0001_C01.ifc"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/2/revisions/0/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "2ea41ecee4b23b6ba4e974f14ca37886e66a1f16955de376756e6764fc438997",
+          "value": "2ea41ecee4b23b6ba4e974f14ca37886e66a1f16955de376756e6764fc438997"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/2/revisions/0/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "appointing_party",
+          "value": "appointing_party"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "ARC",
+          "value": "ARC"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/2/revisions/0/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-04-19T09:00:00Z",
+          "value": "2026-04-19T09:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-ARC-B1-XX-M3-A-0001/C01",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/approved_at",
+          "key": "approved_at",
+          "method": "cde:revisions.approved_at",
+          "origin": "observed",
+          "raw": "2026-03-05T00:00:00Z",
+          "value": "2026-03-05T00:00:00Z"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/0/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
+          "value": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
+          "value": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/revisions/0/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+          "value": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/3/revisions/1/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+          "value": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP4",
+          "value": "LP4"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/3/revisions/1/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "appointing_party",
+          "value": "appointing_party"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/0/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "FIR",
+          "value": "FIR"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "FIR",
+          "value": "FIR"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/3/revisions/1/review_outcome",
+          "key": "review_outcome",
+          "method": "cde:revisions.review_outcome",
+          "origin": "observed",
+          "raw": "Approved",
+          "value": "Approved"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/0/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/0/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Published",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Freigegeben",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/3/revisions/1/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-03-01T00:00:00Z",
+          "value": "2026-03-01T00:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-FIR-B1-XX-RP-F-0001/C01",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-MEP-B1-01-DR-M-0201_P01.pdf",
+          "value": "PRJ01-MEP-B1-01-DR-M-0201_P01.pdf"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/4/revisions/0/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "2f35c6d84c7add02c8ff7d92032661b1a859df434e38e4fbd4b9a64fe0a80e05",
+          "value": "2f35c6d84c7add02c8ff7d92032661b1a859df434e38e4fbd4b9a64fe0a80e05"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/4/revisions/0/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "task_team",
+          "value": "task_team"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "MEP",
+          "value": "MEP"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/4/revisions/0/review_outcome",
+          "key": "review_outcome",
+          "method": "cde:revisions.review_outcome",
+          "origin": "observed",
+          "raw": "Rejected",
+          "value": "Rejected"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "P01",
+          "value": "P01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Zur Prüfung",
+          "value": "shared"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "S3",
+          "value": "S3"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/4/revisions/0/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-04-14T00:00:00Z",
+          "value": "2026-04-14T00:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-MEP-B1-01-DR-M-0201/P01",
+      "type": "revision"
+    },
+    {
+      "claims": [
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/approved_at",
+          "key": "approved_at",
+          "method": "cde:revisions.approved_at",
+          "origin": "observed",
+          "raw": "2026-04-21T16:00:00Z",
+          "value": "2026-04-21T16:00:00Z"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/filename",
+          "key": "artifact.filename",
+          "method": "cde:revisions.filename",
+          "origin": "observed",
+          "raw": "PRJ01-STR-B1-XX-M3-S-0001_C01.ifc",
+          "value": "PRJ01-STR-B1-XX-M3-S-0001_C01.ifc"
+        },
+        {
+          "confidence": "exact",
+          "evidence": "native:/containers/5/revisions/0/sha256",
+          "key": "artifact.sha256",
+          "method": "cde:revisions.sha256",
+          "origin": "observed",
+          "raw": "1eddf092705e90cbc7e97a9594910f0ebd6301d356fde629b8d9026a9aae6ee1",
+          "value": "1eddf092705e90cbc7e97a9594910f0ebd6301d356fde629b8d9026a9aae6ee1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/phase",
+          "key": "phase",
+          "method": "cde:revisions.phase",
+          "origin": "observed",
+          "raw": "LP5",
+          "value": "LP5"
+        },
+        {
+          "confidence": "medium",
+          "evidence": "native:/containers/5/revisions/0/contractual_role",
+          "key": "provenance.contractual_role",
+          "method": "cde:revisions.contractual_role",
+          "origin": "derived",
+          "raw": "appointing_party",
+          "value": "appointing_party"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/organization",
+          "key": "provenance.originator_org",
+          "method": "cde:revisions.organization",
+          "origin": "derived",
+          "raw": "STR",
+          "value": "STR"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/revision_id",
+          "key": "revision",
+          "method": "cde:revisions.revision_id",
+          "origin": "observed",
+          "raw": "C01",
+          "value": "C01"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/status",
+          "key": "status",
+          "method": "cde:revisions.status",
+          "origin": "observed",
+          "raw": "Published files",
+          "value": "published"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/suitability",
+          "key": "suitability",
+          "method": "cde:revisions.suitability",
+          "origin": "observed",
+          "raw": "A1",
+          "value": "A1"
+        },
+        {
+          "confidence": "high",
+          "evidence": "native:/containers/5/revisions/0/uploaded_at",
+          "key": "uploaded_at",
+          "method": "cde:revisions.uploaded_at",
+          "origin": "observed",
+          "raw": "2026-04-18T08:00:00Z",
+          "value": "2026-04-18T08:00:00Z"
+        }
+      ],
+      "ref": "revision:PRJ01-STR-B1-XX-M3-S-0001/C01",
+      "type": "revision"
+    }
+  ],
+  "warnings": [
+    "no --anon-salt given: actor hashes omitted"
+  ]
+}

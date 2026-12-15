@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Native buildingSMART openCDE conformance & synthetic scale benchmark (Phase 6.2, QOC-2)."""
+"""Synthetic scale benchmark with native buildingSMART openCDE input."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 import time
 
+from cde_json import __version__
 from cde_json.pipeline import run_pipeline
 
 
@@ -84,9 +85,9 @@ def main() -> None:
         manifest_bytes = Path(res["files"]["manifest"]).stat().st_size
 
         report = [
-            "# Benchmark Report — `haparchida-cde-json` (Native `openCDE` Conformance & Scale)",
+            "# Benchmark Report — `haparchida-cde-json` (openCDE input at scale)",
             "",
-            "> **Primary Benchmark Target (QOC-2):** Native buildingSMART **openCDE Documents API + BCF API** payload (Oraskari et al., 2022; Höltgen et al., 2021) with synthetic BCF issues (Kandler et al., 2025).",
+            f"Synthetic buildingSMART openCDE Documents API and BCF API input, converted with `haparchida-cde-json` {__version__} on {time.strftime('%Y-%m-%d')}. It measures speed and size, not conformance with a standard.",
             "",
             "| Metric | Measured Value |",
             "| :--- | ---: |",

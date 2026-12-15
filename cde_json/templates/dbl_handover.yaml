@@ -1,6 +1,6 @@
 template_id: dbl_handover
 framework: ISO_19650+DBL
-description: Digital Building Logbook (DBL) and Circular Economy handover gate template (Mêda et al., 2024; Heiß et al., 2025).
+description: Digital Building Logbook (DBL) and Circular Economy handover gate template.
 gates:
   - gate_id: DBL_PERMIT_RECORD
     phase: LP4

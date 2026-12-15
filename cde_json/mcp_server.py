@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Optional local read-only stdio MCP server (Heimig-Elschner et al., 2026; Hellin et al., 2026).
+"""Optional local read-only stdio MCP server.
 
 Strictly read-only, zero cloud calls, scoped to a single converted haparchida-cde-json output folder.
 """
@@ -12,7 +12,7 @@ from typing import Any
 
 
 class CdeReadOnlyBackend:
-    """Decoupled read-only adapter backend (Heimig-Elschner et al., 2026 Layer 2/3)."""
+    """Decoupled read-only adapter backend."""
 
     def __init__(self, output_dir: str | Path) -> None:
         self.root = Path(output_dir).resolve()
@@ -126,7 +126,10 @@ def run_stdio_mcp(output_dir: str | Path) -> None:
 
     @mcp.tool()
     def trace_artifact_context(id_or_sha256: str) -> dict[str, Any]:
-        """Trace a container ID or SHA-256 across linked IFC, VectorPDF, PDF-Markdown, Outlook-Markdown, and BCF issues."""
+        """Trace a container ID or SHA-256 across linked IFC, VectorPDF, PDF-Markdown, Outlook-Markdown, and BCF issues.
+
+        BCF issues come back one record per source (`cde_source_id`, `source_adapter`); the same topic
+        reported by two sources is two records and is not merged."""
         return backend.trace_artifact_context(id_or_sha256)
 
     mcp.run(transport="stdio")

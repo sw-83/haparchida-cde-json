@@ -51,11 +51,21 @@ flowchart LR
 | `LP6_LP8_BAU` | LP6 | `Published` | 50.0% |
 | `LP9_DBL_HANDOVER` | LP9 | `Published` | 0.0% |
 
+## BCF Issues by Source
+
+One row per issue record. A topic reported by two sources appears twice, once per source.
+
+| Topic | Title | Status | Priority | Source | Adapter | Containers |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `11111111-1111-1111-1111-111111111111` | Duct clashes with structural beam in Level 01 | Open | High | `bcf_fixture_c_issues` | bcf_xml | `PRJ01-MEP-B1-01-DR-M-0201` |
+| `22222222-2222-2222-2222-222222222222` | Upgrade corridor door to T30-RS | Closed | Normal | `bcf_fixture_c_issues` | bcf_xml | `PRJ01-ARC-B1-01-DR-A-0101` |
+| `33333333-3333-3333-3333-333333333333` | Verify exit stair width in ARC IFC model | Open | Medium | `cde_opencde_fixture_d_opencde_snapshot` | opencde_api | `PRJ01-ARC-B1-XX-M3-A-0001` |
+
 ## Flagged Metadata Discrepancies (Non-Silent Audit)
 
 | Container | Type | CDE Value | Other Source Value | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| `PRJ01-ARC-B1-01-DR-A-0101` | `status_mismatch_register_vs_plankopf` | `Published` | `WIP (Vorabzug (WIP))` | `haparchida-vectorpdf-json:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json` |
+| `PRJ01-ARC-B1-01-DR-A-0101` | `status_mismatch_register_vs_plankopf` | `Published (revision C01)` | `WIP (Vorabzug)` | `haparchida-vectorpdf-json:vectorpdf/PRJ01-ARC-B1-01-DR-A-0101_C01.json` |
 
 ## Unmapped / Not Normalized Vendor Columns, and Why
 

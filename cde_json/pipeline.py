@@ -11,7 +11,7 @@ from cde_json.adapters.folder_iso19650 import ingest_iso19650_folder
 from cde_json.adapters.icdd import ingest_icdd_archive
 from cde_json.adapters.opencde_api import ingest_opencde_snapshot
 from cde_json.adapters.tabular import ingest_tabular_register
-from cde_json.anonymize import anonymize_spine
+from cde_json.anonymize import anonymize_with_scrubber, refuse_mixed_output
 from cde_json.card_writer import write_cde_card
 from cde_json.context import apply_registry_context
 from cde_json.contract import card_check
@@ -71,7 +71,8 @@ def run_pipeline(
             input_records.append(rec)
 
     for reg_path, profile in (registers or []):
-        _record_file(reg_path, "register", profile=profile)
+        # a card names no folders of this computer: of your own profile, only the file name
+        _record_file(reg_path, "register", profile=Path(profile).name if Path(profile).is_file() else profile)
         src, revs, warns = ingest_tabular_register(reg_path, profile_name=profile, observed_at=run_ts)
         spine.cde_sources.append(src)
         all_revisions.extend(revs)
@@ -80,7 +81,7 @@ def run_pipeline(
     for folder in (folders or []):
         if not Path(folder).is_dir():
             raise FileNotFoundError(f"folder not found: {folder}")
-        src, revs, warns = ingest_iso19650_folder(folder, observed_at=run_ts, fixed_mtime=generated_at)
+        src, revs, warns = ingest_iso19650_folder(folder, observed_at=run_ts, fixed_mtime=generated_at, out_dir=out_dir)
         spine.cde_sources.append(src)
         all_revisions.extend(revs)
         spine.warnings.extend(warns)
@@ -125,8 +126,12 @@ def run_pipeline(
 
     # No public fallback salt: name hashes are only written with the user's own key.
     salt = anon_salt if anon_salt and anon_salt.strip() else ""
+    scrub = None
     if anonymize:
-        anonymize_spine(spine, salt=salt)
+        refuse_mixed_output(out_dir)
+        scrub = anonymize_with_scrubber(spine, salt=salt)
+        for rec in input_records:
+            rec["filename"] = scrub(rec["filename"])
     if not salt:
         spine.warnings.append("no --anon-salt given: actor hashes omitted")
 
@@ -135,6 +140,9 @@ def run_pipeline(
     if context_path:
         context_info = apply_registry_context(spine, context_path, input_records=input_records)
         spine.warnings.extend(context_info.get("warnings") or [])
+        if scrub:
+            for part in ("context_fills", "cross_checks", "context_claims_by_ref"):
+                context_info[part] = scrub(context_info.get(part))
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -155,7 +163,7 @@ def run_pipeline(
 
     midp_summary: dict[str, Any] = {}
     if midp_path:
-        midp_report, midp_files = write_midp_5c_report(spine, out_path, midp_path)
+        midp_report, midp_files = write_midp_5c_report(spine, out_path, midp_path, scrub=scrub)
         output_files.update(midp_files)
         midp_summary = midp_report["summary"]
 

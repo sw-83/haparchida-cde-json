@@ -8,7 +8,8 @@ from pathlib import Path
 import sqlite3
 from typing import Any
 
-from cde_json.models import ProjectSpine
+from cde_json.models import LifecycleEvent, ProjectSpine
+from cde_json.normalize import stable_id
 
 
 def write_history_ledger(spine: ProjectSpine, history_dir: str | Path) -> dict[str, Any]:
@@ -37,6 +38,9 @@ def write_history_ledger(spine: ProjectSpine, history_dir: str | Path) -> dict[s
             existing_ids.add(d["event_id"])
             new_events.append(d)
 
+    for ev in _changes_since_last_run(spine, db_path, existing_events, new_events):
+        new_events.append(ev.to_dict())
+
     if new_events:
         with jsonl_path.open("a", encoding="utf-8") as fh:
             for rec in new_events:
@@ -50,6 +54,56 @@ def write_history_ledger(spine: ProjectSpine, history_dir: str | Path) -> dict[s
         "appended_events": len(new_events),
         "total_events": len(all_events),
     }
+
+
+def _changes_since_last_run(
+    spine: ProjectSpine, db_path: Path, known: list[dict[str, Any]], new: list[dict[str, Any]]
+) -> list[LifecycleEvent]:
+    """A register that now gives the same revision another status: the events of one run cannot show that."""
+    before: dict[tuple[str, str, str], str] = {}
+    for e in known:      # for a revision that had no status in the last run, and when the index is missing
+        if e.get("event_type") in ("container_created", "revision_uploaded", "status_changed") and e.get("to_state") not in (None, "", "Unknown"):
+            before[e.get("container_id", ""), e.get("revision_id", ""), e.get("cde_source_id", "")] = e["to_state"]
+    if not before:
+        return []
+    try:
+        conn = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
+        try:
+            for *key, status in conn.execute("SELECT container_id, revision_id, cde_source_id, status FROM revisions ORDER BY rowid"):
+                if status not in (None, "", "Unknown"):
+                    before[tuple(key)] = status
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        pass
+
+    now = {(c.container_id, r.revision_id, r.cde_source_id): (r, c) for c in spine.containers for r in c.revisions}
+    out: list[LifecycleEvent] = []
+    for key, (rev, container) in now.items():
+        old = before.get(key, rev.status)
+        if old == rev.status or rev.status in ("", "Unknown"):
+            continue
+        changes = [e for e in known + new if e.get("event_type") == "status_changed"
+                   and (e.get("container_id"), e.get("revision_id"), e.get("cde_source_id")) == key]
+        if any(e in new and e.get("to_state") == rev.status for e in changes):
+            continue
+        out.append(
+            LifecycleEvent(
+                event_id=stable_id("ev", spine.project_id, *key, "status_changed_between_runs", old, rev.status, len(changes)),
+                event_type="status_changed",
+                timestamp=spine.generated_at,
+                project_id=spine.project_id,
+                container_id=container.container_id,
+                revision_id=rev.revision_id,
+                cde_source_id=rev.cde_source_id,
+                actor=rev.approved_by or rev.reviewed_by or rev.uploaded_by,
+                phase=rev.phase,
+                from_state=old,
+                to_state=rev.status,
+                details={"noticed": "between two runs; the timestamp is the time of this run"},
+            )
+        )
+    return out
 
 
 def _rebuild_sqlite(db_path: Path, spine: ProjectSpine, all_events: list[dict[str, Any]]) -> None:

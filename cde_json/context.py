@@ -22,7 +22,7 @@ from cde_json.models import ProjectSpine
 
 _FILLABLE_STATES = {"agreed", "decided", "single_source", "proposed_verified"}
 _FILLABLE_CONF = {"exact", "high", "medium"}
-_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_EMAIL_RE = card_check.EMAIL_RE
 _TOOL = "haparchida-cde-json"
 _SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 _CONTAINER_FIELD_MAP = {

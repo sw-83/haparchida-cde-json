@@ -3,13 +3,36 @@
 
 from __future__ import annotations
 
+from dataclasses import fields, is_dataclass
 import hashlib
+import json
+from pathlib import Path
 import re
-from typing import Any
+from typing import Any, Callable
 
 from cde_json.models import ProjectSpine
+from cde_json.normalize import DISCIPLINE_ALIASES, NATIONAL_ANNEX_ROLE_TABLES
 
-EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+EMAIL_RE = re.compile(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}")
+_PSEUDONYM_RE = re.compile(r"(?:USER|ACTOR|ORG|CONTACT|EMAIL|DISC)_[0-9a-f]{8}")
+_DISCIPLINES = {*DISCIPLINE_ALIASES.values(), *(v for table in NATIONAL_ANNEX_ROLE_TABLES.values() for v in table.values()), "UNASSIGNED"}
+# Codes and states that some registers write into a person or firm column. Elsewhere in the text they are not a name.
+_NOT_A_NAME = _DISCIPLINES | {"WIP", "Shared", "Published", "Archived", "Unknown"}
+
+# Columns of a register that no profile maps, but whose heading says that a person, a firm or an address is in them.
+_PERSON_COLUMN_RE = re.compile(
+    r"leiter|bearbeiter|verfasser|ersteller|autor|author|owner|person|kontakt|contact|ansprech|prüfer|pruefer|reviewer|approver|checker"
+    r"|planer\b|planer(?:in|name)|zeichner|firma|company|organi[sz]ation|originator|auftraggeber|auftragnehmer|bauherr|client|contractor"
+    r"|user|nutzer|empfänger|empfaenger|recipient|sender|absender|telefon|phone|mobil|fax|adresse|address|e-?mail"
+    r"|(?:created|checked|drawn|approved|reviewed|uploaded|issued|modified|assigned|sent)[ _-]*(?:by|to)\b|(?:gezeichnet|geprüft|geprueft|erstellt|freigegeben|hochgeladen)[ _-]*(?:von|durch)",
+    re.I,
+)
+_FIRM_RE = re.compile(
+    r"\b(?:gmbh|mbh|ag|kg|ohg|gbr|ug|se|ltd|inc|llc|plc|bv|sa|sarl|co|partner\w*|architek\w*|architect\w*|ingenieur\w*|engineer\w*|büro|buero|studio|office"
+    r"|group|gruppe|consult\w*|planung\w*|planer|team|client|contractor|department|stadt|amt|university|universität)\b|architekturbüro|ingenieurbüro|planungsbüro",
+    re.I,
+)
+_LEGAL_FORM_RE = re.compile(r"(?:[\s,]+(?:gmbh|mbh|ag|kg|ohg|gbr|ug|se|ltd\.?|inc\.?|llc|plc|&|co\.?))+\s*$", re.I)
 
 
 def _pseudo(prefix: str, value: str, salt: str) -> str:
@@ -19,128 +42,140 @@ def _pseudo(prefix: str, value: str, salt: str) -> str:
     return f"{prefix}_{digest}"
 
 
-def _scrub_text(text: str, known_names: dict[str, str], salt: str) -> str:
-    if not text:
-        return text
-    out = EMAIL_RE.sub(lambda m: _pseudo("EMAIL", m.group(0), salt), text)
-    for raw_name, pseudo_name in sorted(known_names.items(), key=lambda kv: (-len(kv[0]), kv[0])):
-        if raw_name and len(raw_name) >= 3:
-            pat = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(raw_name) + r"(?![A-Za-z0-9_])")
-            out = pat.sub(pseudo_name, out)
-    return out
+def _short_forms(name: str) -> list[str]:
+    """How a full name is also written: a person by the surname or first name, a firm without its legal form."""
+    if "@" in name:
+        return []
+    if _FIRM_RE.search(name):
+        short = _LEGAL_FORM_RE.sub("", name).strip()
+        return [short] if len(short) >= 4 and short != name and not _FIRM_RE.fullmatch(short) else []
+    words = re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", name)
+    if not 2 <= len(words) <= 4 or any(ch.isdigit() for ch in name):
+        return []
+    return [w for w in words if len(w) >= 4 and w[0].isupper()]
 
 
-def _scrub_value(v: Any, known_names: dict[str, str], salt: str) -> Any:
-    if isinstance(v, str):
-        return _scrub_text(v, known_names, salt)
-    if isinstance(v, dict):
-        return _scrub_dict(v, known_names, salt)
-    if isinstance(v, list):
-        return [_scrub_value(item, known_names, salt) for item in v]
-    return v
+def _pattern(names: list[str]) -> re.Pattern[str] | None:
+    """One pattern for all names, longest first. A single word counts only in its own spelling: "Berg" is not "berg"."""
+    parts = []
+    for name in sorted(set(names), key=lambda n: (-len(n), n)):
+        body = r"\s+".join(re.escape(w) for w in name.split())
+        parts.append(f"(?i:{body})" if " " in name or "@" in name else body)
+    return re.compile(r"(?<![^\W_])(?:" + "|".join(parts) + r")(?![^\W_])") if parts else None
 
 
-def _scrub_dict(d: dict[str, Any], known_names: dict[str, str], salt: str) -> dict[str, Any]:
-    return {k: _scrub_value(v, known_names, salt) for k, v in d.items()}
+def anonymize_with_scrubber(spine: ProjectSpine, salt: str) -> Callable[[Any], Any]:
+    """Pseudonymize `spine` in place and return the function that does the same for other output data.
 
-
-def anonymize_spine(spine: ProjectSpine, salt: str) -> ProjectSpine:
-    """Pseudonymize person names, emails, and organization labels deterministically across all fields.
-
+    Container, revision and issue IDs are kept, because they link the files to each other.
     Raises ValueError without a salt: unsalted pseudonyms could be recomputed from a name list.
     """
     if not salt or not salt.strip():
         raise ValueError("--anonymize needs your own --anon-salt <secret>")
     known_names: dict[str, str] = {}
 
-    def map_actor(val: str) -> str:
-        if not val:
-            return val
-        key = val.strip()
+    def register(prefix: str, value: Any) -> Any:
+        if not isinstance(value, str) or not value.strip() or _PSEUDONYM_RE.fullmatch(value.strip()):
+            return value
+        key = value.strip()
         if key not in known_names:
-            prefix = "USER" if "@" in key else "ACTOR"
-            known_names[key] = _pseudo(prefix, key, salt)
+            known_names[key] = _pseudo("USER" if prefix == "ACTOR" and "@" in key else prefix, key, salt)
         return known_names[key]
 
-    def map_org(val: str) -> str:
-        if not val:
-            return val
-        key = val.strip()
-        if key not in known_names:
-            known_names[key] = _pseudo("ORG", key, salt)
-        return known_names[key]
-
-    def map_contact(val: str) -> str:
-        if not val:
-            return val
-        key = val.strip()
-        if key not in known_names:
-            known_names[key] = _pseudo("CONTACT", key, salt)
-        return known_names[key]
-
-    # Pass 1: register and replace structured actor/org/contact fields across the entire spine first,
-    # so BCF authors, contacts, and event actors are known before scrubbing free-text fields in pass 2.
+    # Pass 1: replace the fields that hold a person, a firm or a contact, and remember every name,
+    # so all names are known before free text is scrubbed in pass 2.
     for org in spine.stakeholders:
         # The ID is a plain hash of the name, so it must be keyed with the salt as well.
         org.org_id = _pseudo("ORG", org.org_id, salt)
-        org.name = map_org(org.name)
-        org.contacts = [map_contact(c) for c in org.contacts]
+        org.name = register("ORG", org.name)
+        org.contacts = [register("CONTACT", c) for c in org.contacts]
+
+    def vendor_fields(columns: dict[str, Any]) -> dict[str, Any]:
+        return {k: register("ACTOR", v) if not k.startswith("_") and _PERSON_COLUMN_RE.search(k) else v for k, v in columns.items()}
+
+    def discipline(value: str) -> str:
+        return value if not value or value in _DISCIPLINES else _pseudo("DISC", value, salt)
 
     for container in spine.containers:
+        container.unmapped_vendor_fields = vendor_fields(container.unmapped_vendor_fields)
+        container.discipline = discipline(container.discipline)
         for rev in container.revisions:
-            if rev.uploaded_by:
-                rev.uploaded_by = map_actor(rev.uploaded_by)
-            if rev.reviewed_by:
-                rev.reviewed_by = map_actor(rev.reviewed_by)
-            if rev.approved_by:
-                rev.approved_by = map_actor(rev.approved_by)
+            rev.uploaded_by = register("ACTOR", rev.uploaded_by)
+            rev.reviewed_by = register("ACTOR", rev.reviewed_by)
+            rev.approved_by = register("ACTOR", rev.approved_by)
+            rev.unmapped_vendor_fields = vendor_fields(rev.unmapped_vendor_fields)
+            if discipline(rev.discipline) != rev.discipline:
+                # some registers have the name of the planner in the discipline column
+                source = rev.provenance.get("discipline") or {}
+                raw = str(source.get("raw_value") or "")
+                if " " in raw.strip() or _FIRM_RE.search(raw):
+                    register("ORG", raw)
+                rev.discipline = discipline(rev.discipline)
+                if source:
+                    rev.provenance["discipline"] = {**source, "value": rev.discipline, "raw_value": _pseudo("DISC", raw, salt)}
+    for org in spine.stakeholders:
+        org.discipline = discipline(org.discipline)
 
     for issue in spine.bcf_issues:
-        if issue.assigned_to:
-            issue.assigned_to = map_actor(issue.assigned_to)
-        if issue.creation_author:
-            issue.creation_author = map_actor(issue.creation_author)
-        for comment in issue.comments:
-            if comment.get("author"):
-                comment["author"] = map_actor(str(comment["author"]))
-
+        issue.assigned_to = register("ACTOR", issue.assigned_to)
+        issue.creation_author = register("ACTOR", issue.creation_author)
+        issue.comments = [
+            {k: register("ACTOR", v) if "author" in k.lower() else v for k, v in c.items()} if isinstance(c, dict) else c
+            for c in issue.comments
+        ]
     for ev in spine.events:
-        if ev.actor:
-            ev.actor = map_actor(ev.actor)
+        ev.actor = register("ACTOR", ev.actor)
 
-    # Pass 2: scrub all free-text fields with the complete known_names table using word boundaries.
-    for container in spine.containers:
-        for rev in container.revisions:
-            if rev.review_comments:
-                rev.review_comments = _scrub_text(rev.review_comments, known_names, salt)
-            if rev.unmapped_vendor_fields:
-                rev.unmapped_vendor_fields = _scrub_dict(rev.unmapped_vendor_fields, known_names, salt)
-        if container.unmapped_vendor_fields:
-            container.unmapped_vendor_fields = _scrub_dict(container.unmapped_vendor_fields, known_names, salt)
-        for disc in container.discrepancies:
-            if isinstance(disc.cde_value, str):
-                disc.cde_value = _scrub_text(disc.cde_value, known_names, salt)
-            if isinstance(disc.other_value, str):
-                disc.other_value = _scrub_text(disc.other_value, known_names, salt)
-            disc.note = _scrub_text(disc.note, known_names, salt)
+    # Pass 2: every remaining text, with word boundaries.
+    spellings = {name: pseudonym for name, pseudonym in known_names.items() if len(name) >= 3 and name not in _NOT_A_NAME}
+    for name, pseudonym in known_names.items():
+        for short in _short_forms(name):
+            spellings.setdefault(short, pseudonym)
+    lookup = {" ".join(name.split()).lower(): pseudonym for name, pseudonym in spellings.items()}
+    pattern = _pattern(list(spellings))
+    ids = {c.container_id for c in spine.containers} | {m for c in spine.containers for m in c.migrated_from_ids}
 
-    for disc in spine.discrepancies:
-        if isinstance(disc.cde_value, str):
-            disc.cde_value = _scrub_text(disc.cde_value, known_names, salt)
-        if isinstance(disc.other_value, str):
-            disc.other_value = _scrub_text(disc.other_value, known_names, salt)
-        disc.note = _scrub_text(disc.note, known_names, salt)
+    def scrub(value: Any) -> Any:
+        if isinstance(value, str):
+            if value in ids or value.rsplit("@", 1)[0] in ids:
+                return value
+            text = EMAIL_RE.sub(lambda m: lookup.get(m.group(0).lower()) or _pseudo("EMAIL", m.group(0), salt), value)
+            return pattern.sub(lambda m: lookup[" ".join(m.group(0).split()).lower()], text) if pattern else text
+        if isinstance(value, dict):
+            return {k: scrub(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [scrub(v) for v in value]
+        if is_dataclass(value) and not isinstance(value, type):
+            for f in fields(value):
+                setattr(value, f.name, scrub(getattr(value, f.name)))
+        return value
 
-    for issue in spine.bcf_issues:
-        issue.title = _scrub_text(issue.title, known_names, salt)
-        issue.description = _scrub_text(issue.description, known_names, salt)
-        for comment in issue.comments:
-            if comment.get("comment"):
-                comment["comment"] = _scrub_text(str(comment["comment"]), known_names, salt)
-
-    for ev in spine.events:
-        if ev.details:
-            ev.details = _scrub_dict(ev.details, known_names, salt)
-
+    project = spine.project_id, spine.project_name
+    scrub(spine)
+    spine.project_id, spine.project_name = project        # given by the user for this output
     spine.anonymized = True
+    return scrub
+
+
+def anonymize_spine(spine: ProjectSpine, salt: str) -> ProjectSpine:
+    """Pseudonymize person names, emails, and organization labels deterministically across all fields."""
+    anonymize_with_scrubber(spine, salt)
     return spine
+
+
+def refuse_mixed_output(out_dir: str | Path) -> None:
+    """Raise ValueError when `out_dir` holds output with real names: a shared folder would still show them."""
+    out = Path(out_dir)
+    named = False
+    for path in sorted(out.glob("*.cde.json")):
+        try:
+            named = named or json.loads(path.read_text(encoding="utf-8")).get("anonymized") is not True
+        except (OSError, ValueError, AttributeError):
+            named = True
+    history = out / "_history" / "events.jsonl"
+    if history.is_file() and not named:
+        for line in history.read_text(encoding="utf-8").splitlines():
+            actor = str(json.loads(line).get("actor") or "") if line.strip() else ""
+            named = named or bool(actor and not _PSEUDONYM_RE.fullmatch(actor))
+    if named:
+        raise ValueError(f"--anonymize: {out.name} holds output that was written with real names; use a new --out folder")

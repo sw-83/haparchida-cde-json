@@ -12,11 +12,16 @@ import yaml
 
 from cde_json.models import CdeSource, RevisionRecord
 from cde_json.normalize import (
+    DAY_FIRST,
+    MONTH_FIRST,
+    assumed_revision,
     infer_discipline_from_container_id,
     normalize_container_id,
     normalize_discipline,
     normalize_iso19650_status,
     normalize_timestamp,
+    slash_date_order,
+    text_of,
     utc_now_iso,
 )
 
@@ -38,7 +43,8 @@ def list_builtin_profiles() -> list[str]:
     return sorted(p.stem for p in PROFILES_DIR.glob("*.yaml"))
 
 
-def _read_csv_rows(path: Path) -> tuple[list[str], list[dict[str, Any]]]:
+def read_csv_rows(path: Path) -> tuple[list[str], list[dict[str, Any]]]:
+    """Headers and rows of a CSV or TSV file; the separator (comma, semicolon or tab) and the encoding are found out."""
     raw_bytes = path.read_bytes()
     text = None
     for enc in ("utf-8-sig", "utf-8", "cp1252", "latin-1"):
@@ -50,7 +56,11 @@ def _read_csv_rows(path: Path) -> tuple[list[str], list[dict[str, Any]]]:
     if text is None:
         text = raw_bytes.decode("utf-8", errors="replace")
 
-    sample = "\n".join(text.splitlines()[:10])
+    # The header row decides: in the rows below, a remark can hold more commas than there are columns.
+    lines = text.splitlines()
+    sample = next((line for line in lines if line.strip()), "")
+    if not any(sample.count(c) for c in ";,\t"):
+        sample = "\n".join(lines[:10])
     delimiter = ";" if sample.count(";") > sample.count(",") else ","
     if sample.count("\t") > max(sample.count(";"), sample.count(",")):
         delimiter = "\t"
@@ -60,7 +70,7 @@ def _read_csv_rows(path: Path) -> tuple[list[str], list[dict[str, Any]]]:
     rows: list[dict[str, Any]] = []
     for raw_row in reader:
         cleaned = {(k.strip() if k else ""): (v.strip() if isinstance(v, str) else v) for k, v in raw_row.items()}
-        if any(str(v or "").strip() for v in cleaned.values()):
+        if any(str(v).strip() for v in cleaned.values() if v is not None):
             rows.append(cleaned)
     return headers, rows
 
@@ -119,12 +129,15 @@ def ingest_tabular_register(
     """Ingest CSV/TSV/XLSX/JSON CDE register with zero-drop column conservation."""
     file_path = Path(path)
     profile = load_vendor_profile(profile_name)
+    named_order = str(profile.get("date_order") or "")
+    if named_order not in ("", DAY_FIRST, MONTH_FIRST):
+        raise ValueError(f"profile '{Path(profile_name).name}': date_order must be {DAY_FIRST} or {MONTH_FIRST}, not '{named_order}'")
     source_id = cde_source_id or f"cde_{file_path.stem}"
     obs_ts = observed_at or utc_now_iso()
 
     suffix = file_path.suffix.lower()
     if suffix in (".csv", ".tsv"):
-        headers, rows = _read_csv_rows(file_path)
+        headers, rows = read_csv_rows(file_path)
     elif suffix in (".xlsx", ".xlsm"):
         headers, rows = _read_xlsx_rows(file_path)
     elif suffix == ".json":
@@ -146,6 +159,17 @@ def ingest_tabular_register(
                 mapped_headers.add(matched)
                 break
 
+    if rows and not {"container_id", "filename"} & field_to_header.keys():
+        raise ValueError(
+            f"{file_path.name}: profile '{profile_name}' finds no column with the document number or file name. "
+            f"Columns in the file: {', '.join(headers[:12])}. Choose another profile or write your own."
+        )
+
+    date_orders = {
+        name: named_order or slash_date_order(row.get(field_to_header[name]) for row in rows)
+        for name in ("uploaded_at", "reviewed_at", "approved_at")
+        if name in field_to_header
+    }
     unmapped_headers = [h for h in headers if h not in mapped_headers]
     revisions: list[RevisionRecord] = []
     warnings: list[str] = []
@@ -156,14 +180,18 @@ def ingest_tabular_register(
             hdr = field_to_header.get(canonical)
             return row.get(hdr, "") if hdr else ""
 
-        filename = str(get_raw("filename") or "").strip()
-        raw_cid = str(get_raw("container_id") or "").strip()
+        filename = text_of(get_raw("filename"))
+        raw_cid = text_of(get_raw("container_id"))
+        if not raw_cid and not filename:
+            warnings.append(f"{source_id}:row{idx}:no_document_number_or_file_name:row_left_out")
+            continue
         container_id = normalize_container_id(raw_cid, filename)
-        rev_id = str(get_raw("revision_id") or f"R{idx:02d}").strip()
-        raw_status = str(get_raw("status") or "").strip()
-        raw_suit = str(get_raw("suitability") or "").strip()
+        found_rev = text_of(get_raw("revision_id"))
+        rev_id = found_rev or f"R{idx:02d}"
+        raw_status = text_of(get_raw("status"))
+        raw_suit = text_of(get_raw("suitability"))
         norm_status, norm_suit = normalize_iso19650_status(raw_status, raw_suit, status_map)
-        raw_disc = str(get_raw("discipline") or "").strip()
+        raw_disc = text_of(get_raw("discipline"))
         norm_disc = normalize_discipline(raw_disc)
         disc_source = "tabular"
         if not norm_disc:
@@ -172,13 +200,13 @@ def ingest_tabular_register(
                 norm_disc = inferred_disc
                 disc_source = "inferred_from_iso19650_id"
 
-        phase = str(get_raw("phase") or "").strip()
+        phase = text_of(get_raw("phase"))
         if phase:
             phases_seen.add(phase)
 
-        uploaded_at, w1 = normalize_timestamp(get_raw("uploaded_at"))
-        reviewed_at, w2 = normalize_timestamp(get_raw("reviewed_at"))
-        approved_at, w3 = normalize_timestamp(get_raw("approved_at"))
+        uploaded_at, w1 = normalize_timestamp(get_raw("uploaded_at"), date_orders.get("uploaded_at", ""))
+        reviewed_at, w2 = normalize_timestamp(get_raw("reviewed_at"), date_orders.get("reviewed_at", ""))
+        approved_at, w3 = normalize_timestamp(get_raw("approved_at"), date_orders.get("approved_at", ""))
         for w in (w1, w2, w3):
             if w:
                 warnings.append(f"{source_id}:row{idx}:{w}")
@@ -200,6 +228,8 @@ def ingest_tabular_register(
                 "observed_at": obs_ts,
             },
         }
+        if not found_rev:
+            provenance["revision_id"] = assumed_revision(rev_id, "tabular", source_id, obs_ts)
         if norm_disc:
             provenance["discipline"] = {
                 "value": norm_disc,
@@ -208,7 +238,7 @@ def ingest_tabular_register(
                 "cde_source_id": source_id,
                 "observed_at": obs_ts,
             }
-        title = str(get_raw("title") or "").strip()
+        title = text_of(get_raw("title"))
         if title:
             unmapped_fields.setdefault("_title_observed", title)
 
@@ -219,22 +249,22 @@ def ingest_tabular_register(
                 cde_source_id=source_id,
                 source_adapter="tabular",
                 filename=filename,
-                sha256=str(get_raw("sha256") or "").strip().lower(),
+                sha256=text_of(get_raw("sha256")).lower(),
                 status=norm_status,
                 suitability=norm_suit,
                 raw_status=raw_status,
                 phase=phase,
                 discipline=norm_disc,
-                level=str(get_raw("level") or "").strip(),
-                document_type=str(get_raw("document_type") or "").strip(),
+                level=text_of(get_raw("level")),
+                document_type=text_of(get_raw("document_type")),
                 uploaded_at=uploaded_at,
                 reviewed_at=reviewed_at,
                 approved_at=approved_at,
-                uploaded_by=str(get_raw("uploaded_by") or "").strip(),
-                reviewed_by=str(get_raw("reviewed_by") or "").strip(),
-                approved_by=str(get_raw("approved_by") or "").strip(),
-                review_outcome=str(get_raw("review_outcome") or "").strip(),
-                review_comments=str(get_raw("review_comments") or "").strip(),
+                uploaded_by=text_of(get_raw("uploaded_by")),
+                reviewed_by=text_of(get_raw("reviewed_by")),
+                approved_by=text_of(get_raw("approved_by")),
+                review_outcome=text_of(get_raw("review_outcome")),
+                review_comments=text_of(get_raw("review_comments")),
                 provenance=provenance,
                 unmapped_vendor_fields=unmapped_fields,
             )

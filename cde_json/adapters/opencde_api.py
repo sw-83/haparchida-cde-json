@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 import urllib.request
 
 from cde_json.models import BcfIssueRecord, CdeSource, RevisionRecord
@@ -220,6 +221,16 @@ def ingest_opencde_snapshot(
     )
 
 
+class _TokenStaysHome(urllib.request.HTTPRedirectHandler):
+    """Follow a redirect to another server without the access token."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and urlsplit(new.full_url)[:2] != urlsplit(req.full_url)[:2]:
+            new.remove_header("Authorization")
+        return new
+
+
 def fetch_opencde_readonly(
     base_url: str,
     project_id: str,
@@ -234,5 +245,5 @@ def fetch_opencde_readonly(
 
     url = f"{base_url.rstrip('/')}/projects/{project_id}/documents"
     req = urllib.request.Request(url, headers=headers, method="GET")
-    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+    with urllib.request.build_opener(_TokenStaysHome).open(req, timeout=timeout_s) as resp:
         return json.loads(resp.read().decode("utf-8"))

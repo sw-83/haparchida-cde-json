@@ -6,7 +6,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 import re
-from typing import Any
+from typing import Any, Iterable
 
 # Non-alphanumeric boundaries (?<![A-Za-z0-9])...(?![A-Za-z0-9]) ensure underscored folder/status tokens
 # such as `03_Published`, `01_WIP`, `S3_Shared` match cleanly (raw_status is ALWAYS preserved separately).
@@ -29,6 +29,20 @@ FOLDER_STATUS_RULES: list[tuple[re.Pattern[str], tuple[str, str]]] = [
     (re.compile(_B_L + r"(shared|geteilt|zur\s+prüfung|zur\s+pruefung|in\s+prüfung|in\s+pruefung|coordination|koordination)" + _B_R, re.I), ("Shared", "")),
     (re.compile(_B_L + r"(wip|work\s+in\s+progress|in\s+bearbeitung|vorabzug|draft)" + _B_R, re.I), ("WIP", "S0")),
 ]
+
+# "Not approved" or "to be approved" says nothing about being approved, and a "final draft" is a draft:
+# these words are taken out before the rules above are read.
+_STATUS_WORD = (
+    r"(?:approved|published|released|final|shared|freigegeben|genehmigt|veröffentlicht|veroeffentlicht|abgestimmt|ausführungsreif|ausfuehrungsreif"
+    r"|archived|archiviert|superseded|ersetzt|withdrawn|zurückgezogen)"
+)
+NOT_REACHED_RE = re.compile(
+    _B_L + r"(?:(?:not|non|never|nicht|nie)[\s_-]+(?:(?:yet|been|fully|finally|noch|mehr|endgültig|final)[\s_-]+)*|(?:to|will|must|can|cannot|should)[\s_-]+(?:not[\s_-]+)?be[\s_-]+|un)"
+    + _STATUS_WORD + _B_R
+    + r"|" + _B_L + r"final(?=[\s_-]+(?:draft|review|coordination)" + _B_R + r")"
+    + r"|" + _B_L + _STATUS_WORD + r"(?=[\s_-]+(?:werden|wird)" + _B_R + r")",
+    re.I,
+)
 
 SUITABILITY_RE = re.compile(_B_L + r"(S[0-7]|A[1-9]|B[1-9]|CR)" + _B_R, re.I)
 
@@ -71,6 +85,15 @@ DISCIPLINE_ALIASES: dict[str, str] = {
     "projektsteuerung": "PM",
 }
 
+# A revision at the end of a file name: _P01, _C02.1, _RevB, _Index_c, _V2. Words such as "_Vorderansicht" are not one.
+REVISION_SUFFIX_RE = re.compile(
+    r"[_-](?:(?:rev|index)[_-]?(?P<named>\d+(?:\.\d+)*[a-z]?|[a-z]\d{0,3}(?:\.\d+)?)|v[_-]?(?P<version>\d+(?:\.\d+)*)|(?P<iso>[PC]\d{1,3}(?:\.\d{1,2})?))$",
+    re.I,
+)
+_HASH_RE = re.compile(r"[0-9a-f]{32,128}", re.I)
+_EMPTY_FILE_HASHES = {hashlib.new(name, b"").hexdigest() for name in ("md5", "sha1", "sha256", "sha512")}
+_FRACTION_RE = re.compile(r"(\d{2}:\d{2}:\d{2})[.,]\d+")
+
 ISO19650_ID_RE = re.compile(
     r"^(?P<project>[A-Z0-9]+)-(?P<org>[A-Z0-9]+)-(?P<vol>[A-Z0-9]+)-(?P<lvl>[A-Z0-9]+)-(?P<type>[A-Z0-9]+)-(?P<role>[A-Z0-9]+)-(?P<num>[A-Z0-9]+)$",
     re.I,
@@ -80,14 +103,27 @@ DATE_FORMATS = (
     "%Y-%m-%dT%H:%M:%S%z",
     "%Y-%m-%dT%H:%M:%SZ",
     "%Y-%m-%dT%H:%M:%S",
+    "%Y-%m-%d %H:%M:%S%z",
     "%Y-%m-%d %H:%M:%S",
     "%Y-%m-%d",
     "%d.%m.%Y %H:%M:%S",
     "%d.%m.%Y %H:%M",
     "%d.%m.%Y",
-    "%d/%m/%Y",
-    "%m/%d/%Y",
 )
+_SLASH_DATE_RE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})")
+DAY_FIRST, MONTH_FIRST = "day_first", "month_first"
+
+
+def slash_date_order(values: Iterable[Any]) -> str:
+    """Whether a column writes 13/02/2026 or 02/13/2026: a day above 12 shows it. "" when nothing or both are shown."""
+    shown = set()
+    for value in values:
+        m = _SLASH_DATE_RE.fullmatch(str(value or "").strip())
+        if m and int(m.group(1)) > 12 >= int(m.group(2)):
+            shown.add(DAY_FIRST)
+        elif m and int(m.group(2)) > 12 >= int(m.group(1)):
+            shown.add(MONTH_FIRST)
+    return shown.pop() if len(shown) == 1 else ""
 
 
 def utc_now_iso() -> str:
@@ -98,6 +134,34 @@ def stable_id(prefix: str, *parts: Any) -> str:
     joined = "|".join("" if p is None else str(p) for p in parts)
     digest = hashlib.sha256(joined.encode("utf-8")).hexdigest()[:12]
     return f"{prefix}_{digest}"
+
+
+def text_of(value: Any) -> str:
+    """The text of a table cell. Zero is a value; only None is empty."""
+    return "" if value is None else str(value).strip()
+
+
+def usable_hash(value: str | None) -> str:
+    """The checksum if it can identify a file: not a placeholder ("n/a", only zeros) and not the hash of an empty file."""
+    text = (value or "").strip().lower()
+    if not _HASH_RE.fullmatch(text) or not text.strip("0") or text in _EMPTY_FILE_HASHES:
+        return ""
+    return text
+
+
+def revision_from_filename(filename: str) -> str:
+    """The revision at the end of a file name, or "" when the name has none."""
+    m = REVISION_SUFFIX_RE.search(re.sub(r"\.[^.]+$", "", filename.strip()))
+    return (m.group("named") or m.group("version") or m.group("iso")) if m else ""
+
+
+ASSUMED_REVISION = "assumed_no_revision_given"
+
+
+def assumed_revision(value: str, adapter: str, source_id: str, observed_at: str) -> dict[str, Any]:
+    """Provenance of a revision label this converter made up, because the source names none."""
+    return {"value": value, "raw_value": "", "source_adapter": adapter, "cde_source_id": source_id,
+            "observed_at": observed_at, "note": ASSUMED_REVISION}
 
 
 def normalize_iso19650_status(
@@ -133,8 +197,13 @@ def normalize_iso19650_status(
         return "Unknown", suit
 
     rules = FOLDER_STATUS_RULES if from_folder else STATUS_RULES
+    # A state that the text denies is not given by another word or code either: "Approved - not published", "Not approved" with A1.
+    # The "final" of "final draft" denies nothing.
+    denied = " ".join(re.sub(r"^un", "", m.group(0), flags=re.I) for m in NOT_REACHED_RE.finditer(combined) if m.group(0).lower() != "final")
+    denied_states = {state for pattern, (state, _) in rules if pattern.search(denied)}
+    combined = NOT_REACHED_RE.sub(" ", combined)
     for pattern, (state, default_suit) in rules:
-        if pattern.search(combined):
+        if state not in denied_states and pattern.search(combined):
             if from_folder and not suit:
                 # Preserve explicit suitability only when paired with a status keyword in the folder path (e.g. `02_Shared_S3`)
                 m = SUITABILITY_RE.search(text)
@@ -215,8 +284,12 @@ def infer_discipline_from_container_id(
     return ""
 
 
-def normalize_timestamp(raw_value: Any) -> tuple[str, str | None]:
-    """Normalize diverse DE/EN/ISO timestamps to ISO-8601 UTC. Returns (iso_str, warning)."""
+def normalize_timestamp(raw_value: Any, slash_order: str = "") -> tuple[str, str | None]:
+    """Normalize diverse DE/EN/ISO timestamps to ISO-8601 UTC. Returns (iso_str, warning).
+
+    `slash_order` says how dates such as 02/03/2026 are written (see `slash_date_order`). Without it, such a date
+    stays empty: the wrong month would look like a fact.
+    """
     if raw_value is None:
         return "", None
     if isinstance(raw_value, datetime):
@@ -225,9 +298,21 @@ def normalize_timestamp(raw_value: Any) -> tuple[str, str | None]:
     text = str(raw_value).strip()
     if not text:
         return "", None
+    slash = _SLASH_DATE_RE.fullmatch(text)
+    if slash:
+        first, second, year = (int(part) for part in slash.groups())
+        order = slash_date_order([text]) or (DAY_FIRST if first == second else slash_order)
+        if not order:
+            return ("", f"unclear_day_month_order:{text}") if max(first, second) <= 12 else (text, f"unparsed_timestamp:{text}")
+        day, month = (first, second) if order == DAY_FIRST else (second, first)
+        try:
+            return datetime(year, month, day).strftime("%Y-%m-%dT%H:%M:%SZ"), None
+        except ValueError:
+            return text, f"unparsed_timestamp:{text}"
+    whole = _FRACTION_RE.sub(r"\1", text)      # fractions of a second are not kept
     for fmt in DATE_FORMATS:
         try:
-            dt = datetime.strptime(text, fmt)
+            dt = datetime.strptime(whole, fmt)
             if dt.tzinfo is None:
                 # Only warn when a clock time is present without a timezone offset; pure calendar dates have no TZ ambiguity.
                 warn = f"naive_timestamp_assumed_utc:{text}" if "%H" in fmt else None
@@ -246,8 +331,7 @@ def normalize_container_id(raw_id: str | None, filename: str = "") -> str:
         stem = re.sub(r"\.[^.]+$", "", filename.strip())
         if ISO19650_ID_RE.match(stem):
             return stem
-        stem = re.sub(r"([_-](?:rev|index|v)[_-]?[0-9a-zA-Z.]+|[_-][PC]\d{1,3}(?:\.\d{1,2})?)$", "", stem, flags=re.I)
-        return stem
+        return REVISION_SUFFIX_RE.sub("", stem) or stem
     return "UNKNOWN-CONTAINER"
 
 

@@ -147,7 +147,7 @@
     "generated_at": "2026-12-06T12:00:00Z",
     "schema": "cde.manifest/1",
     "tool": "haparchida-cde-json",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "project_id": "PRJ01",
   "project_name": "Synthetic Civic Building",

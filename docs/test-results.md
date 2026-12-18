@@ -4,6 +4,7 @@ This page records one test run of `haparchida-cde-json` on openly licensed build
 
 - **Date:** first run 2026-12-11; the conversion, history and profile runs were repeated on 2026-12-15 with the release code. The MCP server section is from 2026-12-11, after the fixes listed below, and was not repeated.
 - **Version:** `haparchida-cde-json` 0.2.0
+- **Repeated:** 2026-12-16 with the release code of 0.3.0. All conversion, history and profile commands ended with the expected exit code. The cards differ from 0.2.0 in two points: the time of a file on the disk is no longer an upload date, and three documents now have the status `unknown` instead of none. The tables below are from the run with 0.2.0.
 - **Environment:** macOS 27.2, Python 3.13.11, PyYAML, `mcp` 1.30.0 for the MCP server. Times are wall-clock times on one laptop.
 
 ## Datasets

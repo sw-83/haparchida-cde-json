@@ -646,47 +646,6 @@
       "migrated_from_ids": [],
       "revisions": [
         {
-          "approved_at": "",
-          "approved_by": "",
-          "byte_size": 33,
-          "cde_source_id": "icdd_fixture_d_permit_package",
-          "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
-          "corrections": [],
-          "discipline": "FIR",
-          "document_type": "",
-          "filename": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
-          "level": "",
-          "linked_bcf_ids": [],
-          "linked_haparchida_artifacts": {
-            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#prj01-fir-b1-xx-rp-f-0001-c01"
-          },
-          "phase": "",
-          "provenance": {
-            "icdd_document": {
-              "cde_source_id": "icdd_fixture_d_permit_package",
-              "observed_at": "2026-12-06T12:00:00Z",
-              "source_adapter": "icdd",
-              "value": "#PRJ01-FIR-B1-XX-RP-F-0001"
-            }
-          },
-          "raw_status": "Published",
-          "review_comments": "",
-          "review_outcome": "",
-          "reviewed_at": "",
-          "reviewed_by": "",
-          "revision_id": "C01",
-          "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
-          "source_adapter": "icdd",
-          "source_document_id": "#PRJ01-FIR-B1-XX-RP-F-0001",
-          "status": "Published",
-          "suitability": "",
-          "unmapped_vendor_fields": {
-            "_title_observed": "Fire Safety Concept Permit"
-          },
-          "uploaded_at": "",
-          "uploaded_by": ""
-        },
-        {
           "approved_at": "2026-03-05T00:00:00Z",
           "approved_by": "Authority Zeta",
           "byte_size": null,
@@ -742,11 +701,54 @@
           },
           "uploaded_at": "2026-03-01T00:00:00Z",
           "uploaded_by": "BrandSafe Epsilon"
+        },
+        {
+          "approved_at": "",
+          "approved_by": "",
+          "byte_size": 33,
+          "cde_source_id": "icdd_fixture_d_permit_package",
+          "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
+          "corrections": [],
+          "discipline": "FIR",
+          "document_type": "",
+          "filename": "PRJ01-FIR-B1-XX-RP-F-0001_C01.pdf",
+          "level": "",
+          "linked_bcf_ids": [],
+          "linked_haparchida_artifacts": {
+            "haparchida-pdf-markdown": "pdf_md/catalog.jsonl#prj01-fir-b1-xx-rp-f-0001-c01"
+          },
+          "phase": "",
+          "provenance": {
+            "icdd_document": {
+              "cde_source_id": "icdd_fixture_d_permit_package",
+              "observed_at": "2026-12-06T12:00:00Z",
+              "source_adapter": "icdd",
+              "value": "#PRJ01-FIR-B1-XX-RP-F-0001"
+            }
+          },
+          "raw_status": "",
+          "review_comments": "",
+          "review_outcome": "",
+          "reviewed_at": "",
+          "reviewed_by": "",
+          "revision_id": "C01",
+          "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
+          "source_adapter": "icdd",
+          "source_document_id": "#PRJ01-FIR-B1-XX-RP-F-0001",
+          "status": "Unknown",
+          "suitability": "",
+          "unmapped_vendor_fields": {
+            "_title_observed": "Fire Safety Concept Permit",
+            "description": "Published"
+          },
+          "uploaded_at": "",
+          "uploaded_by": ""
         }
       ],
       "title": "Fire Safety Concept Permit",
       "unmapped_vendor_fields": {
-        "TP_Custom_Bauteil": "Bauteil_A"
+        "TP_Custom_Bauteil": "Bauteil_A",
+        "description": "Published"
       }
     },
     {
@@ -950,9 +952,9 @@
         "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
         "suitability": "A1"
       },
-      "event_id": "ev_e369f4f5a82c",
-      "event_type": "revision_uploaded",
-      "from_state": "Published",
+      "event_id": "ev_d1b8c927b2cf",
+      "event_type": "container_created",
+      "from_state": "",
       "phase": "LP4",
       "project_id": "PRJ01",
       "revision_id": "C01",
@@ -1322,33 +1324,19 @@
       "actor": "",
       "cde_source_id": "icdd_fixture_d_permit_package",
       "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
-      "details": {},
-      "event_id": "ev_5cde95b6b5bf",
-      "event_type": "approved",
-      "from_state": "",
-      "phase": "",
-      "project_id": "PRJ01",
-      "revision_id": "C01",
-      "timestamp": "2026-12-06T12:00:00Z",
-      "to_state": "Published"
-    },
-    {
-      "actor": "",
-      "cde_source_id": "icdd_fixture_d_permit_package",
-      "container_id": "PRJ01-FIR-B1-XX-RP-F-0001",
       "details": {
-        "raw_status": "Published",
+        "raw_status": "",
         "sha256": "2a37914b7ca8454a05d1cadcb99b7b126e9cd5f71c8a23384c5231c5386e9308",
         "suitability": ""
       },
-      "event_id": "ev_c36799b9562b",
-      "event_type": "container_created",
-      "from_state": "",
+      "event_id": "ev_74c7277a6ac3",
+      "event_type": "revision_uploaded",
+      "from_state": "Published",
       "phase": "",
       "project_id": "PRJ01",
       "revision_id": "C01",
       "timestamp": "2026-12-06T12:00:00Z",
-      "to_state": "Published"
+      "to_state": "Unknown"
     },
     {
       "actor": "",
@@ -1389,7 +1377,7 @@
     "generated_at": "2026-12-06T12:00:00Z",
     "schema": "cde.project/1",
     "tool": "haparchida-cde-json",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "project_id": "PRJ01",
   "project_name": "Synthetic Civic Building",

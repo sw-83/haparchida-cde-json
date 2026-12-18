@@ -4,6 +4,33 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 0.3.0 (2026-12-18)
+
+Fixes for wrong values that reached the card and the orchestrator's registry, and for names left by `--anonymize`.
+
+### Changes that can affect you
+- A register in which the chosen profile finds no document number and no file name stops with a message that lists the columns. Before, all rows became one container `UNKNOWN-CONTAINER`. Single rows without both are left out and named in the warnings.
+- `--anonymize` refuses an output folder that holds an earlier run with real names. Use a new `--out` folder.
+- Status, suitability code and checksum of a container come from its current revision only. Before, a value missing there was taken from an older revision, so a rejected C02 could be shown as `Published`.
+- Dates such as 02/03/2026 were always read day first. Now a day above 12 in the same column decides the order. If no date shows it, the field stays empty and a warning names the date. Your own profile can say `date_order: day_first` or `month_first`.
+- A `required_status` that is not known ("Publisched") in an MIDP/TIDP plan or in your own phase template stops the run with a message. Before, a plan was checked against `Shared` and a template against `Published`.
+- After a rename in a CDE migration, new revisions under the new ID join the old container. Before, only the revision with the same file did, so one document could end up as two containers.
+
+### Fixed
+- **Anonymization:** names and e-mail addresses were still readable in review outcomes, raw values, columns such as "Projektleiter", file names, titles, source names, the discipline (when a register has the planner's name there) and the MIDP report. They are now replaced in all of these, also when only the surname is written. Container, revision and issue IDs stay as they are, and so do discipline codes such as `ARC`. Columns that no profile maps are replaced when their heading names a person, a firm or an address ("Client", "Owner").
+- **Status:** "Not approved", "Nicht freigegeben", "to be published" and "Final draft" are no longer read as `Published`, and "Awaiting approval" is no approval. A row that contradicts itself ("Approved - not published", or "Not approved" with suitability A1) gives `Unknown`. The description of an ICDD document is no longer read as its status.
+- **Current revision:** the time of a file on your disk is not an upload date. An archived P01 that was copied later no longer replaces C01, and the card has no `uploaded_at` for scanned files. A newer revision without a date is still the newest.
+- **Folder scan:** "Haus_Vorderansicht" and "Modell_Revit" have no revision in their name. Hidden folders (`.git`) and this converter's own output are left out. A PDF and a DWG of one revision are not a checksum conflict. A file without a revision takes the one that another source gives for the same content; otherwise its label is marked as assumed and has low confidence in the card.
+- **Registers:** placeholder checksums ("n/a", zeros, the checksum of an empty file) no longer join different containers. Commas in a remark no longer change the column separator. Zero is a value. Times with fractions of a second and times such as `2026-02-03 10:00:00+01:00` are read.
+- **Lifecycle history:** when a register gives the same revision a new status, the next run adds a `status_changed` event. Before, only changes between two revisions were kept. The event has the time of the run that noticed it.
+- **Gates:** a container that was withdrawn in a phase no longer passes the gate of that phase because an older record said `Published`.
+- **MIDP/TIDP plans** in CSV can use semicolons or tabs, as Excel writes them in German.
+- **openCDE client:** the access token is not sent on when the server redirects to another host.
+- **Own profiles:** a profile given by its full path no longer stops the run at the card check; the card names the file only.
+
+### Changed
+- New shared contract kit (`c78d70ba213d`): levels such as "Haus 2 OG 3", numbers such as `1'234.50` and dates with a time zone are read correctly, two numbers next to each other are no longer joined, "Nicht freigegeben" is not "freigegeben", and e-mail addresses with umlauts count as private. The card format is the same.
+
 ## 0.2.0 (2026-12-15)
 
 ### Changes that can affect you

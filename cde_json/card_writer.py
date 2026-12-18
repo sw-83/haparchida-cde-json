@@ -14,11 +14,12 @@ from typing import Any
 from cde_json import __version__
 from cde_json.contract import card_check
 from cde_json.models import ProjectSpine, safe_slug
+from cde_json.normalize import ASSUMED_REVISION
 
 SCHEMA = "cde.project/1"
 _SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 _LEVEL_RE = re.compile(card_check.vocab()["level_code"]["pattern"])
-_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_EMAIL_RE = card_check.EMAIL_RE
 _METHOD_SAFE = re.compile(r"[^A-Za-z0-9_.:()*+/ -]")
 
 
@@ -76,15 +77,30 @@ def _status_value(raw: Any) -> str | None:
     return card_check.lookup("status", raw) or card_check.status_from_suitability(card_check.suitability_code(raw))
 
 
+def _made_up(r: dict[str, Any]) -> set[str]:
+    """Claim keys of a revision that the source does not state: an assumed label, a status read from the label."""
+    provenance = r.get("provenance") or {}
+    out = set()
+    if (provenance.get("revision_id") or {}).get("note") == ASSUMED_REVISION:
+        out.add("revision")
+    if (provenance.get("status") or {}).get("source_adapter") == "inferred_from_revision_label":
+        out.add("status")
+    return out
+
+
 def _container_claims(c: dict[str, Any], i: int) -> list[dict[str, Any]]:
     cid = _text(c.get("container_id"))
     out: list[dict[str, Any]] = []
+    current = [r for r in c.get("revisions") or [] if r.get("revision_id") == c.get("current_revision")]
+    made_up = set.intersection(*(_made_up(r) for r in current)) if current else set()
 
     def add(key: str, value: Any, raw: Any, field: str, confidence: str = "high", origin: str = "observed") -> None:
         if value is None or value == "":
             return
         if isinstance(value, str) and not _safe_str(value):
             return
+        if key in made_up:
+            confidence, origin = ("low" if key == "revision" else "medium"), "derived"
         out.append(
             _claim(
                 key,
@@ -142,6 +158,7 @@ def _revision_claims(
     provenance_salt: str = "",
 ) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
+    made_up = _made_up(r)
 
     def add(
         key: str,
@@ -156,6 +173,8 @@ def _revision_claims(
             return
         if isinstance(value, str) and not _safe_str(value):
             return
+        if key in made_up:
+            confidence, origin = ("low" if key == "revision" else "medium"), "derived"
         out.append(
             _claim(
                 key,
@@ -181,7 +200,8 @@ def _revision_claims(
     if name and not _EMAIL_RE.search(name):
         add("artifact.filename", name, name, "filename")
 
-    for key in ("uploaded_at", "approved_at"):
+    # a folder scan knows only when the file was last written on this disk: that is no upload date
+    for key in ("approved_at",) if r.get("source_adapter") == "folder_iso19650" else ("uploaded_at", "approved_at"):
         value, qualifiers = card_check.normalize_timestamp(r.get(key))
         if value:
             if len(value) == 10:

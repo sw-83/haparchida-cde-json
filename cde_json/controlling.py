@@ -13,6 +13,7 @@ from typing import Any
 import yaml
 
 from cde_json.models import ContainerRecord, ProjectSpine
+from cde_json.normalize import normalize_iso19650_status
 from cde_json.reconcile import _is_rejection_outcome
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
@@ -54,10 +55,21 @@ def _norm_phase(phase: str | None) -> str:
     return compact
 
 
+def required_status(raw: Any, where: str) -> str:
+    """WIP, Shared or Published, also from words such as "freigegeben". A typing error must not lower or raise the bar."""
+    state = normalize_iso19650_status(str(raw))[0]
+    if STATUS_RANK[state] < 1:
+        raise ValueError(f"{where}: required_status '{raw}' is not known. Use WIP, Shared or Published.")
+    return state
+
+
 def load_phase_template(template_ref: str = DEFAULT_PHASE_TEMPLATE) -> dict[str, Any]:
     candidate = Path(template_ref)
     if candidate.is_file():
-        return yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
+        tpl = yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
+        for gate in tpl.get("gates") or []:
+            gate["required_status"] = required_status(gate.get("required_status") or "Published", f"{candidate.name}, gate {gate.get('gate_id', '?')}")
+        return tpl
     builtin = TEMPLATES_DIR / f"{template_ref}.yaml"
     if builtin.is_file():
         return yaml.safe_load(builtin.read_text(encoding="utf-8")) or {}
@@ -156,10 +168,15 @@ def compute_kpis(spine: ProjectSpine) -> dict[str, Any]:
 
 
 def _container_rank_in_phase(c: ContainerRecord, phase: str) -> int | None:
-    """Return max active ISO 19650 status rank achieved by container in `phase` (preserving historical phase gates)."""
+    """Return max active ISO 19650 status rank achieved by container in `phase` (preserving historical phase gates).
+
+    A container withdrawn in this phase has no rank left; one withdrawn in a later phase keeps what it reached here.
+    """
     if not phase:
         return STATUS_RANK.get(c.current_status, 0)
     target = _norm_phase(phase)
+    if c.current_status == "Archived" and _norm_phase(c.current_phase) == target:
+        return STATUS_RANK["Archived"]
     phase_revs = [r for r in c.revisions if _norm_phase(r.phase) == target]
     if phase_revs:
         return max(STATUS_RANK.get(r.status, 0) for r in phase_revs)
@@ -173,7 +190,7 @@ def evaluate_delivery_controlling(spine: ProjectSpine, template_ref: str = DEFAU
     tpl = load_phase_template(template_ref)
     gates_out: list[dict[str, Any]] = []
 
-    for gate in tpl.get("gates", []):
+    for gate in tpl.get("gates") or []:
         phase = str(gate.get("phase", ""))
         req_status = str(gate.get("required_status", "Published"))
         req_rank = STATUS_RANK.get(req_status, 3)

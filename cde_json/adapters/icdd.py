@@ -83,6 +83,7 @@ def ingest_icdd_archive(
                     version_id = "1"
                     name_val = ""
                     status_val = ""
+                    description = ""
                     created_val = ""
                     for ch in elem:
                         lt = _local(ch.tag)
@@ -95,8 +96,10 @@ def ingest_icdd_archive(
                             name_val = txt
                         elif lt == "creationDate":
                             created_val = txt
-                        elif lt in ("status", "description") and not status_val:
+                        elif lt == "status" and not status_val:
                             status_val = txt
+                        elif lt == "description":
+                            description = txt
                     cid = normalize_container_id(doc_id.split("#")[-1] if "#" in doc_id else doc_id, filename)
                     norm_status, norm_suit = normalize_iso19650_status(status_val)
                     created_ts, _ = normalize_timestamp(created_val)
@@ -124,7 +127,10 @@ def ingest_icdd_archive(
                                     "observed_at": obs_ts,
                                 }
                             },
-                            unmapped_vendor_fields={"_title_observed": name_val or filename},
+                            unmapped_vendor_fields={
+                                "_title_observed": name_val or filename,
+                                **({"description": description} if description else {}),
+                            },
                         )
                     )
 

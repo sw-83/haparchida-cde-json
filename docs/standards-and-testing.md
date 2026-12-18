@@ -35,7 +35,7 @@ This document describes how **`haparchida-cde-json`** relates to European, inter
 | **Multi-CDE Reconciliation & History Ledger** | Automated unit/integration tests across CSV/TSV/XLSX/JSON registers, ISO 19650 folders, BCF 2.1, openCDE JSON, and `.icdd` archives. | Covered by the automated tests |
 | **MIDP / TIDP 5C Delivery Controlling** | YAML & CSV schedule evaluation across all 5C checks (conformity, continuity, consistency, completeness, communication). | Verified |
 | **Phase Templates & Role-Code Packs** | Unit tests covering `iso19650_gates`, `hoai_lp1_lp9`, `riba_2020`, `sia_112`, `lm_vm_2023`, `eu_dbl_lifecycle`, and all 7 role-code packs. | Verified |
-| **Native Card Writer & `--context` Loop** | Native `<slug>.card.json` validated against `haparchida.card/1` (kit `1f48ec556406`); `--context` non-destructive gap-fill & 0-echo check. | Verified |
+| **Native Card Writer & `--context` Loop** | Native `<slug>.card.json` validated against `haparchida.card/1` (kit `c78d70ba213d`); `--context` non-destructive gap-fill & 0-echo check. | Verified |
 | **Open Building Datasets (Duplex Apartment, Schependomlaan BCF)** | Real BCF-XML ingestion (Schependomlaan) and derived Duplex CDE register + multi-tool reconciliation. | Verified |
 | **Anonymization & PII Scrubbing** | Two-pass contact/email/title scrubbing and a check that cards contain no e-mail addresses or local paths. | Verified |
 

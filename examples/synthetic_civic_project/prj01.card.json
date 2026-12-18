@@ -1,5 +1,5 @@
 {
-  "card_id": "card_9ee85a2972f7196d",
+  "card_id": "card_2e19051b054adccb",
   "context": null,
   "outputs": [
     {
@@ -17,7 +17,7 @@
     "generated_at": "2026-12-06T12:00:00Z",
     "schema": "cde.project/1",
     "tool": "haparchida-cde-json",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "relations": [
     {
@@ -78,13 +78,13 @@
   ],
   "schema": "haparchida.card/1",
   "source": {
-    "doc_id": "8a07eae93999",
+    "doc_id": "8ec2942ed8cd",
     "filename": "prj01.cde.json",
     "inputs": [
       {
         "filename": "fixture_c_issues.bcfzip",
         "role": "bcf",
-        "sha256": "09f5b2fd352e6121555932d4c19f357a636940da0cabdfef6fc468a7a3ed6784"
+        "sha256": "9bd23032fd8e88309f3a2290cf28fd8d4a4a2fec87f71d3babe654dbd7511655"
       },
       {
         "filename": "PRJ01-ARC-B1-02-DR-A-0102_C01.pdf",
@@ -94,7 +94,7 @@
       {
         "filename": "fixture_d_permit_package.icdd",
         "role": "icdd",
-        "sha256": "98f3c11ab8fa901ebc01413e986b7631c515d6646f188ad842e18005e7c28364"
+        "sha256": "1863d24f0faa16c00c6e7615a5a0b99566cae91de997d476e2ca662809870d36"
       },
       {
         "filename": "fixture_d_opencde_snapshot.json",
@@ -111,13 +111,13 @@
         "filename": "fixture_b_dalux_site.xlsx",
         "profile": "dalux_en",
         "role": "register",
-        "sha256": "91e57082f8152f31cb5cdbc83f1b4f9ec96eb4053d9e3bff2130d170dd77d980"
+        "sha256": "76d250a26da33bc2756ebf49d69921bd797eb4278f9baf63545d499990500acd"
       }
     ],
     "kind": "bundle",
     "media_type": "application/json",
-    "sha256": "8a07eae93999113d0111d54382a534140faee44e95749dc9e2689afd2dc42f0c",
-    "size_bytes": 53804
+    "sha256": "8ec2942ed8cd1ff54f80186feef3fb9b1f9f1ab43fbcf9d581d8b167f6c252be",
+    "size_bytes": 53456
   },
   "subjects": [
     {
@@ -1570,15 +1570,6 @@
           "origin": "observed",
           "raw": "03_Published",
           "value": "published"
-        },
-        {
-          "confidence": "high",
-          "evidence": "native:/containers/1/revisions/0/uploaded_at",
-          "key": "uploaded_at",
-          "method": "cde:revisions.uploaded_at",
-          "origin": "observed",
-          "raw": "2026-12-06T12:00:00Z",
-          "value": "2026-12-06T12:00:00Z"
         }
       ],
       "ref": "revision:PRJ01-ARC-B1-02-DR-A-0102/C01",
@@ -1684,7 +1675,7 @@
       "claims": [
         {
           "confidence": "high",
-          "evidence": "native:/containers/3/revisions/1/approved_at",
+          "evidence": "native:/containers/3/revisions/0/approved_at",
           "key": "approved_at",
           "method": "cde:revisions.approved_at",
           "origin": "observed",
@@ -1729,7 +1720,7 @@
         },
         {
           "confidence": "high",
-          "evidence": "native:/containers/3/revisions/1/phase",
+          "evidence": "native:/containers/3/revisions/0/phase",
           "key": "phase",
           "method": "cde:revisions.phase",
           "origin": "observed",
@@ -1738,7 +1729,7 @@
         },
         {
           "confidence": "medium",
-          "evidence": "native:/containers/3/revisions/1/contractual_role",
+          "evidence": "native:/containers/3/revisions/0/contractual_role",
           "key": "provenance.contractual_role",
           "method": "cde:revisions.contractual_role",
           "origin": "derived",
@@ -1765,7 +1756,7 @@
         },
         {
           "confidence": "medium",
-          "evidence": "native:/containers/3/revisions/1/review_outcome",
+          "evidence": "native:/containers/3/revisions/0/review_outcome",
           "key": "review_outcome",
           "method": "cde:revisions.review_outcome",
           "origin": "observed",
@@ -1796,7 +1787,7 @@
           "key": "status",
           "method": "cde:revisions.status",
           "origin": "observed",
-          "raw": "Published",
+          "raw": "Freigegeben",
           "value": "published"
         },
         {
@@ -1805,12 +1796,12 @@
           "key": "status",
           "method": "cde:revisions.status",
           "origin": "observed",
-          "raw": "Freigegeben",
-          "value": "published"
+          "raw": "Unknown",
+          "value": "unknown"
         },
         {
           "confidence": "high",
-          "evidence": "native:/containers/3/revisions/1/suitability",
+          "evidence": "native:/containers/3/revisions/0/suitability",
           "key": "suitability",
           "method": "cde:revisions.suitability",
           "origin": "observed",
@@ -1819,7 +1810,7 @@
         },
         {
           "confidence": "high",
-          "evidence": "native:/containers/3/revisions/1/uploaded_at",
+          "evidence": "native:/containers/3/revisions/0/uploaded_at",
           "key": "uploaded_at",
           "method": "cde:revisions.uploaded_at",
           "origin": "observed",

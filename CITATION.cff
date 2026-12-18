@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use haparchida-cde-json in academic research or AEC data pipelines, please cite it using the metadata below."
 title: "haparchida-cde-json: ISO 19650 CDE Metadata-to-JSON Converter & Spine"
 type: software
-version: "0.2.0"
-date-released: "2026-12-15"
+version: "0.3.0"
+date-released: "2026-12-18"
 license: "Apache-2.0"
 doi: "10.5281/zenodo.24955181"
 identifiers:

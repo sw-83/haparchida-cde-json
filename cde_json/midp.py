@@ -12,15 +12,16 @@ Evaluates a `ProjectSpine` against an expected Master/Task Information Delivery 
 
 from __future__ import annotations
 
-import csv
 import json
 from pathlib import Path
-from typing import Any
+import re
+from typing import Any, Callable
 
 import yaml
 
+from cde_json.adapters.tabular import read_csv_rows
 from cde_json.contract import card_check
-from cde_json.controlling import STATUS_RANK, _norm_phase
+from cde_json.controlling import STATUS_RANK, _norm_phase, required_status
 from cde_json.models import ContainerRecord, ProjectSpine
 
 _STATUS_RANK_CI = {k.lower(): v for k, v in STATUS_RANK.items()}
@@ -32,7 +33,14 @@ def _status_rank(raw: str, default: int) -> int:
 
 def load_midp_schedule(path: str | Path) -> list[dict[str, Any]]:
     """Load expected MIDP/TIDP deliverables from a `.yaml`/`.yml` or `.csv` file."""
-    p = Path(path)
+    items = _read_schedule(Path(path))
+    for idx, item in enumerate(items, start=1):
+        name = item.get("deliverable_id") or item.get("container_id") or f"item {idx}"
+        item["required_status"] = required_status(item.get("required_status") or "Shared", f"MIDP/TIDP schedule {Path(path).name}, {name}")
+    return items
+
+
+def _read_schedule(p: Path) -> list[dict[str, Any]]:
     if not p.is_file():
         raise FileNotFoundError(f"MIDP/TIDP schedule file not found: {p}")
 
@@ -60,12 +68,10 @@ def load_midp_schedule(path: str | Path) -> list[dict[str, Any]]:
 
     if p.suffix.lower() == ".csv":
         rows: list[dict[str, Any]] = []
-        with p.open("r", encoding="utf-8-sig", newline="") as fh:
-            reader = csv.DictReader(fh)
-            for row in reader:
-                norm = {str(k).strip().lower().replace(" ", "_"): (v.strip() if isinstance(v, str) else v) for k, v in row.items() if k}
-                if any(norm.values()):
-                    rows.append(norm)
+        for row in read_csv_rows(p)[1]:
+            norm = {k.lower().replace(" ", "_"): v for k, v in row.items() if k}
+            if any(norm.values()):
+                rows.append(norm)
         if not rows:
             raise ValueError(f"MIDP/TIDP schedule {p.name} has no deliverable rows (expected a header row and one row per item)")
         return rows
@@ -229,10 +235,20 @@ def write_midp_5c_report(
     spine: ProjectSpine,
     out_dir: str | Path,
     midp_path: str | Path,
+    *,
+    scrub: Callable[[Any], Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, str]]:
-    """Evaluate MIDP/TIDP 5C criteria and write `monitoring/midp_5c_report.{json,md}`."""
+    """Evaluate MIDP/TIDP 5C criteria and write `monitoring/midp_5c_report.{json,md}`.
+
+    `scrub` is the function of `--anonymize`; with it, a task team that is not a discipline code is left out.
+    """
     schedule = load_midp_schedule(midp_path)
     report = evaluate_midp_5c(spine, schedule)
+    if scrub:
+        report = scrub(report)
+        for item in report["deliverables"]:
+            if not re.fullmatch(r"[A-Z]{1,4}|UNASSIGNED|(?:ORG|ACTOR|DISC)_[0-9a-f]{8}", item["task_team"]):
+                item["task_team"] = "(anonymized)"
 
     mon = Path(out_dir) / "monitoring"
     mon.mkdir(parents=True, exist_ok=True)

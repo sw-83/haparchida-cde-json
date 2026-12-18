@@ -6,7 +6,7 @@ This page explains what happens between a CDE export and the files that `cde-jso
 
 Vector version: [overview.svg](overview.svg). Raster version: [overview.png](overview.png) (2400 × 1710 pixels).
 
-> **Reading the picture:** solid blue steps always run, dashed steps need a flag, and the orange step is experimental. Everything shown exists in version 0.2.0.
+> **Reading the picture:** solid blue steps always run, dashed steps need a flag, and the orange step is experimental. Everything shown exists in version 0.3.0.
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TD
 2. **Reconcile across CDEs.** The same file can appear in several systems under different IDs. See section 2.
 3. **Match sibling outputs (experimental, `--link-workspace`).** Adds missing values from other `haparchida-*` outputs with `source: "sibling_corrected"` and flags conflicts instead of overwriting. It reads the real outputs of `haparchida-ifc-json` (`00_manifest.json`), `haparchida-vectorpdf-json` (drawing JSON), `haparchida-pdf-markdown` (`_library/catalog.jsonl`) and `haparchida-outlook-markdown` (e-mail notes). A title-block status is compared with the register revision the drawing belongs to, so an older revision is not flagged.
 4. **Pseudonymize (`--anonymize`).** Runs in two passes before anything is written: Pass 1 collects every actor, contact and organization across stakeholders, revisions, BCF issues and events; Pass 2 scrubs free-text comments, BCF titles/descriptions, unmapped fields and discrepancies using word-boundary matching so short names do not corrupt longer words. File names and container titles are not changed, so check them before you share the output. It needs your own secret salt (`--anon-salt`); without one, cde-json stops before it writes anything.
-5. **Record the history.** New lifecycle events are appended to `_history/events.jsonl` once (by event ID), and the SQLite index `cde_history.db` is rebuilt from that file. See section 3.
+5. **Record the history.** New lifecycle events are appended to `_history/events.jsonl` once (by event ID), also when the same revision has another status than in the last run, and the SQLite index `cde_history.db` is rebuilt from that file. See section 3.
 6. **Graph and controlling.** Writes the plain-file graph (`_library/`) and the monitoring reports (`monitoring/`): stakeholder matrix, bottleneck and revision-churn KPIs, and phase-gate checks with full completeness gating (`PASS` vs. `WARN_PARTIAL`, excluding `Archived` from active `Published` gates) from a template (`iso19650_gates` by default, or `hoai_lp1_lp9`, `riba_2020`, `sia_112`, `lm_vm_2023`, `eu_dbl_lifecycle`, `dbl_handover`).
 7. **Write the project files.** The canonical JSON (`cde.project/1`), the manifest, the Markdown overview, the summary, the RAG chunks and the card `<slug>.card.json` for `haparchida-aec-orchestrator`. With `--profile jsonld-icdd` a JSON-LD file for ISO 21597 is added.
 
